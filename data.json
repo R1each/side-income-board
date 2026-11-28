@@ -1,7 +1,8 @@
 {
-  "updated": "2026-11-28 17:38:09",
-  "updated_iso": "2026-11-28T17:38:09+00:00",
-  "asof": "2026-11-28 17:35",
+  "title": "Work 工作台",
+  "updated": "2026-11-28 22:32:28",
+  "updated_iso": "2026-11-28T22:32:28+00:00",
+  "asof": "2026-11-28 22:30",
   "tz": "Europe/London",
   "profit": {
     "currency": "USD",
@@ -61,9 +62,29 @@
           "name": "定制 Python 自动化脚本",
           "price": "$40",
           "url": "https://contra.com/s/ErXoELeq-custom-python-script-for-your-excelcsvpdf-workflow"
+        },
+        {
+          "name": "每周补货与采购计划表",
+          "price": "$45",
+          "url": "https://contra.com/s/bkk7FPXF-weekly-restock-plan-with-stock-out-and-order-by-dates-excel"
+        },
+        {
+          "name": "电商支付 / 结算对账表",
+          "price": "$39",
+          "url": "https://contra.com/s/2OFrBRQc-reconcile-shopify-amazon-pay-pal-and-stripe-payouts-to-your-bank"
+        },
+        {
+          "name": "全球政府招标与 RFP 应答稿",
+          "price": "$380",
+          "url": "https://contra.com/s/2BZq7eNk-global-government-tender-and-rfp-response-drafting-checklist"
+        },
+        {
+          "name": "市场与竞品研究报告",
+          "price": "$320",
+          "url": "https://contra.com/s/BgebQeNR-market-and-competitor-research-any-country-every-figure-sourced"
         }
       ],
-      "listing_count": 4,
+      "listing_count": 8,
       "today": {
         "gross": 0.0,
         "fees": 0.0,
@@ -107,11 +128,18 @@
       "name": "Gumroad",
       "url": "https://gumroad.com/",
       "status": "none",
-      "note": "产品仍为草稿，未上架。订单 0。",
+      "note": "招标应答稿已下架为未发布（Gumroad 禁用委托类产品）。订单 0。",
       "kyc": null,
       "cards": null,
-      "listings": [],
-      "listing_count": 0,
+      "listings": [
+        {
+          "name": "全球政府招标与 RFP 应答稿",
+          "price": null,
+          "url": "https://sltxry.gumroad.com/l/kocikyc",
+          "status": "下架"
+        }
+      ],
+      "listing_count": 1,
       "today": {
         "gross": 0.0,
         "fees": 0.0,
@@ -129,12 +157,15 @@
     }
   ],
   "counts": {
-    "live": 4,
-    "pending": 3,
+    "live": 8,
+    "pending": 0,
+    "held": 1,
     "making": 0,
+    "completed": 9,
     "rejected": 4,
     "orders": 0,
-    "inquiries": 0
+    "inquiries": 0,
+    "hot_leads": 4
   },
   "live": [
     {
@@ -142,7 +173,7 @@
       "url": "https://contra.com/s/EbsY6kQQ-1688alibaba-landed-cost-sheet-uk-us-eu-ca-au",
       "price": "$32",
       "listed": "2026-11-28",
-      "detail": "英、美、欧、加、澳",
+      "detail": "到岸成本表（英、美、欧、加、澳）",
       "orders": 0,
       "views": "未统计"
     },
@@ -151,25 +182,61 @@
       "url": "https://contra.com/s/QOYNcR7N-weekly-competitor-prices-to-excelsheets-any-country",
       "price": "$51",
       "listed": "2026-11-28",
-      "detail": "任何国家的网店",
+      "detail": "每周竞品价格 Excel / Sheets",
       "orders": 0,
       "views": "未统计"
     },
     {
-      "name": "Shopify 供应商表格 → Shopify 导入 CSV",
+      "name": "Shopify 供应商表格转导入 CSV",
       "url": "https://contra.com/s/A7s6vYEg-supplier-spreadsheet-to-clean-shopify-import-csv-issue-report",
       "price": "$49",
       "listed": "2026-11-28 16:45",
-      "detail": "",
+      "detail": "Shopify 导入 CSV、问题报告、变更日志",
       "orders": 0,
       "views": "未统计"
     },
     {
-      "name": "按客户自己的文件和流程定制的 Python 自动化脚本",
+      "name": "定制 Python 自动化脚本",
       "url": "https://contra.com/s/ErXoELeq-custom-python-script-for-your-excelcsvpdf-workflow",
       "price": "$40",
       "listed": "2026-11-28 16:45",
-      "detail": "",
+      "detail": "定制脚本 + 样例输出 + README",
+      "orders": 0,
+      "views": "未统计"
+    },
+    {
+      "name": "每周补货与采购计划表",
+      "url": "https://contra.com/s/bkk7FPXF-weekly-restock-plan-with-stock-out-and-order-by-dates-excel",
+      "price": "$45",
+      "listed": "2026-11-28",
+      "detail": "每周补货与采购计划 Excel",
+      "orders": 0,
+      "views": "未统计"
+    },
+    {
+      "name": "电商支付 / 结算对账表",
+      "url": "https://contra.com/s/2OFrBRQc-reconcile-shopify-amazon-pay-pal-and-stripe-payouts-to-your-bank",
+      "price": "$39",
+      "listed": "2026-11-28",
+      "detail": "每周结算对账工作簿",
+      "orders": 0,
+      "views": "未统计"
+    },
+    {
+      "name": "全球政府招标与 RFP 应答稿",
+      "url": "https://contra.com/s/2BZq7eNk-global-government-tender-and-rfp-response-drafting-checklist",
+      "price": "$380",
+      "listed": "2026-11-28 18:30",
+      "detail": "招标应答稿（Word）+ 合规清单",
+      "orders": 0,
+      "views": "未统计"
+    },
+    {
+      "name": "市场与竞品研究报告",
+      "url": "https://contra.com/s/BgebQeNR-market-and-competitor-research-any-country-every-figure-sourced",
+      "price": "$320",
+      "listed": "2026-11-28 18:36",
+      "detail": "市场与竞品报告（PDF/Word）+ 竞品对比表",
       "orders": 0,
       "views": "未统计"
     }
@@ -177,165 +244,330 @@
   "pending": [
     {
       "no": "03",
-      "name": "Google Sheets / Apps Script 小企业自动化（发票/CRM/库存工具包）",
-      "tests": "38 项桩测试（尚未在真实账号跑过）"
-    },
-    {
-      "no": "01",
-      "name": "每周补货与采购计划表",
-      "tests": "68 项测试通过"
-    },
-    {
-      "no": "04",
-      "name": "电商支付/结算对账表",
-      "tests": "84 项测试通过"
+      "name": "Google Sheets / Apps Script 自动化",
+      "tests": "38 项桩测试（尚未在真实账号跑过）",
+      "status": "暂缓"
     }
   ],
   "making": [],
+  "completed": [
+    {
+      "key": "1688-landed-cost",
+      "name": "1688 / 阿里选品到岸成本表",
+      "done": "2026-11-28",
+      "deliverable": "到岸成本表（英、美、欧、加、澳）",
+      "price": "$32",
+      "status": "上线",
+      "url": "https://contra.com/s/EbsY6kQQ-1688alibaba-landed-cost-sheet-uk-us-eu-ca-au",
+      "listings": [
+        {
+          "platform": "Contra",
+          "url": "https://contra.com/s/EbsY6kQQ-1688alibaba-landed-cost-sheet-uk-us-eu-ca-au",
+          "status": "上线"
+        }
+      ]
+    },
+    {
+      "key": "competitor-price-watch",
+      "name": "每周竞品价格表",
+      "done": "2026-11-28",
+      "deliverable": "每周竞品价格 Excel / Sheets",
+      "price": "$51",
+      "status": "上线",
+      "url": "https://contra.com/s/QOYNcR7N-weekly-competitor-prices-to-excelsheets-any-country",
+      "listings": [
+        {
+          "platform": "Contra",
+          "url": "https://contra.com/s/QOYNcR7N-weekly-competitor-prices-to-excelsheets-any-country",
+          "status": "上线"
+        }
+      ]
+    },
+    {
+      "key": "shopify-supplier-csv",
+      "name": "Shopify 供应商表格转导入 CSV",
+      "done": "2026-11-28 16:45",
+      "deliverable": "Shopify 导入 CSV、问题报告、变更日志",
+      "price": "$49",
+      "status": "上线",
+      "url": "https://contra.com/s/A7s6vYEg-supplier-spreadsheet-to-clean-shopify-import-csv-issue-report",
+      "listings": [
+        {
+          "platform": "Contra",
+          "url": "https://contra.com/s/A7s6vYEg-supplier-spreadsheet-to-clean-shopify-import-csv-issue-report",
+          "status": "上线"
+        }
+      ]
+    },
+    {
+      "key": "python-excel-automation",
+      "name": "定制 Python 自动化脚本",
+      "done": "2026-11-28 16:45",
+      "deliverable": "定制脚本 + 样例输出 + README",
+      "price": "$40",
+      "status": "上线",
+      "url": "https://contra.com/s/ErXoELeq-custom-python-script-for-your-excelcsvpdf-workflow",
+      "listings": [
+        {
+          "platform": "Contra",
+          "url": "https://contra.com/s/ErXoELeq-custom-python-script-for-your-excelcsvpdf-workflow",
+          "status": "上线"
+        }
+      ]
+    },
+    {
+      "key": "restock-planner",
+      "name": "每周补货与采购计划表",
+      "done": "2026-11-28",
+      "deliverable": "每周补货与采购计划 Excel",
+      "price": "$45",
+      "status": "上线",
+      "url": "https://contra.com/s/bkk7FPXF-weekly-restock-plan-with-stock-out-and-order-by-dates-excel",
+      "listings": [
+        {
+          "platform": "Contra",
+          "url": "https://contra.com/s/bkk7FPXF-weekly-restock-plan-with-stock-out-and-order-by-dates-excel",
+          "status": "上线"
+        }
+      ]
+    },
+    {
+      "key": "payout-reconciliation",
+      "name": "电商支付 / 结算对账表",
+      "done": "2026-11-28",
+      "deliverable": "每周结算对账工作簿",
+      "price": "$39",
+      "status": "上线",
+      "url": "https://contra.com/s/2OFrBRQc-reconcile-shopify-amazon-pay-pal-and-stripe-payouts-to-your-bank",
+      "listings": [
+        {
+          "platform": "Contra",
+          "url": "https://contra.com/s/2OFrBRQc-reconcile-shopify-amazon-pay-pal-and-stripe-payouts-to-your-bank",
+          "status": "上线"
+        }
+      ]
+    },
+    {
+      "key": "uk-tender-response",
+      "name": "全球政府招标与 RFP 应答稿",
+      "done": "2026-11-28 18:30",
+      "deliverable": "招标应答稿（Word）+ 合规清单",
+      "price": "$380 / $750 / $1,250 或 $950/月",
+      "status": "上线",
+      "url": "https://contra.com/s/2BZq7eNk-global-government-tender-and-rfp-response-drafting-checklist",
+      "listings": [
+        {
+          "platform": "Contra",
+          "url": "https://contra.com/s/2BZq7eNk-global-government-tender-and-rfp-response-drafting-checklist",
+          "status": "上线"
+        },
+        {
+          "platform": "Gumroad",
+          "url": "https://sltxry.gumroad.com/l/kocikyc",
+          "status": "下架"
+        }
+      ]
+    },
+    {
+      "key": "market-competitor-research",
+      "name": "市场与竞品研究报告",
+      "done": "2026-11-28 18:36",
+      "deliverable": "市场与竞品报告（PDF/Word）+ 竞品对比表",
+      "price": "$320 / $500 / $750 或 $150/月",
+      "status": "上线",
+      "url": "https://contra.com/s/BgebQeNR-market-and-competitor-research-any-country-every-figure-sourced",
+      "listings": [
+        {
+          "platform": "Contra",
+          "url": "https://contra.com/s/BgebQeNR-market-and-competitor-research-any-country-every-figure-sourced",
+          "status": "上线"
+        }
+      ]
+    },
+    {
+      "key": "sheets-apps-script-automation",
+      "name": "Google Sheets / Apps Script 自动化",
+      "done": "2026-11-28",
+      "deliverable": "Apps Script 源码 + 模板 + 文档",
+      "price": "$150",
+      "status": "暂缓",
+      "url": null,
+      "listings": []
+    }
+  ],
   "agents": [
     {
       "id": "scout",
-      "name": "调研员",
-      "role": "立项与否决",
+      "name": "Work-调研员",
+      "role": "立项与线索",
       "color": "cyan",
-      "status": "active",
-      "last": "5 个项目已立项，2 个因免费替代被否决并换题",
+      "status": "idle",
+      "last": "7 个立项已交（5 个服务 + 招标应答 + 市场研究），目前空闲",
       "at": "2026-11-28"
     },
     {
       "id": "maker",
-      "name": "制作员",
+      "name": "Work-制作员",
       "role": "样品包与测试",
       "color": "blue",
-      "status": "active",
-      "last": "Shopify 转换器与 Python 脚本样品包已交付",
-      "at": "2026-11-28 16:45"
+      "status": "idle",
+      "last": "7 个样品包已交付，目前空闲",
+      "at": "2026-11-28"
     },
     {
       "id": "lister",
-      "name": "上架员",
+      "name": "Work-上架员",
       "role": "平台上架",
       "color": "amber",
-      "status": "active",
-      "last": "Contra 新上 2 个服务；Smartcat 主页已上线并完成验证",
-      "at": "2026-11-28 16:45"
-    },
-    {
-      "id": "coord",
-      "name": "R-工作",
-      "role": "协调与对账",
-      "color": "green",
-      "status": "active",
-      "last": "协调调研、制作、上架；3 个服务待上架",
-      "at": "2026-11-28 16:45"
+      "status": "idle",
+      "last": "Contra 已上线 8 个服务；Apps Script 暂缓，待真实 Google 账号实测",
+      "at": "2026-11-28 18:36"
     }
   ],
   "pipeline": {
     "nodes": [
       {
         "id": "scout",
-        "name": "调研员",
+        "name": "Work-调研员",
         "color": "cyan",
-        "status": "done",
-        "hint": "立项完成",
+        "status": "idle",
+        "hint": "等待新立项",
         "chips": [
-          "今日 5 个立项已交"
+          "今日无在途立项"
+        ]
+      },
+      {
+        "id": "nova",
+        "name": "Nova",
+        "color": "green",
+        "status": "idle",
+        "hint": "暂无待批",
+        "chips": [
+          "暂无待批"
         ]
       },
       {
         "id": "maker",
-        "name": "制作员",
+        "name": "Work-制作员",
         "color": "blue",
         "status": "idle",
         "hint": "等待新任务",
         "chips": [
-          "等待新样品"
+          "等待新任务"
         ]
       },
       {
         "id": "lister",
-        "name": "上架员",
+        "name": "Work-上架员",
         "color": "amber",
-        "status": "wait",
-        "hint": "3 个待上架",
+        "status": "held",
+        "hint": "Apps Script 暂缓",
         "chips": [
-          "#03 Google Sheets / Apps Script 小企业自动化（发票/CRM/库存工具包）",
-          "#01 每周补货与采购计划表",
-          "#04 电商支付/结算对账表"
+          "Google Sheets / Apps Script 自动化 暂缓"
         ]
       }
     ],
     "tiles": [
       {
-        "k": "今日立项",
-        "v": 5
+        "k": "已上线",
+        "v": 8
       },
       {
-        "k": "待上架",
-        "v": 3
+        "k": "已完成",
+        "v": 9
       },
       {
-        "k": "已上架",
-        "v": 4
+        "k": "暂缓",
+        "v": 1
       },
       {
-        "k": "否决",
+        "k": "热门线索",
         "v": 4
       }
     ]
   },
   "events": [
     {
+      "t": "2026-11-28",
+      "who": "Work-调研员",
+      "kind": "ok",
+      "text": "热门需求 [76] US Macro Forecasting Analyst Needed · freelancer · $50-100/hr USD"
+    },
+    {
+      "t": "2026-11-28",
+      "who": "Work-调研员",
+      "kind": "ok",
+      "text": "热门需求 [81] Tally Prime Data Entry & Reconciliation · freelancer · ₹1500-12500 INR (~$134)"
+    },
+    {
       "t": "2026-11-28 16:45",
-      "who": "上架员",
+      "who": "Work-上架员",
       "kind": "list",
       "text": "Shopify 供应商表格转导入 CSV 已上架 Contra · $49"
     },
     {
       "t": "2026-11-28 16:45",
-      "who": "上架员",
+      "who": "Work-上架员",
       "kind": "list",
       "text": "定制 Python 自动化脚本已上架 Contra · $40"
     },
     {
       "t": "2026-11-28",
-      "who": "上架员",
+      "who": "Work-上架员",
       "kind": "ok",
       "text": "Smartcat 个人主页已上线，身份已验证，16 个语言对卡片"
     },
     {
-      "t": "2026-11-28 16:45",
-      "who": "上架员",
+      "t": "2026-11-28",
+      "who": "Work-上架员",
       "kind": "list",
-      "text": "Shopify 供应商表格 → Shopify 导入 CSV 已上架 Contra · $49"
+      "text": "1688 / 阿里选品到岸成本表 已上架 Contra · $32"
+    },
+    {
+      "t": "2026-11-28",
+      "who": "Work-上架员",
+      "kind": "list",
+      "text": "每周竞品价格表 已上架 Contra · $51"
     },
     {
       "t": "2026-11-28 16:45",
-      "who": "上架员",
+      "who": "Work-上架员",
       "kind": "list",
-      "text": "按客户自己的文件和流程定制的 Python 自动化脚本 已上架 Contra · $40"
+      "text": "定制 Python 自动化脚本 已上架 Contra · $40"
     },
     {
       "t": "2026-11-28",
-      "who": "制作员",
+      "who": "Work-上架员",
+      "kind": "list",
+      "text": "每周补货与采购计划表 已上架 Contra · $45"
+    },
+    {
+      "t": "2026-11-28",
+      "who": "Work-上架员",
+      "kind": "list",
+      "text": "电商支付 / 结算对账表 已上架 Contra · $39"
+    },
+    {
+      "t": "2026-11-28 18:30",
+      "who": "Work-上架员",
+      "kind": "list",
+      "text": "全球政府招标与 RFP 应答稿 已上架 Contra · $380"
+    },
+    {
+      "t": "2026-11-28 18:36",
+      "who": "Work-上架员",
+      "kind": "list",
+      "text": "市场与竞品研究报告 已上架 Contra · $320"
+    },
+    {
+      "t": "2026-11-28",
+      "who": "Work-上架员",
       "kind": "wait",
-      "text": "Google Sheets / Apps Script 小企业自动化（发票/CRM/库存工具包） 样品包已交付，待上架"
+      "text": "Google Sheets / Apps Script 自动化 暂缓，待真实 Google 账号实测后再上架"
     },
     {
       "t": "2026-11-28",
-      "who": "制作员",
-      "kind": "wait",
-      "text": "每周补货与采购计划表 样品包已交付，待上架"
-    },
-    {
-      "t": "2026-11-28",
-      "who": "制作员",
-      "kind": "wait",
-      "text": "电商支付/结算对账表 样品包已交付，待上架"
-    },
-    {
-      "t": "2026-11-28",
-      "who": "R-工作",
+      "who": "Nova",
       "kind": "info",
       "text": "账本 0 笔成交 · 净利 $0.00 · 订单 0"
     }
@@ -371,52 +603,66 @@
     },
     {
       "t": "11-28",
-      "tag": "通过",
+      "tag": "上线",
       "kind": "enter",
       "title": "1688 / 阿里选品到岸成本表",
-      "why": "已上架 Contra · $32"
+      "why": "$32 · Contra 上线"
     },
     {
       "t": "11-28",
-      "tag": "通过",
+      "tag": "上线",
       "kind": "enter",
       "title": "每周竞品价格表",
-      "why": "已上架 Contra · $51"
+      "why": "$51 · Contra 上线"
     },
     {
       "t": "16:45",
-      "tag": "通过",
+      "tag": "上线",
       "kind": "enter",
-      "title": "Shopify 供应商表格 → Shopify 导入 CSV",
-      "why": "已上架 Contra · $49"
+      "title": "Shopify 供应商表格转导入 CSV",
+      "why": "$49 · Contra 上线"
     },
     {
       "t": "16:45",
-      "tag": "通过",
+      "tag": "上线",
       "kind": "enter",
-      "title": "按客户自己的文件和流程定制的 Python 自动化脚本",
-      "why": "已上架 Contra · $40"
+      "title": "定制 Python 自动化脚本",
+      "why": "$40 · Contra 上线"
     },
     {
       "t": "11-28",
-      "tag": "待上架",
-      "kind": "wait",
-      "title": "Google Sheets / Apps Script 小企业自动化（发票/CRM/库存工具包）",
-      "why": "样品包已交付，等待上架"
-    },
-    {
-      "t": "11-28",
-      "tag": "待上架",
-      "kind": "wait",
+      "tag": "上线",
+      "kind": "enter",
       "title": "每周补货与采购计划表",
-      "why": "样品包已交付，等待上架"
+      "why": "$45 · Contra 上线"
     },
     {
       "t": "11-28",
-      "tag": "待上架",
+      "tag": "上线",
+      "kind": "enter",
+      "title": "电商支付 / 结算对账表",
+      "why": "$39 · Contra 上线"
+    },
+    {
+      "t": "18:30",
+      "tag": "上线",
+      "kind": "enter",
+      "title": "全球政府招标与 RFP 应答稿",
+      "why": "$380 / $750 / $1,250 或 $950/月 · Contra 上线 / Gumroad 下架"
+    },
+    {
+      "t": "18:36",
+      "tag": "上线",
+      "kind": "enter",
+      "title": "市场与竞品研究报告",
+      "why": "$320 / $500 / $750 或 $150/月 · Contra 上线"
+    },
+    {
+      "t": "11-28",
+      "tag": "暂缓",
       "kind": "wait",
-      "title": "电商支付/结算对账表",
-      "why": "样品包已交付，等待上架"
+      "title": "Google Sheets / Apps Script 自动化",
+      "why": "$150"
     }
   ],
   "rejected": [
@@ -454,74 +700,153 @@
   "routines": [
     {
       "name": "每日立项调研",
-      "detail": "工作日 9:00 左右",
-      "next": "下次 11/30 9:00"
+      "detail": "已暂停，改由 Nova 按需安排",
+      "next": "已暂停"
     },
     {
       "name": "接单收件箱检查",
-      "detail": "每 2 小时（8:00–22:00），含 Contra 询价",
-      "next": "运行中"
+      "detail": "已暂停",
+      "next": "已暂停"
     },
     {
       "name": "GitHub 赏金扫描",
-      "detail": "工作日",
-      "next": "下次 11/30"
+      "detail": "已暂停",
+      "next": "已暂停"
     }
   ],
   "ticker": [
     "净利 $0.00",
-    "营收 $0.00",
-    "订单 0",
-    "已上线 4",
-    "待上架 3",
+    "收入 $0.00",
+    "已上线 8",
+    "已完成 9",
+    "询价 0 · 订单 0",
+    "热门线索 4",
     "上线 1688 / 阿里选品到岸成本表 $32",
     "上线 每周竞品价格表 $51",
-    "上线 Shopify 供应商表格 → Shopify 导入 CSV $49",
-    "上线 按客户自己的文件和流程定制的 Python 自动化脚本 $40",
-    "今日询价 0 · 今日成交 0",
-    "账本暂无成交，盈利数字为 0"
+    "上线 Shopify 供应商表格转导入 CSV $49",
+    "上线 定制 Python 自动化脚本 $40",
+    "上线 每周补货与采购计划表 $45",
+    "上线 电商支付 / 结算对账表 $39",
+    "上线 全球政府招标与 RFP 应答稿 $380",
+    "上线 市场与竞品研究报告 $320",
+    "线索 今日 45 · 热门 4 · 最近扫描 22:28 伦敦",
+    "账本暂无成交，收入为 0"
   ],
+  "leads": {
+    "total_today": 45,
+    "hot_today": 4,
+    "total_all": 45,
+    "hot_now": 4,
+    "last_scan": "2026-11-28 22:28",
+    "last_scan_iso": "2026-11-28T22:28:25+00:00",
+    "sources_ok": 7,
+    "sources_total": 9,
+    "top": [
+      {
+        "title": "Tally Prime Data Entry & Reconciliation",
+        "url": "https://www.freelancer.com/projects/financial-analysis/Tally-Prime-Data-Entry-Reconciliation",
+        "source": "freelancer",
+        "budget": "₹1500-12500 INR (~$134)",
+        "score": 81
+      },
+      {
+        "title": "US Macro Forecasting Analyst Needed",
+        "url": "https://www.freelancer.com/projects/data-analysis/Macro-Forecasting-Analyst-Needed",
+        "source": "freelancer",
+        "budget": "$50-100/hr USD",
+        "score": 76
+      },
+      {
+        "title": "Excel Invoice Recording & Reconciliation - 26/11/2026 13:08 EST",
+        "url": "https://www.freelancer.com/projects/accounting/Excel-Invoice-Recording-Reconciliation-40837484",
+        "source": "freelancer",
+        "budget": "$50-50/hr USD",
+        "score": 75
+      }
+    ]
+  },
   "inquiries": 0,
   "projects": [
     {
+      "no": "A",
+      "name": "1688 / 阿里选品到岸成本表",
+      "stage": "上线",
+      "price": "$32",
+      "url": "https://contra.com/s/EbsY6kQQ-1688alibaba-landed-cost-sheet-uk-us-eu-ca-au",
+      "listed": "2026-11-28",
+      "done": "2026-11-28"
+    },
+    {
+      "no": "B",
+      "name": "每周竞品价格表",
+      "stage": "上线",
+      "price": "$51",
+      "url": "https://contra.com/s/QOYNcR7N-weekly-competitor-prices-to-excelsheets-any-country",
+      "listed": "2026-11-28",
+      "done": "2026-11-28"
+    },
+    {
       "no": "02",
-      "name": "Shopify 供应商表格 → Shopify 导入 CSV",
-      "stage": "已上架",
+      "name": "Shopify 供应商表格转导入 CSV",
+      "stage": "上线",
       "price": "$49",
       "url": "https://contra.com/s/A7s6vYEg-supplier-spreadsheet-to-clean-shopify-import-csv-issue-report",
-      "listed": "2026-11-28 16:45"
+      "listed": "2026-11-28 16:45",
+      "done": "2026-11-28 16:45"
     },
     {
       "no": "05",
-      "name": "按客户自己的文件和流程定制的 Python 自动化脚本",
-      "stage": "已上架",
+      "name": "定制 Python 自动化脚本",
+      "stage": "上线",
       "price": "$40",
       "url": "https://contra.com/s/ErXoELeq-custom-python-script-for-your-excelcsvpdf-workflow",
-      "listed": "2026-11-28 16:45"
+      "listed": "2026-11-28 16:45",
+      "done": "2026-11-28 16:45"
     },
     {
       "no": "03",
-      "name": "Google Sheets / Apps Script 小企业自动化（发票/CRM/库存工具包）",
-      "stage": "待上架",
-      "price": null,
+      "name": "Google Sheets / Apps Script 自动化",
+      "stage": "暂缓",
+      "price": "$150",
       "url": null,
-      "listed": null
+      "listed": null,
+      "done": "2026-11-28"
     },
     {
       "no": "01",
       "name": "每周补货与采购计划表",
-      "stage": "待上架",
-      "price": null,
-      "url": null,
-      "listed": null
+      "stage": "上线",
+      "price": "$45",
+      "url": "https://contra.com/s/bkk7FPXF-weekly-restock-plan-with-stock-out-and-order-by-dates-excel",
+      "listed": null,
+      "done": "2026-11-28"
     },
     {
       "no": "04",
-      "name": "电商支付/结算对账表",
-      "stage": "待上架",
-      "price": null,
-      "url": null,
-      "listed": null
+      "name": "电商支付 / 结算对账表",
+      "stage": "上线",
+      "price": "$39",
+      "url": "https://contra.com/s/2OFrBRQc-reconcile-shopify-amazon-pay-pal-and-stripe-payouts-to-your-bank",
+      "listed": null,
+      "done": "2026-11-28"
+    },
+    {
+      "no": "06",
+      "name": "全球政府招标与 RFP 应答稿",
+      "stage": "上线",
+      "price": "$380 / $750 / $1,250 或 $950/月",
+      "url": "https://contra.com/s/2BZq7eNk-global-government-tender-and-rfp-response-drafting-checklist",
+      "listed": "2026-11-28 18:30",
+      "done": "2026-11-28 18:30"
+    },
+    {
+      "no": "07",
+      "name": "市场与竞品研究报告",
+      "stage": "上线",
+      "price": "$320 / $500 / $750 或 $150/月",
+      "url": "https://contra.com/s/BgebQeNR-market-and-competitor-research-any-country-every-figure-sourced",
+      "listed": "2026-11-28 18:36",
+      "done": "2026-11-28 18:36"
     }
   ]
 }
