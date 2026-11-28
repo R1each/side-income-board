@@ -35,7 +35,9 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 var(--sans);height:100%;min-height:100%}
 body{overflow-x:hidden}
-.gridbg{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(0,232,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,232,255,.035) 1px,transparent 1px);background-size:48px 48px;opacity:.5}
+.bgfx,.gridbg{position:fixed;inset:0;pointer-events:none;z-index:0}
+.gridbg{background-image:linear-gradient(rgba(0,232,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,232,255,.035) 1px,transparent 1px);background-size:48px 48px;animation:gridshift 48s linear infinite;opacity:.5}
+@keyframes gridshift{to{background-position:0 48px,48px 0}}
 .shell{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:8px 14px 10px;height:100vh;height:100dvh;display:grid;gap:8px;grid-template-columns:250px minmax(0,1fr) 312px;grid-template-rows:auto auto auto minmax(0,1fr) auto auto;grid-template-areas:"top top top" "tick tick tick" "hero hero hero" "agents flow logs" "foot foot foot" "bar bar bar"}
 .top{grid-area:top;display:flex;align-items:flex-start;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:8px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .brand .title{font-size:18px;font-weight:700;letter-spacing:.04em}
@@ -48,19 +50,21 @@ body{overflow-x:hidden}
 .head-right{text-align:right;color:var(--mut);font-size:12px}
 .run{display:flex;align-items:center;justify-content:flex-end;gap:6px;color:var(--tx);font-family:var(--mono);font-size:13px}
 .run-dot{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:0 0 auto}
-.run.on .run-dot{background:var(--green)}
-.run.stale .run-dot{background:var(--red)}
-.run.snap .run-dot{background:var(--amber)}
+.run.on .run-dot{background:var(--green);box-shadow:0 0 8px var(--green);animation:breathe 2s ease-in-out infinite}
+.run.stale .run-dot{background:var(--red);box-shadow:0 0 8px var(--red);animation:none}
+.run.snap .run-dot{background:var(--amber);animation:none}
+@keyframes breathe{50%{opacity:.45}}
 .nav{display:inline-block;margin-top:4px;color:var(--cyan);text-decoration:none;font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:2px 10px;background:transparent;cursor:pointer;font-family:var(--sans)}
 .nav:hover{background:rgba(0,232,255,.08)}
 .ticker{grid-area:tick;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:rgba(11,12,16,.85);height:26px;display:flex;align-items:center}
-.ticker-track{display:flex;align-items:center;gap:1.2rem;white-space:nowrap;padding:0 16px;font-family:var(--mono);font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;width:100%}
-.ticker-track span{color:var(--tx);flex:0 0 auto}
+.ticker-track{display:inline-flex;gap:2.2rem;white-space:nowrap;padding:0 16px;font-family:var(--mono);font-size:12px;color:var(--mut);animation:marquee 48s linear infinite;will-change:transform}
+.ticker-track span{color:var(--tx)}
 .ticker-track .g{color:var(--green)}.ticker-track .a{color:var(--amber)}.ticker-track .r{color:var(--red)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .hero{grid-area:hero;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px 8px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.2fr);gap:10px 14px;align-items:stretch;min-height:0}
 .hero-left h2{margin:0 0 2px;font-size:11px;letter-spacing:.16em;color:var(--mut);font-weight:500}
-.hero-pnl{font-family:var(--mono);font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1;margin:2px 0 8px;color:var(--green)}
-.hero-pnl.zero{color:var(--tx)}
+.hero-pnl{font-family:var(--mono);font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1;margin:2px 0 8px;text-shadow:0 0 18px color-mix(in srgb, var(--green) 45%, transparent);color:var(--green)}
+.hero-pnl.zero{color:var(--tx);text-shadow:0 0 16px rgba(232,238,247,.12)}
 .hero-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .hero-grid div{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
 .hero-grid .k{display:block;color:var(--dim);font-size:11px}
@@ -77,14 +81,15 @@ body{overflow-x:hidden}
 .book b{font-family:var(--mono);font-weight:600;color:var(--tx);font-size:13px;white-space:nowrap;margin-left:auto}
 .book .note{color:var(--dim);font-size:11px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .agents{grid-area:agents;display:flex;flex-direction:column;gap:6px;min-height:0}
-.acard{display:grid;grid-template-columns:44px 1fr auto;grid-template-rows:auto auto auto auto;gap:0 8px;padding:7px;background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:0}
+.acard{display:grid;grid-template-columns:44px 1fr auto;grid-template-rows:auto auto auto auto;gap:0 8px;padding:7px;background:var(--panel);border:1px solid var(--line);border-radius:12px;transition:border-color .3s,box-shadow .3s;min-height:0}
 .acard .tile{grid-row:1/3;width:40px;height:40px;border-radius:10px;background:#0a0c12;border:1px solid color-mix(in srgb, var(--ac,var(--cyan)) 45%, transparent);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--ac,var(--cyan));font-weight:700;font-size:14px;letter-spacing:.02em}
 .acard .nm{font-weight:700;font-size:14px;align-self:end}
 .acard .badge{grid-column:3;grid-row:1/3;align-self:center;font-family:var(--mono);font-size:10px;letter-spacing:.06em;border-radius:999px;padding:3px 7px;border:1px solid currentColor;color:var(--ac,var(--mut));background:color-mix(in srgb, var(--ac,var(--mut)) 12%, transparent)}
 .acard .badge.idle,.acard .badge.off{color:var(--mut);border-color:var(--line)}
 .acard .role{grid-column:2/4;color:var(--mut);font-size:12px}
 .acard .act{grid-column:1/4;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.acard.active{border-color:color-mix(in srgb, var(--ac) 70%, transparent)}
+.acard.active{border-color:color-mix(in srgb, var(--ac) 70%, #fff 0%);box-shadow:0 0 0 1px color-mix(in srgb, var(--ac) 40%, transparent),0 0 18px color-mix(in srgb, var(--ac) 28%, transparent);animation:cardpulse 3s ease-in-out infinite}
+@keyframes cardpulse{50%{box-shadow:0 0 0 1px color-mix(in srgb, var(--ac) 55%, transparent),0 0 24px color-mix(in srgb, var(--ac) 42%, transparent)}}
 .flow-wrap{grid-area:flow;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px 10px;min-width:0;min-height:0;display:flex;flex-direction:column}
 .sec-h{font-size:11px;letter-spacing:.16em;color:var(--mut);margin:0 0 6px;font-weight:500;display:flex;align-items:center;gap:8px}
 .term-cmd{font-family:var(--mono);letter-spacing:0;color:var(--dim);font-size:11px}
@@ -92,9 +97,16 @@ body{overflow-x:hidden}
 .pipe-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
 #pipeGlow{fill:none;stroke:rgba(0,232,255,.18);stroke-width:6;stroke-linecap:round;filter:blur(2px)}
 #pipePath{fill:none;stroke:rgba(180,220,255,.28);stroke-width:1.4;stroke-dasharray:5 7;stroke-linecap:round}
+.packets{position:absolute;inset:0;z-index:2;pointer-events:none}
+.pkt{position:absolute;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;pointer-events:none;will-change:transform;box-shadow:0 0 10px currentColor}
 .nodes{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:start}
 .node{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
-.node .orb{position:relative;width:48px;height:48px;border-radius:50%;background:#0a0c12;border:1px solid color-mix(in srgb, var(--ac) 55%, transparent);display:flex;align-items:center;justify-content:center;color:var(--ac);font-weight:700;font-size:14px}
+.node .orb{position:relative;width:48px;height:48px;border-radius:50%;background:#0a0c12;border:1px solid color-mix(in srgb, var(--ac) 55%, transparent);display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px color-mix(in srgb, var(--ac) 22%, transparent);color:var(--ac);font-weight:700;font-size:14px}
+.node .orb .radar{position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 68%,color-mix(in srgb, var(--ac) 70%, transparent) 86%,transparent 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));animation:sweep 4.2s linear infinite;pointer-events:none;display:none}
+.node.scanning .orb .radar{display:block}
+.node.active .orb{animation:orbpulse 2.8s ease-in-out infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@keyframes orbpulse{50%{box-shadow:0 0 22px color-mix(in srgb, var(--ac) 55%, transparent)}}
 .node .nm{font-size:12px;font-weight:700}
 .node .stt{font-size:11px;color:var(--dim);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .node .hold{display:flex;flex-direction:column;gap:3px;min-height:22px;width:100%}
@@ -111,7 +123,7 @@ body{overflow-x:hidden}
 .term{font-family:var(--mono);font-size:11px;line-height:1.45;flex:1;overflow:auto;background:#07080c;border-radius:8px;padding:8px;border:1px solid var(--line);color:#b8c0d0;min-height:0}
 .term .ln{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .term .t{color:var(--dim);margin-right:8px}
-.term .cur{display:inline-block;width:.6ch;height:1em;background:var(--green);margin-left:3px;vertical-align:-1px}
+.term .cur{display:inline-block;width:.6ch;height:1em;background:var(--green);margin-left:3px;animation:breathe 1.6s ease-in-out infinite;vertical-align:-1px}
 .dlog{flex:1;overflow:auto;min-height:0}
 .drow{display:grid;grid-template-columns:44px 52px minmax(0,1fr);gap:6px;padding:5px 2px;border-bottom:1px solid var(--line);font-size:12px;align-items:start}
 .drow .tm{font-family:var(--mono);color:var(--dim)}
@@ -124,7 +136,7 @@ body{overflow-x:hidden}
 .bar .cell{flex:1 0 auto;min-width:120px;padding:6px 10px;border-right:1px solid var(--line);display:flex;align-items:center;gap:8px;font-size:12px}
 .bar .cell:last-child{border-right:0}
 .bar i{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:0 0 auto}
-.bar .cell.active i{background:var(--ac)}
+.bar .cell.active i{background:var(--ac);box-shadow:0 0 8px var(--ac)}
 .bar .who{font-weight:700;color:var(--ac,#fff)}
 .bar .tagline{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .g{color:var(--green)}.r{color:var(--red)}.a{color:var(--amber)}.m{color:var(--mut)}
@@ -143,9 +155,15 @@ body{overflow-x:hidden}
   .term,.dlog{height:180px;flex:none}
   .bar{border-radius:12px}
 }
+@media(prefers-reduced-motion:reduce){
+  .gridbg,.bgfx{animation:none;display:none}
+  .ticker-track{animation:none;flex-wrap:wrap;white-space:normal;transform:none}
+  .acard.active,.node.active .orb,.node .orb .radar,.run.on .run-dot,.term .cur{animation:none}
+}
 </style>
 </head>
 <body>
+<canvas id="bgfx" class="bgfx" aria-hidden="true"></canvas>
 <div class="gridbg" aria-hidden="true"></div>
 <div class="shell">
   <header class="top">
@@ -169,6 +187,7 @@ body{overflow-x:hidden}
         <path id="pipeGlow"></path>
         <path id="pipePath"></path>
       </svg>
+      <div class="packets" id="packets"></div>
       <div class="nodes" id="nodes"></div>
     </div>
     <div class="tiles" id="tiles"></div>
@@ -193,6 +212,7 @@ const COLORS = {cyan:"#00e8ff",blue:"#4d8dff",amber:"#ffcc44",green:"#3effa8"};
 const MONO = {调研员:"调",制作员:"制",上架员:"上","R-工作":"R"};
 let lastData = null;
 let lastIso = null;
+let reduce = false;
 
 function esc(s){
   return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
@@ -247,7 +267,7 @@ function render(d){
   ].map(([k,v,cls]) => `<div class="hstat ${cls}"><span class="k">${k}</span><span class="v">${esc(v)}</span></div>`).join("");
 
   const tick = (d.ticker && d.ticker.length ? d.ticker : ["暂无流水"]).map(t => `<span>${esc(t)}</span>`).join("<span>·</span>");
-  document.getElementById("tickerTrack").innerHTML = tick;
+  document.getElementById("tickerTrack").innerHTML = tick + tick;
 
   const today = p.today || {};
   const week = p.week || {};
@@ -315,8 +335,10 @@ function renderPipeline(pipe){
   const nodes = pipe.nodes || [];
   document.getElementById("nodes").innerHTML = nodes.map(n => {
     const chips = (n.chips||[]).map(c => `<div class="chip${c.includes("等待")||c.includes("已交")?" muted":""}">${esc(c)}</div>`).join("");
-    return `<div class="node" style="--ac:${colorVar(n.color)}" data-id="${esc(n.id)}">
-      <div class="orb">${esc(MONO[n.name]||n.name.slice(0,1))}</div>
+    const scanning = n.status === "wait" || n.status === "doing";
+    const active = n.status === "wait" || n.status === "doing" || n.status === "active";
+    return `<div class="node ${scanning?"scanning":""} ${active?"active":""}" style="--ac:${colorVar(n.color)}" data-id="${esc(n.id)}">
+      <div class="orb">${esc(MONO[n.name]||n.name.slice(0,1))}<span class="radar"></span></div>
       <div class="nm">${esc(n.name)}</div>
       <div class="stt">${esc(n.hint||"")}</div>
       <div class="hold">${chips}</div>
@@ -372,8 +394,72 @@ async function load(){
   if(!lastData) document.getElementById("upd").textContent = "数据暂时读不到";
 }
 
+function particles(){
+  const c = document.getElementById("bgfx");
+  const ctx = c.getContext("2d");
+  let w=0,h=0,dots=[],raf;
+  function resize(){
+    w = c.width = window.innerWidth;
+    h = c.height = window.innerHeight;
+    const n = Math.min(48, Math.floor(w*h/28000));
+    dots = Array.from({length:n}, () => ({
+      x: Math.random()*w, y: Math.random()*h,
+      v: 0.12 + Math.random()*0.22, s: 0.7 + Math.random()*1.4,
+      a: 0.08 + Math.random()*0.12
+    }));
+  }
+  function tick(){
+    if(reduce){ ctx.clearRect(0,0,w,h); return; }
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle = "rgba(0,232,255,1)";
+    for(const d of dots){
+      d.y -= d.v;
+      if(d.y < -4){ d.y = h+4; d.x = Math.random()*w; }
+      ctx.globalAlpha = d.a;
+      ctx.fillRect(d.x, d.y, d.s, d.s);
+    }
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(tick);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  tick();
+}
+
+function packets(){
+  const box = document.getElementById("packets");
+  const path = document.getElementById("pipePath");
+  const pkts = [0, 0.38, 0.72].map((o,i) => {
+    const el = document.createElement("div");
+    el.className = "pkt";
+    el.style.color = i===1 ? "#4d8dff" : "#00e8ff";
+    el.style.background = "currentColor";
+    box.appendChild(el);
+    return {el, o, speed: 0.00008 + i*0.00002};
+  });
+  let last = performance.now();
+  function tick(now){
+    const dt = now - last; last = now;
+    const d = path.getAttribute("d") || "";
+    if(!reduce && d && path.getTotalLength){
+      try{
+        const len = path.getTotalLength();
+        for(const p of pkts){
+          p.o = (p.o + p.speed * dt) % 1;
+          const pt = path.getPointAtLength(p.o * len);
+          p.el.style.transform = `translate(${pt.x}px,${pt.y}px)`;
+        }
+      }catch(e){}
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
 window.addEventListener("resize", () => requestAnimationFrame(layoutPipe));
 clockTick(); setInterval(clockTick, 1000);
+particles();
+packets();
 load();
 setInterval(() => { load().catch(()=>{}); }, 10000);
 </script>
