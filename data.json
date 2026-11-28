@@ -1,0 +1,398 @@
+{
+  "asof": "2026-11-28 16:47",
+  "zone": "伦敦，Europe/London",
+  "counts": {
+    "live": 4,
+    "orders": 0,
+    "queued": 3,
+    "building": 0,
+    "today_projects": 5,
+    "rejected": 4,
+    "needs_owner": 3
+  },
+  "stations": [
+    {
+      "name": "调研员",
+      "glyph": "调",
+      "mode": "standby",
+      "color": "teal",
+      "tag": "待命 · 今日立项已交齐",
+      "detail": "第二次替换已交出：补货采购计划表、电商结算对账表。"
+    },
+    {
+      "name": "制作员",
+      "glyph": "制",
+      "mode": "standby",
+      "color": "steel",
+      "tag": "已交付 · 待上架 3 个",
+      "detail": "今日项目已全部做出样品包。未完成上架的仍在队列里。"
+    },
+    {
+      "name": "上架员",
+      "glyph": "上",
+      "mode": "working",
+      "color": "gold",
+      "tag": "今日已上架 2 个 · 待上架 3 个",
+      "detail": "只显示已公开的 Contra 链接和标价。"
+    },
+    {
+      "name": "Contra",
+      "glyph": "✓",
+      "mode": "live",
+      "color": "sage",
+      "tag": "已上线 4 个",
+      "detail": "公开标价的服务共 4 个，订单 0。浏览和咨询次数未统计。"
+    }
+  ],
+  "projects": [
+    {
+      "no": "02",
+      "name": "Shopify 供应商表格 → Shopify 导入 CSV",
+      "stage": "已上架",
+      "color": "sage",
+      "url": "https://contra.com/s/A7s6vYEg-supplier-spreadsheet-to-clean-shopify-import-csv-issue-report",
+      "price": "$49",
+      "listed": "2026-11-28 16:45",
+      "parts": [
+        [
+          "代码",
+          "done"
+        ],
+        [
+          "样例输出",
+          "done"
+        ],
+        [
+          "测试",
+          "done"
+        ],
+        [
+          "说明文档",
+          "done"
+        ],
+        [
+          "上架文案",
+          "done"
+        ],
+        [
+          "封面图",
+          "done"
+        ],
+        [
+          "上架",
+          "done"
+        ]
+      ],
+      "facts": [
+        "Contra 已上架，起价 $49。",
+        "记录时间 2026-11-28 16:45。"
+      ]
+    },
+    {
+      "no": "05",
+      "name": "按客户自己的文件和流程定制的 Python 自动化脚本",
+      "stage": "已上架",
+      "color": "sage",
+      "url": "https://contra.com/s/ErXoELeq-custom-python-script-for-your-excelcsvpdf-workflow",
+      "price": "$40",
+      "listed": "2026-11-28 16:45",
+      "parts": [
+        [
+          "代码",
+          "done"
+        ],
+        [
+          "样例输出",
+          "done"
+        ],
+        [
+          "测试",
+          "done"
+        ],
+        [
+          "说明文档",
+          "done"
+        ],
+        [
+          "上架文案",
+          "done"
+        ],
+        [
+          "封面图",
+          "done"
+        ],
+        [
+          "上架",
+          "done"
+        ]
+      ],
+      "facts": [
+        "Contra 已上架，起价 $40。",
+        "记录时间 2026-11-28 16:45。"
+      ]
+    },
+    {
+      "no": "03",
+      "name": "Google Sheets / Apps Script 小企业自动化（发票/CRM/库存工具包）",
+      "stage": "待上架",
+      "color": "gold",
+      "url": null,
+      "price": null,
+      "listed": null,
+      "parts": [
+        [
+          "代码",
+          "done"
+        ],
+        [
+          "样例输出",
+          "done"
+        ],
+        [
+          "测试",
+          "done"
+        ],
+        [
+          "说明文档",
+          "done"
+        ],
+        [
+          "上架文案",
+          "done"
+        ],
+        [
+          "封面图",
+          "done"
+        ]
+      ],
+      "facts": [
+        "38 项桩测试（尚未在真实账号跑过）。",
+        "样品包已完成，等待上架。未发布的建议价不在此显示。"
+      ]
+    },
+    {
+      "no": "01",
+      "name": "每周补货与采购计划表",
+      "stage": "待上架",
+      "color": "gold",
+      "url": null,
+      "price": null,
+      "listed": null,
+      "parts": [
+        [
+          "代码",
+          "done"
+        ],
+        [
+          "样例输出",
+          "done"
+        ],
+        [
+          "测试",
+          "done"
+        ],
+        [
+          "说明文档",
+          "done"
+        ],
+        [
+          "上架文案",
+          "done"
+        ],
+        [
+          "封面图",
+          "done"
+        ]
+      ],
+      "facts": [
+        "68 项测试通过。",
+        "样品包已完成，等待上架。未发布的建议价不在此显示。"
+      ]
+    },
+    {
+      "no": "04",
+      "name": "电商支付/结算对账表",
+      "stage": "待上架",
+      "color": "gold",
+      "url": null,
+      "price": null,
+      "listed": null,
+      "parts": [
+        [
+          "代码",
+          "done"
+        ],
+        [
+          "样例输出",
+          "done"
+        ],
+        [
+          "测试",
+          "done"
+        ],
+        [
+          "说明文档",
+          "done"
+        ],
+        [
+          "上架文案",
+          "done"
+        ],
+        [
+          "封面图",
+          "done"
+        ]
+      ],
+      "facts": [
+        "84 项测试通过。",
+        "样品包已完成，等待上架。未发布的建议价不在此显示。"
+      ]
+    }
+  ],
+  "live": [
+    {
+      "name": "1688 / 阿里选品到岸成本表",
+      "url": "https://contra.com/s/EbsY6kQQ-1688alibaba-landed-cost-sheet-uk-us-eu-ca-au",
+      "price": "$32",
+      "listed": "2026-11-28",
+      "detail": "英、美、欧、加、澳",
+      "orders": 0,
+      "views": "未统计"
+    },
+    {
+      "name": "每周竞品价格表",
+      "url": "https://contra.com/s/QOYNcR7N-weekly-competitor-prices-to-excelsheets-any-country",
+      "price": "$51",
+      "listed": "2026-11-28",
+      "detail": "任何国家的网店",
+      "orders": 0,
+      "views": "未统计"
+    },
+    {
+      "name": "Shopify 供应商表格 → Shopify 导入 CSV",
+      "url": "https://contra.com/s/A7s6vYEg-supplier-spreadsheet-to-clean-shopify-import-csv-issue-report",
+      "price": "$49",
+      "listed": "2026-11-28 16:45",
+      "detail": "",
+      "orders": 0,
+      "views": "未统计"
+    },
+    {
+      "name": "按客户自己的文件和流程定制的 Python 自动化脚本",
+      "url": "https://contra.com/s/ErXoELeq-custom-python-script-for-your-excelcsvpdf-workflow",
+      "price": "$40",
+      "listed": "2026-11-28 16:45",
+      "detail": "",
+      "orders": 0,
+      "views": "未统计"
+    }
+  ],
+  "rejected": [
+    [
+      "原 #1",
+      "PDF 对账单转 CSV",
+      "网上有免费工具"
+    ],
+    [
+      "原 #4",
+      "Excel 客户名单去重",
+      "网上有免费工具"
+    ],
+    [
+      "替换 #1",
+      "每周竞品价格监控",
+      "和已上线服务重复"
+    ],
+    [
+      "替换 #4",
+      "跨渠道利润周报",
+      "免费替代太强"
+    ]
+  ],
+  "routines": [
+    {
+      "name": "每日立项调研",
+      "detail": "工作日 9:00 左右",
+      "next": "下次 11/30 9:00"
+    },
+    {
+      "name": "接单收件箱检查",
+      "detail": "每 2 小时（8:00–22:00），含 Contra 询价",
+      "next": "运行中"
+    },
+    {
+      "name": "GitHub 赏金扫描",
+      "detail": "工作日",
+      "next": "下次 11/30"
+    }
+  ],
+  "needs_owner": [
+    [
+      "Smartcat",
+      "需要身份验证"
+    ],
+    [
+      "Freelancer",
+      "短信营销开关会自己弹回开启，需在 App 里关闭"
+    ],
+    [
+      "Gengo",
+      "激活链接报错，可以起草一封给客服的邮件"
+    ]
+  ],
+  "events": [
+    {
+      "t": null,
+      "who": "R-工作",
+      "txt": "Contra 两项服务改成全球版",
+      "tone": "ok"
+    },
+    {
+      "t": null,
+      "who": "R-工作",
+      "txt": "砍掉 PDF 对账单转 CSV、Excel 去重：网上有免费工具",
+      "tone": "bad"
+    },
+    {
+      "t": "16:27",
+      "who": "调研员",
+      "txt": "第二次替换：每周补货与采购计划表、电商支付结算对账表",
+      "tone": "ok"
+    },
+    {
+      "t": "16:45",
+      "who": "上架员",
+      "txt": "Shopify 供应商表格 → Shopify 导入 CSV 已上架 Contra，起价 $49",
+      "tone": "ok"
+    },
+    {
+      "t": "16:45",
+      "who": "上架员",
+      "txt": "按客户自己的文件和流程定制的 Python 自动化脚本 已上架 Contra，起价 $40",
+      "tone": "ok"
+    },
+    {
+      "t": null,
+      "who": "制作员",
+      "txt": "Google Sheets / Apps Script 小企业自动化（发票/CRM/库存工具包） 样品包完成，状态=待上架",
+      "tone": "ok"
+    },
+    {
+      "t": null,
+      "who": "制作员",
+      "txt": "每周补货与采购计划表 样品包完成，状态=待上架",
+      "tone": "ok"
+    },
+    {
+      "t": null,
+      "who": "制作员",
+      "txt": "电商支付/结算对账表 样品包完成，状态=待上架",
+      "tone": "ok"
+    }
+  ],
+  "gate": {
+    "start": "2026-11-28",
+    "end": "2026-12-05",
+    "note": "上线满 7 天仍无浏览、咨询或成交，就下架或改掉。浏览和咨询次数尚未统计。"
+  }
+}
