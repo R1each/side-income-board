@@ -16,41 +16,61 @@
 html,body{margin:0;background:var(--bg);color:var(--text);font-size:var(--body);line-height:var(--body-lh);
   font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .wrap{position:relative;overflow:hidden;min-height:100vh}
-.bg-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% -8%, rgba(126,182,196,.10), transparent 58%)}
-.floor-clip{position:absolute;left:0;right:0;top:0;height:420px;overflow:hidden;pointer-events:none}
-.floor{position:absolute;left:-50%;right:-50%;bottom:0;height:240px;
-  background-image:linear-gradient(rgba(126,182,196,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(126,182,196,.09) 1px,transparent 1px);
+#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.bg-glow{position:absolute;inset:0;pointer-events:none;z-index:0;background:
+  radial-gradient(ellipse at 50% -8%, rgba(126,182,196,.14), transparent 58%),
+  radial-gradient(ellipse at 90% 70%, rgba(138,163,194,.07), transparent 46%)}
+.floor-clip{position:absolute;left:0;right:0;top:0;height:520px;overflow:hidden;pointer-events:none;z-index:0}
+.floor{position:absolute;left:-50%;right:-50%;bottom:0;height:300px;
+  background-image:linear-gradient(rgba(126,182,196,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(126,182,196,.13) 1px,transparent 1px);
   background-size:56px 56px,56px 56px;transform:perspective(420px) rotateX(62deg);transform-origin:50% 100%;
-  -webkit-mask-image:linear-gradient(to top,black 10%,transparent 92%);mask-image:linear-gradient(to top,black 10%,transparent 92%);
-  animation:floor 14s linear infinite}
+  -webkit-mask-image:linear-gradient(to top,black 12%,transparent 92%);mask-image:linear-gradient(to top,black 12%,transparent 92%);
+  animation:floor 12s linear infinite}
+.scan{position:absolute;left:0;right:0;height:120px;pointer-events:none;z-index:1;
+  background:linear-gradient(180deg, transparent, rgba(126,182,196,.07), transparent);
+  animation:scan 9s ease-in-out infinite}
 @keyframes floor{to{background-position:0 56px,0 0}}
+@keyframes scan{0%{top:-140px}100%{top:110%}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes rspin{to{transform:rotate(-360deg)}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes breathe{0%,100%{opacity:.72}50%{opacity:1}}
+@keyframes breathe{0%,100%{opacity:.65}50%{opacity:1}}
+@keyframes ping{0%{transform:scale(.7);opacity:.45}100%{transform:scale(2.1);opacity:0}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 1px rgba(126,182,196,.16),0 0 14px rgba(126,182,196,.05)}
+  50%{box-shadow:0 0 0 1px rgba(126,182,196,.38),0 0 22px rgba(126,182,196,.14)}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes draw{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+@keyframes dash{to{stroke-dashoffset:-24}}
+@keyframes shimmer{0%{background-position:0 0}100%{background-position:40px 0}}
+.still .floor,.still .scan,.still #stars{animation:none !important}
 .still *,.still *::before,.still *::after{animation:none !important;transition:none !important}
-.inner{position:relative;max-width:1180px;margin:0 auto;padding:28px 24px 64px}
+.inner{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:28px 24px 64px}
 @media(max-width:720px){.inner{padding:20px 14px 48px}}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
 .kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--label-size);letter-spacing:1.2px;color:var(--teal);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--sage);flex:none}
+.dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--sage);flex:none;animation:breathe 3.2s ease-in-out infinite}
+.dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--sage);animation:ping 3.2s ease-out infinite}
 h1{font-size:36px;font-weight:700;letter-spacing:.4px;margin:8px 0 10px;line-height:1.25}
 @media(max-width:720px){h1{font-size:28px}}
 .lede{max-width:640px}
 .clock{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:36px;font-weight:650;letter-spacing:1px}
-@media(max-width:720px){.clock{font-size:28px}.clockbox{text-align:left} .clockbox{text-align:left}}
 .clockbox{text-align:right}
-@media(max-width:720px){.clockbox{text-align:left}}
+@media(max-width:720px){.clock{font-size:28px}.clockbox{text-align:left}}
 .sub{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--label-size);color:var(--label);margin-top:2px}
 button{background:transparent;border:1px solid rgba(126,182,196,.45);color:var(--text);font:inherit;font-size:var(--label-size);line-height:var(--label-lh);padding:5px 12px;cursor:pointer;border-radius:6px}
+.ticker{margin-top:18px;border:1px solid var(--line);border-radius:999px;overflow:hidden;position:relative;background:rgba(20,32,44,.72)}
+.ticker-track{display:flex;width:max-content;animation:ticker 42s linear infinite;padding:9px 0}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-item{display:inline-flex;align-items:center;gap:8px;padding:0 22px;white-space:nowrap;font-size:var(--label-size);color:var(--label)}
+.ticker-item b{color:var(--text);font-weight:650}
+.tick{width:7px;height:7px;border-radius:50%;flex:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:14px;margin-top:22px}
 .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
 .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .grid-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;align-items:start}
-.panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;min-width:0;animation:rise .9s ease both;transition:border-color .45s ease,box-shadow .45s ease}
-.panel:hover{border-color:rgba(126,182,196,.55);box-shadow:0 4px 18px rgba(0,0,0,.18)}
-.corner{position:absolute;width:11px;height:11px;border-style:solid;border-width:0;pointer-events:none}
+.panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;min-width:0;animation:rise .9s ease both, glow 6.5s ease-in-out infinite;transition:border-color .45s ease,box-shadow .45s ease}
+.panel:hover{border-color:rgba(126,182,196,.6)}
+.corner{position:absolute;width:11px;height:11px;border-style:solid;border-width:0;pointer-events:none;z-index:1}
 .tl{left:-1px;top:-1px;border-left-width:2px;border-top-width:2px}
 .tr{right:-1px;top:-1px;border-right-width:2px;border-top-width:2px}
 .bl{left:-1px;bottom:-1px;border-left-width:2px;border-bottom-width:2px}
@@ -58,20 +78,22 @@ button{background:transparent;border:1px solid rgba(126,182,196,.45);color:var(-
 .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:36px 0 14px}
 .code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--label-size);color:var(--teal);letter-spacing:1px;border:1px solid rgba(126,182,196,.35);padding:2px 8px;border-radius:4px}
 .head h2{font-size:20px;font-weight:650;margin:0;letter-spacing:.3px}
-.rule{flex:1;min-width:32px;height:1px;background:rgba(126,182,196,.22);align-self:center}
+.rule{flex:1;min-width:32px;height:1px;background:linear-gradient(90deg,rgba(126,182,196,.45),transparent);align-self:center}
 .aside{font-size:var(--label-size);line-height:var(--label-lh);color:var(--label)}
 .cap{font-size:var(--label-size);line-height:var(--label-lh);color:var(--label)}
 .metric{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:28px;font-weight:700}
 .tag{display:inline-block;padding:2px 9px;border:1px solid;background:transparent;font-size:var(--label-size);line-height:var(--label-lh);border-radius:4px}
 .avatar{position:relative;width:64px;height:64px;flex:none}
-.ring{position:absolute;inset:-3px;border-radius:50%;border:1px dashed;animation:spin 18s linear infinite}
-.ring2{position:absolute;inset:3px;border-radius:50%;border-top:2px solid;border-bottom:2px solid;border-left:2px solid transparent;border-right:2px solid transparent;animation:rspin 10s linear infinite}
+.ring{position:absolute;inset:-3px;border-radius:50%;border:1px dashed;animation:spin 16s linear infinite}
+.ring2{position:absolute;inset:3px;border-radius:50%;border-top:2px solid;border-bottom:2px solid;border-left:2px solid transparent;border-right:2px solid transparent;animation:rspin 9s linear infinite}
 .hex{position:absolute;inset:11px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
 .pip{position:absolute;right:1px;bottom:3px;width:10px;height:10px;border-radius:50%}
-.working .pip{animation:breathe 3.6s ease-in-out infinite}
+.pip::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid currentColor;opacity:.7;animation:ping 3.4s ease-out infinite}
+.working .pip{animation:breathe 3.2s ease-in-out infinite}
 .row{display:flex;gap:14px;align-items:center}
 .cells{display:grid;gap:4;margin-top:14px}
 .cell{height:8px;border-radius:2px}
+.cell.doing{background-size:16px 16px;animation:shimmer 1.6s linear infinite}
 .parts{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:var(--label-size);line-height:var(--label-lh)}
 .facts{max-height:0;opacity:0;overflow:hidden;transition:max-height .5s ease,opacity .4s ease}
 .facts.open{max-height:360px;opacity:1}
@@ -83,12 +105,15 @@ button{background:transparent;border:1px solid rgba(126,182,196,.45);color:var(-
 .foot{font-size:var(--label-size);line-height:var(--label-lh);color:var(--label);margin-top:28px}
 a{color:var(--text);font-weight:650;text-decoration:none;border-bottom:1px solid rgba(126,182,196,.5)}
 .status{margin:0 0 10px;font-size:var(--label-size);color:var(--label)}
+.gauge-arc{transition:stroke-dasharray 1.6s ease}
 </style>
 </head>
 <body>
 <div class="wrap" id="root">
+  <canvas id="stars" aria-hidden="true"></canvas>
   <div class="bg-glow" aria-hidden="true"></div>
   <div class="floor-clip" aria-hidden="true"><div class="floor" id="floor"></div></div>
+  <div class="scan" id="scan" aria-hidden="true"></div>
   <div class="inner">
     <div class="top">
       <div>
@@ -102,15 +127,18 @@ a{color:var(--text);font-weight:650;text-decoration:none;border-bottom:1px solid
         <button type="button" id="motionBtn" style="margin-top:10px">减少动画</button>
       </div>
     </div>
+    <div class="ticker" id="ticker" hidden>
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
     <p class="status" id="loadStatus">正在读取最新数据…</p>
     <div class="grid" id="counters"></div>
-    <div class="head"><span class="code">PIPE</span><h2>数据流水线</h2><span class="rule"></span><span class="aside">光点表示有交接；虚线表示今天还没有</span></div>
+    <div class="head"><span class="code">PIPE</span><h2>数据流水线</h2><span class="rule"></span><span class="aside">光点沿调研 → 制作 → 上架流动</span></div>
     <div class="panel" id="pipePanel" style="padding:14px">
       <span class="corner tl" style="border-color:var(--teal)"></span>
       <span class="corner tr" style="border-color:var(--teal)"></span>
       <span class="corner bl" style="border-color:var(--teal)"></span>
       <span class="corner br" style="border-color:var(--teal)"></span>
-      <canvas id="pipe" role="img" aria-label="项目流水线" style="display:block;width:100%"></canvas>
+      <canvas id="pipe" role="img" aria-label="项目流水线：调研员、制作员、上架员" style="display:block;width:100%"></canvas>
     </div>
     <div class="head"><span class="code">TEAM</span><h2>四个工位</h2><span class="rule"></span></div>
     <div class="grid-2" id="stations"></div>
@@ -151,6 +179,7 @@ const RELAYS=[
 const GATE_START=Date.UTC(2026,10,28,0,0);
 const GATE_END=Date.UTC(2026,11,5,0,0);
 let DATA=null, motion=true, pinned=null, showLog=false, pipeObs=null;
+let lastCountKey="", lastEventKey="", lastStationKey="";
 
 try{
   if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){ motion=false; }
@@ -171,8 +200,28 @@ function clockTick(){
 }
 function applyMotion(){
   document.getElementById("root").classList.toggle("still", !motion);
-  document.getElementById("floor").style.animation=motion? "floor 14s linear infinite":"none";
+  document.getElementById("floor").style.animation=motion? "floor 12s linear infinite":"none";
+  document.getElementById("scan").style.animation=motion? "scan 9s ease-in-out infinite":"none";
   document.getElementById("motionBtn").textContent=motion? "减少动画":"打开动画";
+  const track=document.getElementById("tickerTrack");
+  if(track) track.style.animation=motion? "ticker 42s linear infinite":"none";
+  startStars();
+}
+
+function rollTo(el, target){
+  const end=Number(target)||0;
+  if(!motion){ el.textContent=String(end).padStart(2,"0"); return; }
+  const start=Number(el.dataset.now||0);
+  if(start===end && el.textContent.length){ el.textContent=String(end).padStart(2,"0"); return; }
+  el.dataset.now=String(end);
+  const t0=performance.now(), dur=900;
+  const step=(t)=>{
+    const p=Math.min(1,(t-t0)/dur);
+    const eased=1-Math.pow(1-p,3);
+    el.textContent=String(Math.round(start+(end-start)*eased)).padStart(2,"0");
+    if(p<1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 
 function render(data){
@@ -189,11 +238,22 @@ function render(data){
     [c.rejected??0,"退回方向",COLORS.rose],
     [c.needs_owner??0,"待本人处理",COLORS.gold],
   ];
-  document.getElementById("counters").innerHTML=metrics.map(([v,l,col])=>`
-    <div class="panel" style="padding:14px 14px 12px">${corners(col)}
-      <div class="metric" style="color:${col}">${String(v).padStart(2,"0")}</div>
-      <div class="cap" style="margin-top:6px">${esc(l)}</div>
-    </div>`).join("");
+  const countKey=JSON.stringify(metrics.map(m=>m[0]));
+  if(countKey!==lastCountKey){
+    document.getElementById("counters").innerHTML=metrics.map(([v,l,col],i)=>`
+      <div class="panel" style="padding:14px 14px 12px;animation-delay:${i*70}ms">${corners(col)}
+        <div class="metric" style="color:${col}" data-metric="${i}">${String(v).padStart(2,"0")}</div>
+        <div class="cap" style="margin-top:6px">${esc(l)}</div>
+      </div>`).join("");
+    metrics.forEach((m,i)=>{
+      const el=document.querySelector('[data-metric="'+i+'"]');
+      if(el){ el.dataset.now="0"; el.textContent="00"; rollTo(el,m[0]); }
+    });
+    lastCountKey=countKey;
+  }
+  const eventKey=JSON.stringify((data.events||[]).map(e=>[e.t,e.who,e.txt]));
+  if(eventKey!==lastEventKey){ renderTicker(data.events||[]); lastEventKey=eventKey; }
+  const stationKey=JSON.stringify((data.stations||[]).map(s=>[s.name,s.mode,s.tag]));
   renderStations(data.stations||[]);
   renderProjects(data.projects||[]);
   renderLive(data.live||[], data.gate||{});
@@ -202,7 +262,20 @@ function render(data){
   renderRoutines(data.routines||[]);
   renderNeeds(data.needs_owner||[]);
   document.getElementById("foot").textContent=`时钟和倒计时按你的设备时间实时走；项目数据是 ${data.asof||""}（${data.zone||"伦敦"}）的快照，有变化时会自动更新。流水线光点只是动效，不代表数量。浏览和咨询次数未统计，没有编造。本页不含密码、邮箱或账户信息。`;
-  startPipe(data);
+  if(stationKey!==lastStationKey){ startPipe(data); lastStationKey=stationKey; }
+}
+
+function renderTicker(events){
+  const box=document.getElementById("ticker");
+  const track=document.getElementById("tickerTrack");
+  if(!events.length){ box.hidden=true; return; }
+  box.hidden=false;
+  const items=events.map(e=>{
+    const col=e.tone==="ok"?COLORS.sage:e.tone==="bad"?COLORS.rose:COLORS.teal;
+    return `<span class="ticker-item"><span class="tick" style="background:${col};box-shadow:0 0 8px ${hexA(col,.55)}"></span><span style="font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--label)">${esc(e.t||"今天")}</span><b>${esc(e.who)}</b>${esc(e.txt)}</span>`;
+  }).join("");
+  track.innerHTML=items+items;
+  track.style.animation=motion? "ticker 42s linear infinite":"none";
 }
 
 function avatar(st){
@@ -212,7 +285,7 @@ function avatar(st){
     <div class="ring" style="border-color:${hexA(color,.45)}"></div>
     <div class="ring2" style="border-top-color:${hexA(color,.8)};border-bottom-color:${hexA(color,.8)}"></div>
     <div class="hex" style="background:linear-gradient(160deg, ${hexA(color,.28)}, #1A2734 72%)">${esc(st.glyph||"")}</div>
-    <span class="pip" style="background:${mode==="working"?COLORS.sage:mode==="queued"?COLORS.gold:COLORS.teal}"></span>
+    <span class="pip" style="background:${mode==="working"?COLORS.sage:mode==="queued"?COLORS.gold:COLORS.teal};color:${mode==="working"?COLORS.sage:mode==="queued"?COLORS.gold:COLORS.teal}"></span>
   </div>`;
 }
 function renderStations(list){
@@ -235,7 +308,9 @@ function renderProjects(list){
     const open=pinned===i;
     const cells=parts.map(x=>{
       const bg=x[1]==="todo"?hexA(COLORS.teal,.12):x[1]==="doing"?hexA(color,.55):color;
-      return `<div class="cell" style="background:${bg}"></div>`;
+      const cls=x[1]==="doing"?" cell doing":"";
+      const extra=x[1]==="doing"?`;background-image:repeating-linear-gradient(-45deg, ${hexA(color,.8)} 0 8px, ${hexA(color,.35)} 8px 16px);background-size:16px 16px`:"";
+      return `<div class="cell${cls}" style="background:${bg}${extra}"></div>`;
     }).join("");
     const partLabels=parts.map(x=>{
       const col=x[1]==="done"?COLORS.sage:x[1]==="doing"?COLORS.gold:COLORS.label;
@@ -278,7 +353,7 @@ function gauge(day,color){
   return `<svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="7 天观察第 ${day} 天" style="flex:none">
     ${ticks}
     <circle cx="60" cy="60" r="${r}" fill="none" stroke="${hexA(color,.16)}" stroke-width="7"/>
-    <circle cx="60" cy="60" r="${r}" fill="none" stroke="${color}" stroke-width="7" stroke-dasharray="${dash}" transform="rotate(-90 60 60)"/>
+    <circle class="gauge-arc" cx="60" cy="60" r="${r}" fill="none" stroke="${color}" stroke-width="7" stroke-dasharray="${dash}" transform="rotate(-90 60 60)"/>
     <text x="60" y="58" text-anchor="middle" fill="#E6EDF3" font-size="22" font-weight="700">D${day}</text>
     <text x="60" y="76" text-anchor="middle" fill="#C5D0DA" font-size="13">/ 7 天</text>
   </svg>`;
@@ -334,7 +409,7 @@ function renderRoutines(list){
 function renderNeeds(list){
   const rows=list.map((x,i)=>`
     <div style="display:flex;gap:12px;padding:10px 0;${i?"border-top:1px solid "+hexA(COLORS.gold,.22):""}">
-      <span style="margin-top:7px;width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none"></span>
+      <span class="pip" style="position:relative;margin-top:7px;width:8px;height:8px;background:var(--gold);color:var(--gold);flex:none"></span>
       <div><div style="font-weight:650">${esc(x[0])}</div><div class="cap">${esc(x[1]||"")}</div></div>
     </div>`).join("");
   document.getElementById("needs").innerHTML=`<div class="panel">${corners(COLORS.gold)}${rows}</div>`;
@@ -348,14 +423,13 @@ function startPipe(data){
   if(pipeRaf) cancelAnimationFrame(pipeRaf);
   const stations=(data.stations||[]).slice(0,4);
   const queued=(data.counts||{}).queued||0;
-  const listed=stations[2] && /已上架/.test(stations[2].tag||"") ? 1 : 0;
   const ctx=canvas.getContext("2d");
   if(!ctx) return;
   const font=getComputedStyle(document.body).fontFamily;
   const SEG=[
-    {rate:0,label:"今日立项已交齐",color:COLORS.teal},
-    {rate: queued?3:0,label: queued?`待上架 ${queued} 个`:"已全部上架",color:COLORS.steel},
-    {rate:0,label:"新上架走公开链接",color:COLORS.gold},
+    {rate:4,label:"调研 → 制作",color:COLORS.teal},
+    {rate: queued?5:3,label: queued?`制作 → 上架 · 待上架 ${queued} 个`:"制作 → 上架",color:COLORS.steel},
+    {rate:2,label:"上架 → 已发布链接",color:COLORS.gold},
   ];
   let W=0,H=0,visible=true,last=performance.now();
   const acc=[0,0,0]; const ps=[];
@@ -375,32 +449,41 @@ function startPipe(data){
     const t=now/1000; const P=[0,1,2,3].map(pos);
     for(let s=0;s<3;s++){
       const a=P[s],b=P[s+1],sg=SEG[s];
-      ctx.save(); ctx.lineWidth=sg.rate?2:1.25; ctx.strokeStyle=hexA(sg.color,sg.rate?.55:.32);
-      if(!sg.rate){ctx.setLineDash([6,8]); ctx.lineDashOffset=live? -t*8:0}
-      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); ctx.restore();
+      ctx.save();
+      ctx.lineWidth=3; ctx.strokeStyle=hexA(sg.color,.18);
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+      ctx.lineWidth=1.6; ctx.strokeStyle=hexA(sg.color,.7);
+      ctx.setLineDash([7,8]); ctx.lineDashOffset=live? -t*18:0;
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+      ctx.restore();
       const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
       ctx.font="13px "+font; ctx.fillStyle="#C5D0DA"; ctx.textAlign=narrow()?"left":"center"; ctx.textBaseline="alphabetic";
       ctx.fillText(sg.label, narrow()?mx+56:mx, narrow()?my+5:my-16);
     }
     if(live){
-      for(let s=0;s<3;s++){ acc[s]+=SEG[s].rate*dt; while(acc[s]>=1){acc[s]-=1; if(ps.length<36) ps.push({seg:s,t:0,v:.07+Math.random()*.05,off:Math.random()*6.28,size:1.4+Math.random()*.8})} }
+      for(let s=0;s<3;s++){ acc[s]+=SEG[s].rate*dt; while(acc[s]>=1){acc[s]-=1; if(ps.length<48) ps.push({seg:s,t:0,v:.08+Math.random()*.05,off:Math.random()*6.28,size:1.6+Math.random()*1.1})} }
     }
     for(let i=ps.length-1;i>=0;i--){
       const p=ps[i]; p.t+=p.v*dt; if(p.t>=1){ps.splice(i,1);continue}
       const a=P[p.seg],b=P[p.seg+1],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
-      const wv=Math.sin(p.t*8+p.off)*3*Math.sin(p.t*Math.PI);
+      const wv=Math.sin(p.t*8+p.off)*4*Math.sin(p.t*Math.PI);
       const x=a.x+dx*p.t+(-dy/len)*wv, y=a.y+dy*p.t+(dx/len)*wv;
-      ctx.fillStyle=hexA(SEG[p.seg].color,.85); ctx.beginPath(); ctx.arc(x,y,p.size,0,6.283); ctx.fill();
+      ctx.fillStyle=hexA(SEG[p.seg].color,.2); ctx.beginPath(); ctx.arc(x,y,p.size*2.4,0,6.283); ctx.fill();
+      ctx.fillStyle=hexA(SEG[p.seg].color,.9); ctx.beginPath(); ctx.arc(x,y,p.size,0,6.283); ctx.fill();
     }
     stations.forEach((s,i)=>{
       const {x,y}=P[i]; const R=28; const color=COLORS[s.color]||COLORS.teal;
-      const sp=s.mode==="working"?0.35:0.18;
-      ctx.fillStyle=hexA(color,.10); ctx.beginPath(); ctx.arc(x,y,R+16,0,6.283); ctx.fill();
-      ctx.lineWidth=1.5; ctx.strokeStyle=hexA(color,.7);
-      ctx.beginPath(); ctx.arc(x,y,R+10,t*sp,t*sp+1.5); ctx.stroke();
-      ctx.beginPath(); ctx.arc(x,y,R+10,t*sp+3.14,t*sp+4.4); ctx.stroke();
-      hex(x,y,R); ctx.fillStyle="#1A2734"; ctx.fill(); ctx.lineWidth=1.75; ctx.strokeStyle=hexA(color,.9); ctx.stroke();
+      const sp=s.mode==="working"?0.4:0.2;
+      ctx.fillStyle=hexA(color,.12); ctx.beginPath(); ctx.arc(x,y,R+18,0,6.283); ctx.fill();
+      const ph=(t*0.35+i*0.2)%1;
+      ctx.strokeStyle=hexA(color,0.35*(1-ph)); ctx.lineWidth=1.4;
+      ctx.beginPath(); ctx.arc(x,y,R+8+ph*16,0,6.283); ctx.stroke();
+      ctx.lineWidth=1.6; ctx.strokeStyle=hexA(color,.75);
+      ctx.beginPath(); ctx.arc(x,y,R+11,t*sp,t*sp+1.6); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x,y,R+11,t*sp+3.14,t*sp+4.5); ctx.stroke();
+      hex(x,y,R); ctx.fillStyle="#1A2734"; ctx.fill(); ctx.lineWidth=1.75; ctx.strokeStyle=hexA(color,.95); ctx.stroke();
       ctx.fillStyle="#E6EDF3"; ctx.font="600 18px "+font; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText(s.glyph||"",x,y+1);
+      const orb=t*0.8; ctx.fillStyle=color; ctx.beginPath(); ctx.arc(x+Math.cos(orb)*(R+11), y+Math.sin(orb)*(R+11), 3, 0, 6.283); ctx.fill();
       ctx.textBaseline="alphabetic"; ctx.textAlign=narrow()?"left":"center";
       const lx=narrow()?x+R+28:x, ly=narrow()?y-10:y+R+34;
       ctx.fillStyle="#E6EDF3"; ctx.font="650 16px "+font; ctx.fillText(s.name||"",lx,ly);
@@ -423,6 +506,59 @@ function startPipe(data){
   if(motion) pipeRaf=requestAnimationFrame(frame);
   else draw(performance.now(),0,false);
   pipeState={ro,io};
+}
+
+let starRaf=0, starState=null;
+function startStars(){
+  const canvas=document.getElementById("stars");
+  if(!canvas) return;
+  if(starRaf) cancelAnimationFrame(starRaf);
+  const ctx=canvas.getContext("2d");
+  if(!ctx) return;
+  let W=0,H=0,visible=true;
+  const dpr=Math.min(1.25, window.devicePixelRatio||1);
+  const dots=[];
+  const resize=()=>{
+    W=canvas.clientWidth||window.innerWidth; H=canvas.clientHeight||window.innerHeight;
+    canvas.width=Math.floor(W*dpr); canvas.height=Math.floor(H*dpr);
+    canvas.style.width="100%"; canvas.style.height="100%";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.min(55, Math.max(28, Math.floor(W*H/18000)));
+    dots.length=0;
+    for(let i=0;i<n;i++){
+      dots.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.18,vy:(Math.random()-.35)*.16,r:1+Math.random()*1.3,a:.18+Math.random()*.28});
+    }
+  };
+  resize();
+  if(starState && starState.ro) starState.ro.disconnect();
+  if(starState && starState.io) starState.io.disconnect();
+  const ro=typeof ResizeObserver!=="undefined"?new ResizeObserver(()=>resize()):null;
+  if(ro) ro.observe(canvas);
+  const io=typeof IntersectionObserver!=="undefined"?new IntersectionObserver(es=>{visible=es.length?es[0].isIntersecting:true}):null;
+  if(io) io.observe(canvas);
+  const tick=(now)=>{
+    starRaf=requestAnimationFrame(tick);
+    if(!motion || !visible || document.hidden) return;
+    ctx.clearRect(0,0,W,H);
+    for(const d of dots){
+      d.x+=d.vx; d.y+=d.vy;
+      if(d.x<0)d.x=W; if(d.x>W)d.x=0; if(d.y<0)d.y=H; if(d.y>H)d.y=0;
+      ctx.fillStyle=`rgba(126,182,196,${d.a})`;
+      ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,6.283); ctx.fill();
+    }
+    for(let i=0;i<dots.length;i++){
+      for(let j=i+1;j<dots.length;j++){
+        const a=dots[i],b=dots[j],dx=a.x-b.x,dy=a.y-b.y,dist=Math.hypot(dx,dy);
+        if(dist<110){
+          ctx.strokeStyle=`rgba(126,182,196,${0.08*(1-dist/110)})`;
+          ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+        }
+      }
+    }
+  };
+  if(motion) starRaf=requestAnimationFrame(tick);
+  else { ctx.clearRect(0,0,W,H); }
+  starState={ro,io};
 }
 
 async function load(){
