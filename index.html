@@ -4,236 +4,252 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#f3eadc">
+<meta name="theme-color" content="#eef3f8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Work 工作台">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Noto+Serif+SC:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Work 工作台</title>
 <style>
 :root{
-  --bg:#f3eadc;
-  --paper:#fffaf2;
-  --paper2:#f8f1e6;
-  --ink:#3a2f27;
-  --mut:#7a6a5c;
-  --dim:#a39484;
-  --line:#e6d7c4;
-  --orange:#d86a2f;
-  --orange-s:#f3d2bc;
-  --teal:#1f8a7e;
-  --teal-s:#cce8e3;
-  --gold:#c7922b;
-  --gold-s:#f3e2b8;
-  --rose:#c45c4a;
-  --ok:#2f7d4a;
-  --shadow:0 8px 24px rgba(80,50,20,.08),0 1px 0 rgba(255,255,255,.8) inset;
-  --shadow-sm:0 2px 8px rgba(80,50,20,.06);
-  --serif:"Fraunces","Noto Serif SC","Songti SC","STSong",serif;
-  --cn:"Noto Serif SC","Songti SC","STSong",serif;
-  --sans:"Nunito","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --bg:#eef3f8;
+  --paper:rgba(255,255,255,.78);
+  --paper2:rgba(247,251,255,.7);
+  --ink:#163044;
+  --mut:#5b7388;
+  --dim:#8aa0b3;
+  --line:rgba(90,140,180,.22);
+  --cyan:#1f8fbd;
+  --cyan-s:rgba(31,143,189,.12);
+  --teal:#1a8f86;
+  --teal-s:rgba(26,143,134,.12);
+  --blue:#3b6fd4;
+  --blue-s:rgba(59,111,212,.12);
+  --amber:#c4891a;
+  --amber-s:rgba(196,137,26,.14);
+  --rose:#c44d62;
+  --ok:#1e8a5a;
+  --glass:0 10px 30px rgba(40,80,120,.07),inset 0 1px 0 rgba(255,255,255,.92);
+  --sans:"IBM Plex Sans","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:"IBM Plex Mono","ui-monospace","SFMono-Regular",Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-text-size-adjust:100%;min-height:100%}
 body{
   background:
-    radial-gradient(900px 420px at 8% -8%, rgba(216,106,47,.10), transparent 50%),
-    radial-gradient(800px 380px at 100% 0%, rgba(31,138,126,.08), transparent 46%),
+    radial-gradient(900px 420px at 6% -10%, rgba(80,180,220,.16), transparent 52%),
+    radial-gradient(820px 380px at 100% 0%, rgba(60,120,200,.09), transparent 48%),
     var(--bg);
   overflow-x:hidden;
 }
 body::before{
   content:"";
-  position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
-  mix-blend-mode:multiply;
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(90,140,180,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(90,140,180,.07) 1px,transparent 1px);
+  background-size:40px 40px;
 }
-a{color:var(--teal);text-decoration:none}
+body::after{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:2;
+  background:repeating-linear-gradient(180deg,transparent 0 3px,rgba(22,48,68,.018) 3px 4px);
+}
+a{color:var(--cyan);text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:18px 16px calc(28px + env(safe-area-inset-bottom))}
 
 .top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
-.brand .mark{display:inline-block;padding:2px 9px;border:1px solid var(--orange-s);background:#fff6ec;color:var(--orange);border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.12em;margin-bottom:6px}
-.brand h1{margin:0;font-family:var(--serif);font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
-.brand h1 em{font-style:italic;color:var(--orange);font-weight:500}
-.brand .sub{margin-top:4px;color:var(--mut);font-size:14px}
-.head-right{text-align:right;color:var(--mut);font-size:13px}
-.live{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
-.live i{width:8px;height:8px;border-radius:50%;background:var(--dim)}
-.live.on i{background:var(--teal);box-shadow:0 0 0 4px rgba(31,138,126,.18)}
-.live.snap i{background:var(--gold)}
+.brand .mark{display:inline-block;padding:3px 9px;border:1px solid var(--line);background:rgba(255,255,255,.7);color:var(--cyan);border-radius:4px;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.16em;margin-bottom:8px}
+.brand h1{margin:0;font-family:var(--sans);font-size:32px;font-weight:600;letter-spacing:-.03em;line-height:1.15}
+.brand h1 em{font-style:normal;font-family:var(--mono);color:var(--cyan);font-weight:600;letter-spacing:.04em;margin-right:6px}
+.brand .sub{margin-top:4px;color:var(--mut);font-size:13px;font-family:var(--mono)}
+.head-right{text-align:right;color:var(--mut);font-size:12px;font-family:var(--mono)}
+.live{display:inline-flex;align-items:center;gap:6px;font-weight:500;color:var(--ink)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--dim)}
+.live.on i{background:var(--teal);box-shadow:0 0 0 4px rgba(26,143,134,.18)}
+.live.snap i{background:var(--amber)}
 .live.stale i{background:var(--rose)}
-.upd.stale{color:var(--gold)}
+.upd.stale{color:var(--amber)}
 .upd.dead{color:var(--rose)}
 
 .hero{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.4fr);gap:14px;margin-bottom:18px}
-.till,.stats{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:16px 18px}
+.till,.stats{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:16px 18px}
 .till{display:flex;align-items:center;gap:14px}
-.coin{position:relative;width:64px;height:64px;flex:0 0 auto}
-.coin svg{width:64px;height:64px;filter:drop-shadow(0 4px 8px rgba(199,146,43,.28))}
-.coin.spin svg{animation:coinspin 4.5s ease-in-out infinite}
-@keyframes coinspin{0%,100%{transform:rotateY(0)}40%{transform:rotateY(180deg)}55%{transform:rotateY(180deg)}95%{transform:rotateY(360deg)}}
-.till .k{display:block;font-family:var(--cn);font-size:13px;color:var(--mut)}
-.till .v{font-family:var(--serif);font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1;color:var(--ink)}
-.till .note{margin-top:4px;font-size:12px;color:var(--dim);line-height:1.4}
+.chip{position:relative;width:56px;height:56px;flex:0 0 auto}
+.chip svg{width:56px;height:56px}
+.chip.spin svg{animation:chippulse 2.8s ease-in-out infinite}
+.chip.spin::after{content:"";position:absolute;inset:8px;background:linear-gradient(180deg,transparent,rgba(31,143,189,.28),transparent);animation:chipsweep 2.4s linear infinite;border-radius:4px;pointer-events:none}
+@keyframes chippulse{0%,100%{filter:drop-shadow(0 0 0 rgba(31,143,189,0))}50%{filter:drop-shadow(0 0 8px rgba(31,143,189,.45))}}
+@keyframes chipsweep{from{transform:translateY(-120%)}to{transform:translateY(120%)}}
+.till .k{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.till .v{font-family:var(--mono);font-size:38px;font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.till .note{margin-top:4px;font-size:12px;color:var(--dim);line-height:1.4;font-family:var(--mono)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-content:center}
 .stat{padding:6px 4px}
-.stat .k{display:block;font-size:12px;color:var(--mut)}
-.stat .v{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:-.02em}
+.stat .k{display:block;font-size:11px;color:var(--mut);font-family:var(--mono);letter-spacing:.06em}
+.stat .v{font-family:var(--mono);font-size:26px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .plats{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.plat{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--paper2);border:1px solid var(--line);font-size:12px;color:var(--mut)}
-.plat b{color:var(--ink);font-weight:700}
-.plat.on{background:var(--teal-s);border-color:#b7ddd7;color:var(--teal)}
+.plat{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:4px;background:var(--paper2);border:1px solid var(--line);font-size:12px;color:var(--mut);font-family:var(--mono)}
+.plat b{color:var(--ink);font-weight:600}
+.plat.on{background:var(--teal-s);border-color:rgba(26,143,134,.28);color:var(--teal)}
 
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px}
-.sec-h h2{margin:0;font-family:var(--cn);font-size:20px;font-weight:600}
-.sec-h .hint{color:var(--mut);font-size:13px}
+.sec-h h2{margin:0;font-family:var(--sans);font-size:18px;font-weight:600;letter-spacing:.02em}
+.sec-h .hint{color:var(--mut);font-size:12px;font-family:var(--mono)}
 
 .board{margin-bottom:18px}
 .lanes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:stretch}
-.lane{background:var(--paper2);border:1px solid var(--line);border-radius:20px;padding:10px 10px 12px;min-width:0;display:flex;flex-direction:column;min-height:360px;box-shadow:var(--shadow-sm)}
+.lane{background:var(--paper2);border:1px solid var(--line);border-radius:16px;padding:10px 10px 12px;min-width:0;display:flex;flex-direction:column;min-height:360px;box-shadow:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative}
+.lane::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;border-radius:2px;background:transparent}
+.lane.working::before{background:var(--cyan);box-shadow:0 0 8px rgba(31,143,189,.6)}
+.lane[data-lane="review"].working::before{background:var(--teal);box-shadow:0 0 8px rgba(26,143,134,.6)}
+.lane[data-lane="produce"].working::before{background:var(--blue);box-shadow:0 0 8px rgba(59,111,212,.6)}
+.lane[data-lane="list"].working::before{background:var(--amber);box-shadow:0 0 8px rgba(196,137,26,.55)}
 .lane-h{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:4px 4px 8px}
-.lane-h .who{font-family:var(--cn);font-weight:700;font-size:16px}
-.lane-h .meta{font-size:12px;color:var(--mut);margin-top:1px}
-.lane-h .count{flex:0 0 auto;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:#efe6d8;color:var(--ink);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
-
-.stage{height:102px;margin:0 0 8px;padding:2px 0 0;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(180deg,rgba(255,250,242,.2),rgba(236,221,196,.45) 72%,rgba(210,186,150,.38));border:1px solid rgba(230,215,196,.8);border-radius:16px;position:relative;overflow:visible;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
-.stage::after{content:"";position:absolute;left:12%;right:12%;bottom:7px;height:7px;border-radius:99px;background:rgba(90,60,30,.10);pointer-events:none}
-.stage svg{width:118px;height:100px;overflow:visible;position:relative;z-index:1}
-.fig .sparks{opacity:0}
-.lane.working .fig .sparks{opacity:1;animation:sparkle 1.1s ease-in-out infinite}
-@keyframes sparkle{0%,100%{opacity:.15}50%{opacity:1}}
-.fig .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.4s ease-in-out infinite}
-@keyframes blink{0%,44%,52%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}
-.fig-shop .eyes{animation:none}
-.fig .body-sway,.fig .head,.fig .arm-l,.fig .arm-r,.fig .glass,.fig .stamp,.fig .box,.fig .leg-l,.fig .leg-r,.fig .hammer,.fig .sign,.fig .tail,.fig .keys{transform-box:fill-box}
-.fig .body-sway{transform-origin:50% 100%}
-.fig .head{transform-origin:50% 85%}
-.fig .arm-l,.fig .arm-r{transform-origin:0 0}
-.lane:not(.working) .fig .body-sway{animation:breathe 3.2s ease-in-out infinite}
-@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
-.lane:not(.working) .fig .head{animation:idlehead 5.2s ease-in-out infinite}
-@keyframes idlehead{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(4deg)}}
-/* scout: idle glass lowered; busy scans */
-.fig-scout .arm-r{transform:rotate(38deg)}
-.lane.working .fig-scout .arm-r{animation:scout-scan 1.7s ease-in-out infinite}
-@keyframes scout-scan{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(18deg)}}
-.lane.working .fig-scout .head{animation:scout-look 1.7s ease-in-out infinite}
-@keyframes scout-look{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
-.lane.working .fig-scout .body-sway{animation:breathe 2.2s ease-in-out infinite}
-/* nova: stamp */
-.fig-nova .arm-r{transform:rotate(8deg)}
-.lane:not(.working) .fig-nova .arm-r{transform:rotate(28deg)}
-.lane.working .fig-nova .arm-r{animation:nova-stamp 1.25s ease-in-out infinite}
-@keyframes nova-stamp{0%,55%,100%{transform:rotate(12deg) translateY(0)}68%{transform:rotate(-12deg) translateY(9px)}}
-.lane.working .fig-nova .head{animation:nova-nod 1.25s ease-in-out infinite}
-@keyframes nova-nod{0%,55%,100%{transform:rotate(0)}68%{transform:rotate(6deg) translateY(1px)}}
-.lane.working .fig-nova .stamp-mark{animation:stampfade 1.25s ease-in-out infinite}
-@keyframes stampfade{0%,66%{opacity:0}76%{opacity:.85}100%{opacity:0}}
-.lane:not(.working) .fig-nova .stamp-mark{opacity:0}
-/* maker: type */
-.lane:not(.working) .fig-maker .arm-l{transform:rotate(16deg)}
-.lane:not(.working) .fig-maker .arm-r{transform:rotate(-10deg)}
-.lane.working .fig-maker .arm-l{animation:type-l .32s ease-in-out infinite}
-.lane.working .fig-maker .arm-r{animation:type-r .32s ease-in-out infinite}
-@keyframes type-l{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(10deg) translateY(2px)}}
-@keyframes type-r{0%,100%{transform:rotate(8deg) translateY(2px)}50%{transform:rotate(-8deg) translateY(0)}}
-.lane.working .fig-maker .keys{animation:keys .4s steps(2) infinite}
-@keyframes keys{50%{opacity:.55}}
-.lane.working .fig-maker .head{animation:maker-look 2.4s ease-in-out infinite}
-@keyframes maker-look{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-/* lister: carry */
-.fig-lister .box{transform-origin:center}
-.lane:not(.working) .fig-lister .box{transform:translate(-6px,16px) rotate(-8deg)}
-.lane:not(.working) .fig-lister .arm-l{transform:rotate(28deg)}
-.lane:not(.working) .fig-lister .arm-r{transform:rotate(-24deg)}
-.lane.working .fig-lister .body-sway{animation:carry .7s ease-in-out infinite}
-@keyframes carry{0%,100%{transform:translate(0,0)}25%{transform:translate(2px,-3px)}75%{transform:translate(-2px,-1px)}}
-.lane.working .fig-lister .box{animation:boxbob .7s ease-in-out infinite}
-@keyframes boxbob{0%,100%{transform:translate(0,-1px) rotate(-4deg)}50%{transform:translate(1px,-6px) rotate(3deg)}}
-.lane.working .fig-lister .leg-l,.lane.working .fig-lister .leg-r{transform-origin:50% 0;transform-box:fill-box}
-.lane.working .fig-lister .leg-l{animation:step-l .7s ease-in-out infinite}
-.lane.working .fig-lister .leg-r{animation:step-r .7s ease-in-out infinite}
-@keyframes step-l{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
-@keyframes step-r{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-12deg)}}
-/* shop always gently alive */
-.fig-shop .sign{transform-origin:50% 0;animation:sway 3.4s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
-.fig-shop .tail{transform-origin:0 50%;animation:tail 2.6s ease-in-out infinite}
-@keyframes tail{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-16deg)}}
-
-.badge{flex:0 0 auto;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:#efe6d8;color:var(--mut)}
+.lane-h .who{font-family:var(--sans);font-weight:600;font-size:15px;letter-spacing:.02em}
+.lane-h .meta{font-size:11px;color:var(--mut);margin-top:1px;font-family:var(--mono)}
+.lane-h .count{flex:0 0 auto;min-width:22px;height:22px;padding:0 7px;border-radius:4px;background:rgba(90,140,180,.12);color:var(--ink);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;font-family:var(--mono)}
+.badge{flex:0 0 auto;font-size:10px;font-weight:600;border-radius:4px;padding:2px 7px;background:rgba(90,140,180,.1);color:var(--mut);font-family:var(--mono);letter-spacing:.06em}
 .badge.work{background:var(--teal-s);color:var(--teal)}
-.badge.hold{background:var(--orange-s);color:var(--orange)}
-.badge.live{background:#dcecd9;color:var(--ok)}
-.badge.wait{background:var(--gold-s);color:#8a6a16}
-.progress{height:5px;border-radius:99px;background:#eadfce;overflow:hidden;margin:0 4px 8px;display:none}
+.badge.hold{background:var(--amber-s);color:var(--amber)}
+.badge.live{background:rgba(30,138,90,.12);color:var(--ok)}
+.badge.wait{background:var(--cyan-s);color:var(--cyan)}
+.progress{height:3px;border-radius:99px;background:rgba(90,140,180,.16);overflow:hidden;margin:0 4px 8px;display:none}
 .lane.working .progress{display:block}
-.progress>i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,var(--orange),var(--teal));animation:slidebar 1.4s ease-in-out infinite}
+.progress>i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--teal));animation:slidebar 1.4s ease-in-out infinite}
 @keyframes slidebar{0%{transform:translateX(-120%)}100%{transform:translateX(280%)}}
 .cards{display:flex;flex-direction:column;gap:8px;flex:1}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 11px;box-shadow:var(--shadow-sm);min-width:0}
-.lane.working .card{animation:bob 2.6s ease-in-out infinite}
-.lane.working .card:nth-child(2){animation-delay:.25s}
-.lane.working .card:nth-child(3){animation-delay:.5s}
-.lane.working .card:nth-child(4){animation-delay:.15s}
-.lane.working .card:nth-child(5){animation-delay:.4s}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.card .ttl{font-weight:700;font-size:14px;line-height:1.35}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 11px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8);min-width:0}
+.lane.working .card{animation:cardglow 2.4s ease-in-out infinite}
+.lane.working .card:nth-child(2){animation-delay:.2s}
+.lane.working .card:nth-child(3){animation-delay:.4s}
+@keyframes cardglow{50%{border-color:rgba(31,143,189,.4);box-shadow:0 0 0 1px rgba(31,143,189,.16),0 4px 14px rgba(31,143,189,.08)}}
+.card .ttl{font-weight:600;font-size:14px;line-height:1.35}
 .card .row{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .card .meta{margin-top:4px;font-size:12px;color:var(--mut)}
-.card .price{font-family:var(--serif);font-weight:600;color:var(--orange);white-space:nowrap}
-.empty{color:var(--dim);font-size:13px;padding:18px 8px;text-align:center;border:1px dashed var(--line);border-radius:12px;background:rgba(255,250,242,.5)}
+.card .price{font-family:var(--mono);font-weight:600;color:var(--cyan);white-space:nowrap}
+.empty{color:var(--dim);font-size:12px;padding:18px 8px;text-align:center;border:1px dashed var(--line);border-radius:8px;background:rgba(255,255,255,.4);font-family:var(--mono)}
 
-.belt{height:28px;margin:4px 8px 16px;border-radius:999px;background:linear-gradient(#e8d9c4,#ddd0b8);border:1px solid #d7c7af;position:relative;overflow:hidden;box-shadow:inset 0 1px 2px rgba(80,50,20,.12)}
-.belt::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(80,50,20,.08) 18px 20px);animation:beltmove 8s linear infinite}
-.belt .pkg{position:absolute;top:5px;width:18px;height:16px;border-radius:3px;background:var(--orange);box-shadow:0 1px 2px rgba(80,50,20,.2);animation:pkgmove 8s linear infinite}
-.belt .pkg:nth-child(2){background:var(--teal);animation-delay:-2.6s}
-.belt .pkg:nth-child(3){background:var(--gold);animation-delay:-5.2s}
+.stage{height:108px;margin:0 0 8px;padding:2px 0 0;display:flex;align-items:flex-end;justify-content:center;background:
+  linear-gradient(180deg,rgba(255,255,255,.2),rgba(210,228,240,.4)),
+  repeating-linear-gradient(90deg,transparent 0 11px,rgba(90,140,180,.1) 11px 12px);
+  border:1px solid rgba(90,140,180,.22);border-radius:10px;position:relative;overflow:hidden;box-shadow:inset 0 0 22px rgba(80,160,200,.08)}
+.stage::after{content:"";position:absolute;left:18%;right:18%;bottom:7px;height:5px;border-radius:99px;background:rgba(31,143,189,.12);pointer-events:none}
+.lane.working .stage{box-shadow:inset 0 0 24px rgba(31,143,189,.16),0 0 0 1px rgba(31,143,189,.18)}
+.stage svg{width:124px;height:104px;overflow:visible;position:relative;z-index:1}
+.fig{opacity:.88}
+.lane.working .fig{opacity:1}
+
+/* holographic scanlines + idle dim */
+.fig .scan-move{transform-box:fill-box}
+.lane.working .fig .scan-move{animation:scanmove 1.5s linear infinite}
+.lane:not(.working) .fig .scan-move{opacity:.25;animation:scanmove 4s linear infinite}
+@keyframes scanmove{to{transform:translateY(8px)}}
+.lane:not(.working) .fig .body{animation:idlepulse 3.4s ease-in-out infinite}
+@keyframes idlepulse{0%,100%{opacity:.75}50%{opacity:1}}
+.lane.working .fig .body{animation:busyglow 2s ease-in-out infinite}
+@keyframes busyglow{0%,100%{filter:drop-shadow(0 0 0 rgba(31,143,189,0))}50%{filter:drop-shadow(0 0 3px rgba(31,143,189,.45))}}
+
+/* scout radar */
+.fig-scout .beam,.fig-scout .radar .r2{opacity:0}
+.lane.working .fig-scout .beam{opacity:1;transform-origin:0 0;transform-box:fill-box;animation:radarspin 2.4s linear infinite}
+.lane.working .fig-scout .radar .r1,.lane.working .fig-scout .radar .r2{opacity:.45;transform-origin:center;transform-box:fill-box;animation:ringpulse 2.4s ease-out infinite}
+.lane:not(.working) .fig-scout .radar .r1{opacity:.2}
+@keyframes radarspin{to{transform:rotate(360deg)}}
+@keyframes ringpulse{0%{transform:scale(.7);opacity:.5}100%{transform:scale(1.15);opacity:0}}
+.lane.working .fig-scout .visor{animation:visorblink 1.2s ease-in-out infinite}
+@keyframes visorblink{50%{opacity:.55}}
+
+/* nova verify pulse */
+.fig-nova .pring,.fig-nova .check{opacity:0}
+.lane.working .fig-nova .pring{opacity:1;transform-origin:center;transform-box:fill-box;animation:verifyring 1.6s ease-out infinite}
+.lane.working .fig-nova .check{animation:verifyok 1.6s ease-in-out infinite}
+.lane:not(.working) .fig-nova .crest{opacity:.55}
+@keyframes verifyring{0%{transform:scale(.55);opacity:.7}100%{transform:scale(1.2);opacity:0}}
+@keyframes verifyok{0%,40%{opacity:0;transform:scale(.8)}55%,80%{opacity:1;transform:scale(1)}100%{opacity:0}}
+
+/* maker code stream */
+.fig-maker .code{animation:none}
+.lane.working .fig-maker .code{animation:codestream 2.8s linear infinite}
+.lane:not(.working) .fig-maker .code{opacity:0}
+.lane:not(.working) .fig-maker .idle-tag{opacity:.7}
+.lane.working .fig-maker .idle-tag{opacity:0}
+@keyframes codestream{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+.lane.working .fig-maker .term-cur{animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* lister packets */
+.fig-lister .pkt.fly{opacity:0}
+.lane.working .fig-lister .pkt.fly{opacity:1;animation:pktup 1.8s linear infinite}
+.lane.working .fig-lister .pkt.fly.p2{animation-delay:.6s}
+.lane.working .fig-lister .pkt.fly.p3{animation-delay:1.2s}
+.lane:not(.working) .fig-lister .pkt.hold{opacity:1}
+.lane.working .fig-lister .pkt.hold{opacity:.35}
+@keyframes pktup{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(18px,-36px);opacity:0}}
+
+/* live rack */
+.fig-shop .led{transform-box:fill-box;transform-origin:center}
+.fig-shop .led{animation:ledblink 1.6s step-end infinite}
+.fig-shop .led.l2{animation-delay:.4s}
+.fig-shop .led.l3{animation-delay:.9s}
+.fig-shop .bar>i{animation:barlevel 2.2s ease-in-out infinite}
+@keyframes ledblink{50%{opacity:.2}}
+@keyframes barlevel{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
+.fig-shop .sign{transform-origin:50% 0;transform-box:fill-box}
+
+.belt{height:22px;margin:4px 8px 16px;border-radius:4px;background:linear-gradient(#d7e2ec,#c5d3e0);border:1px solid rgba(90,140,180,.28);position:relative;overflow:hidden;box-shadow:inset 0 1px 2px rgba(20,40,60,.08)}
+.belt::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 16px,rgba(22,48,68,.1) 16px 18px);animation:beltmove 6s linear infinite}
+.belt .pkg{position:absolute;top:5px;width:10px;height:10px;background:var(--cyan);transform:rotate(45deg);box-shadow:0 0 8px rgba(31,143,189,.55);animation:pkgmove 6s linear infinite}
+.belt .pkg:nth-child(2){background:var(--teal);box-shadow:0 0 8px rgba(26,143,134,.5);animation-delay:-2s}
+.belt .pkg:nth-child(3){background:var(--blue);box-shadow:0 0 8px rgba(59,111,212,.5);animation-delay:-4s}
 .belt.off::before,.belt.off .pkg{animation-play-state:paused;opacity:.35}
-@keyframes beltmove{to{background-position:40px 0}}
-@keyframes pkgmove{0%{left:-24px}100%{left:100%}}
+@keyframes beltmove{to{background-position:36px 0}}
+@keyframes pkgmove{0%{left:-18px}100%{left:100%}}
 
 .bottom{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px;margin-bottom:14px}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:16px 16px 14px;min-width:0}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:16px 16px 14px;min-width:0}
 .done-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .feed{display:flex;flex-direction:column;gap:0;max-height:420px;overflow:auto}
 .ev{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;padding:8px 2px;border-top:1px solid var(--line);font-size:13px}
 .ev:first-child{border-top:0;padding-top:0}
-.ev .t{color:var(--dim);font-size:12px}
-.ev .who{font-weight:700;color:var(--teal)}
+.ev .t{color:var(--dim);font-size:11px;font-family:var(--mono)}
+.ev .who{font-weight:600;color:var(--cyan);font-family:var(--mono);font-size:12px}
 .ev .tx{color:var(--ink)}
 .more{margin-top:8px}
-.more summary{cursor:pointer;color:var(--mut);font-size:14px;list-style:none}
+.more summary{cursor:pointer;color:var(--mut);font-size:13px;list-style:none;font-family:var(--mono)}
 .more summary::-webkit-details-marker{display:none}
 .more .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .more .ln{font-size:13px;color:var(--mut);padding:4px 0;border-bottom:1px dotted var(--line)}
-.foot{color:var(--dim);font-size:12px;padding:4px 4px 0}
+.foot{color:var(--dim);font-size:11px;padding:4px 4px 0;font-family:var(--mono)}
 
 @media(max-width:980px){
   .wrap{padding:12px 10px calc(24px + env(safe-area-inset-bottom))}
-  .brand h1{font-size:28px}
+  .brand h1{font-size:26px}
   .hero{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,1fr)}
-  .till .v{font-size:36px}
+  .till .v{font-size:32px}
   .lanes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:8px;gap:10px}
   .lane{flex:0 0 78%;max-width:320px;scroll-snap-align:start;min-height:260px}
-  .stage{height:96px}
-  .stage svg{width:108px;height:92px}
+  .stage{height:100px}
+  .stage svg{width:114px;height:96px}
   .bottom{grid-template-columns:1fr}
   .done-grid{grid-template-columns:1fr}
   .more .grid{grid-template-columns:1fr}
   .head-right{text-align:left;width:100%}
 }
 @media(max-width:420px){
-  .brand h1{font-size:26px}
+  .brand h1{font-size:24px}
   .lane{flex-basis:86%}
 }
 @media(prefers-reduced-motion:reduce){
-  .coin.spin svg,.lane.working .card,.progress>i,.belt::before,.belt .pkg,.fig .eyes,.fig .sparks,.fig .body-sway,.fig .head,.fig .arm-l,.fig .arm-r,.fig .box,.fig .leg-l,.fig .leg-r,.fig .sign,.fig .tail,.fig .keys,.fig-nova .stamp-mark,.lane.working .fig-scout .arm-r,.lane.working .fig-scout .head{animation:none}
+  .chip.spin svg,.chip.spin::after,.lane.working .card,.progress>i,.belt::before,.belt .pkg,
+  .fig .scan-move,.fig .body,.fig-scout .beam,.fig-scout .radar .r1,.fig-scout .radar .r2,.fig-scout .visor,
+  .fig-nova .pring,.fig-nova .check,.fig-maker .code,.fig-maker .term-cur,
+  .fig-lister .pkt.fly,.fig-shop .led,.fig-shop .bar>i{animation:none}
 }
 </style>
 </head>
@@ -241,8 +257,8 @@ a:hover{text-decoration:underline}
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <div class="mark">副业工坊</div>
-      <h1><em>Work</em> 工作台</h1>
+      <div class="mark">SIDE LAB</div>
+      <h1><em>WORK</em>工作台</h1>
       <div class="sub" id="mkt">把项目从想法做到上架</div>
     </div>
     <div class="head-right">
@@ -253,12 +269,12 @@ a:hover{text-decoration:underline}
 
   <section class="hero">
     <div class="till">
-      <div class="coin spin" id="coin" aria-hidden="true">
+      <div class="chip spin" id="coin" aria-hidden="true">
         <svg viewBox="0 0 64 64">
-          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d277"/><stop offset="1" stop-color="#c7922b"/></linearGradient></defs>
-          <circle cx="32" cy="32" r="28" fill="url(#g)" stroke="#a67920" stroke-width="2"/>
-          <circle cx="32" cy="32" r="22" fill="none" stroke="#fff3c2" stroke-width="1.5" opacity=".7"/>
-          <text x="32" y="39" text-anchor="middle" font-size="22" font-family="Fraunces,serif" font-weight="700" fill="#6b4b10">$</text>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="rgba(255,255,255,.7)" stroke="#1f8fbd" stroke-width="2"/>
+          <rect x="20" y="20" width="24" height="24" rx="3" fill="rgba(31,143,189,.1)" stroke="#1f8fbd" stroke-width="1.2"/>
+          <path d="M22 14v-6M32 14v-6M42 14v-6M22 50v6M32 50v6M42 50v6M14 22h-6M14 32h-6M14 42h-6M50 22h6M50 32h6M50 42h6" stroke="#1f8fbd" stroke-width="1.6" stroke-linecap="round"/>
+          <text x="32" y="38" text-anchor="middle" font-size="15" font-family="IBM Plex Mono,monospace" font-weight="600" fill="#1f8fbd">$</text>
         </svg>
       </div>
       <div>
@@ -271,7 +287,7 @@ a:hover{text-decoration:underline}
   </section>
 
   <div class="sec-h">
-    <h2>工坊看板</h2>
+    <h2>流程看板</h2>
     <div class="hint">调研 → 审批 → 制作 → 上架 → 已上线</div>
   </div>
   <div class="belt" id="belt" aria-hidden="true"><span class="pkg"></span><span class="pkg"></span><span class="pkg"></span></div>
@@ -302,231 +318,168 @@ const GH_FALLBACK = "https://raw.githubusercontent.com/R1each/side-income-board/
 
 const FIGURES = {
 research:`<svg class="fig fig-scout" viewBox="0 0 120 100" aria-hidden="true">
-  <g class="sparks" fill="#c7922b">
-    <circle cx="16" cy="18" r="1.6"/><circle cx="104" cy="16" r="1.3"/>
-    <path d="M98 26l1.5 3.5L103 31l-3.5 1.5L98 36l-1.5-3.5L93 31l3.5-1.5z" fill="#d86a2f"/>
+  <defs>
+    <filter id="gs" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="vs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9ae8ff"/><stop offset="1" stop-color="#1f8fbd"/></linearGradient>
+    <clipPath id="cs"><rect x="42" y="10" width="36" height="82" rx="6"/></clipPath>
+  </defs>
+  <ellipse cx="60" cy="94" rx="26" ry="3.6" fill="rgba(31,143,189,.16)"/>
+  <g class="radar">
+    <circle class="r1" cx="60" cy="52" r="30" fill="none" stroke="#1f8fbd" stroke-width=".7" opacity=".28"/>
+    <circle class="r2" cx="60" cy="52" r="40" fill="none" stroke="#1f8fbd" stroke-width=".55" opacity=".2"/>
+    <g transform="translate(60,52)"><g class="beam"><path d="M0 0 L22 -9 A24 24 0 0 1 22 9 Z" fill="rgba(31,143,189,.22)"/></g></g>
   </g>
-  <g class="body-sway">
-    <g class="leg-l"><rect x="44" y="76" width="13" height="16" rx="4" fill="#6d5a4c"/><ellipse cx="50" cy="93" rx="8" ry="3.2" fill="#4a3a30"/></g>
-    <g class="leg-r"><rect x="63" y="76" width="13" height="16" rx="4" fill="#625144"/><ellipse cx="70" cy="93" rx="8" ry="3.2" fill="#3f322a"/></g>
-    <path d="M43 52c0-3 6-7 17-7s17 4 17 7v24c0 5-8 9-17 9s-17-4-17-9z" fill="#1f8a7e"/>
-    <rect x="55" y="46" width="10" height="8" rx="4" fill="#efc9a0"/>
-    <path d="M54 47c2 6 10 6 12 0" fill="none" stroke="#fff6ec" stroke-width="2" stroke-linecap="round"/>
-    <g transform="translate(36,58)">
-      <g class="arm-l">
-        <rect x="-8" y="1" width="12" height="17" rx="1.6" fill="#fff6ec" stroke="#e0c9a6" stroke-width="1"/>
-        <path d="M-5 5h7M-5 9h7M-5 13h5" stroke="#c7922b" stroke-width="1.1"/>
-        <path d="M2 0q6 8 4 18" stroke="#efc9a0" stroke-width="5.5" stroke-linecap="round" fill="none"/>
-      </g>
+  <g class="body" filter="url(#gs)" fill="none" stroke="#1f8fbd" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 74v16M68 74v16" stroke-width="2.2"/>
+    <path d="M48 90h8M64 90h8" stroke-width="2"/>
+    <rect x="48" y="48" width="24" height="28" rx="3.5" fill="rgba(31,143,189,.1)" stroke-width="1.7"/>
+    <path d="M54 56h12M54 61h8M54 66h10" stroke-width="1" opacity=".75"/>
+    <path d="M48 54l-11 16" stroke-width="2.1"/>
+    <path d="M72 54l12 6" stroke-width="2.1"/>
+    <circle cx="86" cy="61" r="3.2" fill="rgba(31,143,189,.15)" stroke-width="1.3"/>
+    <g transform="translate(60,35)">
+      <rect x="-13" y="-16" width="26" height="24" rx="5" fill="rgba(255,255,255,.62)" stroke-width="1.7"/>
+      <rect class="visor" x="-9" y="-6" width="18" height="7" rx="1.6" fill="url(#vs)" stroke="none"/>
+      <path d="M0 -16v-8" stroke-width="1.4"/>
+      <circle cx="0" cy="-26" r="2.1" fill="#1f8fbd" stroke="none"/>
     </g>
-    <g transform="translate(60,38)">
-      <g class="head">
-        <circle cx="12" cy="-15" r="6.4" fill="#4a3228"/>
-        <circle cx="0" cy="-12" r="11" fill="#4a3228"/>
-        <circle cx="-15" cy="2" r="3.1" fill="#e8b894"/><circle cx="15" cy="2" r="3.1" fill="#e8b894"/>
-        <circle cx="0" cy="0" r="15" fill="#efc9a0"/>
-        <path d="M-13-6c4-10 22-10 26 0-7-3-13-4-13-4s-6 1-13 4z" fill="#4a3228"/>
-        <ellipse cx="-8" cy="5" rx="3.2" ry="1.8" fill="#e89a86" opacity=".45"/>
-        <ellipse cx="8" cy="5" rx="3.2" ry="1.8" fill="#e89a86" opacity=".45"/>
-        <g class="eyes">
-          <ellipse cx="-5.5" cy="0" rx="1.7" ry="2.2" fill="#3a2f27"/>
-          <ellipse cx="5.5" cy="0" rx="1.7" ry="2.2" fill="#3a2f27"/>
-          <circle cx="-4.9" cy="-.6" r=".5" fill="#fff"/><circle cx="6.1" cy="-.6" r=".5" fill="#fff"/>
-        </g>
-        <path d="M-3 8q3 3 6 0" fill="none" stroke="#b5745a" stroke-width="1.2" stroke-linecap="round"/>
-      </g>
-    </g>
-    <g transform="translate(81,54)">
-      <g class="arm-r">
-        <path d="M0 0q10 7 12 17" stroke="#efc9a0" stroke-width="5.5" stroke-linecap="round" fill="none"/>
-        <g class="glass" transform="translate(16,20)">
-          <circle cx="0" cy="0" r="9" fill="#d9f3ef" fill-opacity=".6" stroke="#1f8a7e" stroke-width="2.5"/>
-          <circle cx="-2.2" cy="-2.2" r="3" fill="#fff" opacity=".55"/>
-          <path d="M6.2 6.2l8 8" stroke="#7a5a3a" stroke-width="3.1" stroke-linecap="round"/>
-        </g>
-      </g>
-    </g>
+  </g>
+  <g clip-path="url(#cs)" class="scan-move" opacity=".35">
+    <path d="M42 12h36M42 16h36M42 20h36M42 24h36M42 28h36M42 32h36M42 36h36M42 40h36M42 44h36M42 48h36M42 52h36M42 56h36M42 60h36M42 64h36M42 68h36M42 72h36M42 76h36M42 80h36M42 84h36" stroke="rgba(31,143,189,.45)" stroke-width=".7"/>
   </g>
 </svg>`,
 review:`<svg class="fig fig-nova" viewBox="0 0 120 100" aria-hidden="true">
-  <g class="sparks" fill="#c45c4a">
-    <circle cx="18" cy="16" r="1.4"/>
-    <path d="M102 18l1.4 3.2 3.4.4-2.6 2.2.8 3.4-3-1.8-3 1.8.8-3.4-2.6-2.2 3.4-.4z" fill="#c7922b"/>
+  <defs>
+    <filter id="gn" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="vn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8ff0e4"/><stop offset="1" stop-color="#1a8f86"/></linearGradient>
+    <clipPath id="cn"><rect x="42" y="12" width="36" height="80" rx="6"/></clipPath>
+  </defs>
+  <ellipse cx="60" cy="94" rx="26" ry="3.6" fill="rgba(26,143,134,.16)"/>
+  <circle class="pring" cx="60" cy="56" r="36" fill="none" stroke="#1a8f86" stroke-width="1.2"/>
+  <g transform="translate(94,26)"><g class="check">
+    <circle r="9" fill="rgba(26,143,134,.12)" stroke="#1a8f86" stroke-width="1.3"/>
+    <path d="M-4 0l3 3.2 7-7" fill="none" stroke="#1a8f86" stroke-width="1.6" stroke-linecap="round"/>
+  </g></g>
+  <g class="body" filter="url(#gn)" fill="none" stroke="#1a8f86" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 74v16M68 74v16" stroke-width="2.2"/>
+    <path d="M48 90h8M64 90h8" stroke-width="2"/>
+    <rect x="48" y="48" width="24" height="28" rx="3.5" fill="rgba(26,143,134,.1)" stroke-width="1.7"/>
+    <path class="crest" d="M60 54l6 8-6 4-6-4z" fill="rgba(26,143,134,.2)" stroke-width="1.3"/>
+    <path d="M48 54l-10 14M72 54l10 14" stroke-width="2.1"/>
+    <g transform="translate(60,35)">
+      <path d="M-15 -6v-6l15-10 15 10v6" fill="rgba(255,255,255,.62)" stroke-width="1.7"/>
+      <rect x="-13" y="-14" width="26" height="22" rx="4" fill="rgba(255,255,255,.62)" stroke-width="1.7"/>
+      <rect class="visor" x="-9" y="-5" width="18" height="7" rx="1.6" fill="url(#vn)" stroke="none"/>
+    </g>
   </g>
-  <g class="body-sway">
-    <rect x="44" y="76" width="13" height="16" rx="4" fill="#5c4638"/>
-    <rect x="63" y="76" width="13" height="16" rx="4" fill="#513e32"/>
-    <ellipse cx="50" cy="93" rx="8" ry="3.2" fill="#3a2f27"/>
-    <ellipse cx="70" cy="93" rx="8" ry="3.2" fill="#322820"/>
-    <path d="M43 52c0-3 6-7 17-7s17 4 17 7v24c0 5-8 9-17 9s-17-4-17-9z" fill="#fff3e6"/>
-    <path d="M46 56l14-5 14 5v20c0 4-6 7-14 7s-14-3-14-7z" fill="#c45c4a"/>
-    <path d="M60 66l2 4 4.4.5-3.3 3 1 4.3L60 75.5l-4.1 2.3 1-4.3-3.3-3 4.4-.5z" fill="#c7922b"/>
-    <rect x="55" y="46" width="10" height="8" rx="4" fill="#efc9a0"/>
-    <g transform="translate(37,58)">
-      <g class="arm-l">
-        <rect x="-8" y="1" width="14" height="18" rx="1.5" fill="#fffaf2" stroke="#d8c4a6" stroke-width="1"/>
-        <path d="M-5 5h8M-5 9h8M-5 13h6" stroke="#7a6a5c" stroke-width="1"/>
-        <path d="M2 0q6 8 4 16" stroke="#efc9a0" stroke-width="5.5" stroke-linecap="round" fill="none"/>
-      </g>
-    </g>
-    <g transform="translate(60,37)">
-      <g class="head">
-        <circle cx="-15" cy="2" r="3.1" fill="#e8b894"/><circle cx="15" cy="2" r="3.1" fill="#e8b894"/>
-        <circle cx="0" cy="0" r="15" fill="#efc9a0"/>
-        <path d="M-16-2c2-14 30-14 32 0-2-8-10-12-16-12s-14 4-16 12z" fill="#2c241c"/>
-        <ellipse cx="-8" cy="5" rx="3.2" ry="1.8" fill="#e89a86" opacity=".45"/>
-        <ellipse cx="8" cy="5" rx="3.2" ry="1.8" fill="#e89a86" opacity=".45"/>
-        <g class="eyes">
-          <ellipse cx="-5.5" cy="0" rx="1.7" ry="2.2" fill="#3a2f27"/>
-          <ellipse cx="5.5" cy="0" rx="1.7" ry="2.2" fill="#3a2f27"/>
-          <circle cx="-4.9" cy="-.6" r=".5" fill="#fff"/><circle cx="6.1" cy="-.6" r=".5" fill="#fff"/>
-        </g>
-        <path d="M-3.2 8.2q3.2 2.6 6.4 0" fill="none" stroke="#b5745a" stroke-width="1.2" stroke-linecap="round"/>
-      </g>
-    </g>
-    <g transform="translate(84,54)">
-      <g class="arm-r">
-        <path d="M0 0q8 8 6 16" stroke="#efc9a0" stroke-width="5.5" stroke-linecap="round" fill="none"/>
-        <g class="stamp" transform="translate(2,16)">
-          <rect x="-6" y="-2" width="14" height="10" rx="2" fill="#c7922b" stroke="#8a6a16" stroke-width="1"/>
-          <rect x="-3" y="-6" width="8" height="5" rx="1" fill="#7a5a3a"/>
-        </g>
-      </g>
-    </g>
-    <g class="stamp-mark" transform="translate(78,80)" opacity="0">
-      <circle cx="0" cy="0" r="7" fill="none" stroke="#c45c4a" stroke-width="1.4"/>
-      <path d="M-3 0l2 2 5-5" fill="none" stroke="#c45c4a" stroke-width="1.5" stroke-linecap="round"/>
-    </g>
+  <g clip-path="url(#cn)" class="scan-move" opacity=".3">
+    <path d="M42 14h36M42 18h36M42 22h36M42 26h36M42 30h36M42 34h36M42 38h36M42 42h36M42 46h36M42 50h36M42 54h36M42 58h36M42 62h36M42 66h36M42 70h36M42 74h36M42 78h36M42 82h36" stroke="rgba(26,143,134,.4)" stroke-width=".7"/>
   </g>
 </svg>`,
 produce:`<svg class="fig fig-maker" viewBox="0 0 120 100" aria-hidden="true">
-  <g class="sparks" fill="#4a6fa5">
-    <circle cx="14" cy="20" r="1.4"/><circle cx="106" cy="18" r="1.2"/>
-    <path d="M20 32l1.2 2.8 3 .4-2.2 2 .6 3-2.6-1.6-2.6 1.6.6-3-2.2-2 3-.4z" fill="#d4a054"/>
+  <defs>
+    <filter id="gm" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="vm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b7ccff"/><stop offset="1" stop-color="#3b6fd4"/></linearGradient>
+    <clipPath id="cm"><rect x="22" y="12" width="36" height="80" rx="6"/></clipPath>
+  </defs>
+  <ellipse cx="48" cy="94" rx="24" ry="3.6" fill="rgba(59,111,212,.16)"/>
+  <g class="term" transform="translate(74,38)">
+    <defs><clipPath id="termclip"><rect x="1" y="7" width="36" height="36"/></clipPath></defs>
+    <rect x="0" y="0" width="38" height="44" rx="2.5" fill="rgba(59,111,212,.08)" stroke="#3b6fd4" stroke-width="1.2"/>
+    <rect x="0" y="0" width="38" height="6" rx="2.5" fill="rgba(59,111,212,.16)" stroke="none"/>
+    <circle cx="4.5" cy="3" r="1.1" fill="#3b6fd4"/>
+    <g class="code" clip-path="url(#termclip)" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="6" fill="#3b6fd4">
+      <text x="4" y="15">pack()</text>
+      <text x="4" y="22">test()</text>
+      <text x="4" y="29">ok 7f</text>
+      <text x="4" y="36">push</text>
+      <text x="4" y="43">pack()</text>
+      <text x="4" y="50">test()</text>
+    </g>
+    <text class="idle-tag" x="19" y="28" text-anchor="middle" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="7" fill="#3b6fd4">IDLE</text>
+    <rect class="term-cur" x="31" y="38" width="3" height="5" fill="#3b6fd4"/>
   </g>
-  <g class="body-sway">
-    <rect x="28" y="82" width="68" height="8" rx="2" fill="#b08958"/>
-    <rect x="28" y="88" width="68" height="4" rx="1" fill="#8c6a3e"/>
-    <rect x="46" y="72" width="12" height="12" rx="3" fill="#5c4638"/>
-    <rect x="62" y="72" width="12" height="12" rx="3" fill="#513e32"/>
-    <path d="M42 52c0-3 6-7 18-7s18 4 18 7v22c0 3-7 6-18 6s-18-3-18-6z" fill="#d4a054"/>
-    <path d="M46 58c2 14 10 20 14 20s12-6 14-20" fill="#4a6fa5"/>
-    <path d="M54 58h12v9c0 3-3 6-6 6s-6-3-6-6z" fill="#3d5c8a"/>
-    <rect x="55" y="46" width="10" height="8" rx="4" fill="#efc9a0"/>
-    <g class="laptop" transform="translate(40,68)">
-      <rect x="0" y="0" width="40" height="14" rx="1.8" fill="#3a2f27"/>
-      <rect x="2.2" y="2" width="35.6" height="7" rx="1" fill="#dceeea"/>
-      <g class="keys" fill="#c4b197"><rect x="4" y="10" width="32" height="2.3" rx=".5"/></g>
+  <g class="body" filter="url(#gm)" fill="none" stroke="#3b6fd4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 76v14M56 76v14" stroke-width="2.2"/>
+    <path d="M36 90h8M52 90h8" stroke-width="2"/>
+    <rect x="36" y="50" width="24" height="28" rx="3.5" fill="rgba(59,111,212,.1)" stroke-width="1.7"/>
+    <path d="M42 58h12M42 63h8" stroke-width="1" opacity=".75"/>
+    <path d="M36 56l-9 12M60 56l12 8" stroke-width="2.1"/>
+    <g transform="translate(48,36)">
+      <rect x="-13" y="-16" width="26" height="24" rx="5" fill="rgba(255,255,255,.62)" stroke-width="1.7"/>
+      <rect class="visor" x="-9" y="-6" width="18" height="7" rx="1.6" fill="url(#vm)" stroke="none"/>
+      <path d="M-15 -2h-4M15 -2h4" stroke-width="1.5"/>
     </g>
-    <g transform="translate(42,58)">
-      <g class="arm-l">
-        <path d="M0 0q-1 9 10 16" stroke="#efc9a0" stroke-width="5.5" stroke-linecap="round" fill="none"/>
-      </g>
-    </g>
-    <g transform="translate(78,58)">
-      <g class="arm-r">
-        <path d="M0 0q1 9 -10 16" stroke="#efc9a0" stroke-width="5.5" stroke-linecap="round" fill="none"/>
-      </g>
-    </g>
-    <g transform="translate(60,36)">
-      <g class="head">
-        <rect x="-16" y="-16" width="32" height="8" rx="3" fill="#4a6fa5"/>
-        <rect x="-17" y="-12" width="34" height="5" rx="2" fill="#3d5c8a"/>
-        <circle cx="-15" cy="3" r="3.1" fill="#e8b894"/><circle cx="15" cy="3" r="3.1" fill="#e8b894"/>
-        <circle cx="0" cy="1" r="15" fill="#efc9a0"/>
-        <path d="M-14-6c3-6 25-6 28 0-4-3-10-5-14-5s-10 2-14 5z" fill="#5a3d2c"/>
-        <ellipse cx="-8" cy="6" rx="3.2" ry="1.8" fill="#e89a86" opacity=".45"/>
-        <ellipse cx="8" cy="6" rx="3.2" ry="1.8" fill="#e89a86" opacity=".45"/>
-        <g class="eyes">
-          <ellipse cx="-5.5" cy="1" rx="1.7" ry="2.2" fill="#3a2f27"/>
-          <ellipse cx="5.5" cy="1" rx="1.7" ry="2.2" fill="#3a2f27"/>
-          <circle cx="-4.9" cy=".4" r=".5" fill="#fff"/><circle cx="6.1" cy=".4" r=".5" fill="#fff"/>
-        </g>
-        <path d="M-3 9q3 2.8 6 0" fill="none" stroke="#b5745a" stroke-width="1.2" stroke-linecap="round"/>
-      </g>
-    </g>
+  </g>
+  <g clip-path="url(#cm)" class="scan-move" opacity=".3">
+    <path d="M22 14h36M22 18h36M22 22h36M22 26h36M22 30h36M22 34h36M22 38h36M22 42h36M22 46h36M22 50h36M22 54h36M22 58h36M22 62h36M22 66h36M22 70h36M22 74h36M22 78h36M22 82h36" stroke="rgba(59,111,212,.4)" stroke-width=".7"/>
   </g>
 </svg>`,
 list:`<svg class="fig fig-lister" viewBox="0 0 120 100" aria-hidden="true">
-  <g class="sparks" fill="#d4922b">
-    <circle cx="14" cy="16" r="1.4"/><circle cx="106" cy="22" r="1.3"/>
-    <path d="M100 14l1.3 3 3.2.4-2.4 2.1.7 3.2-2.8-1.7-2.8 1.7.7-3.2-2.4-2.1 3.2-.4z"/>
+  <defs>
+    <filter id="gl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="vl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#c4891a"/></linearGradient>
+    <clipPath id="cl"><rect x="34" y="12" width="36" height="80" rx="6"/></clipPath>
+  </defs>
+  <ellipse cx="52" cy="94" rx="24" ry="3.6" fill="rgba(196,137,26,.16)"/>
+  <g class="pkts" fill="none" stroke="#c4891a" stroke-width="1.3">
+    <g transform="translate(78,62)"><g class="pkt hold"><path d="M0-6L6 0L0 6L-6 0Z" fill="rgba(196,137,26,.12)"/></g></g>
+    <g transform="translate(80,56)"><g class="pkt fly p1"><path d="M0-5L5 0L0 5L-5 0Z" fill="rgba(196,137,26,.16)"/></g></g>
+    <g transform="translate(80,56)"><g class="pkt fly p2"><path d="M0-5L5 0L0 5L-5 0Z" fill="rgba(196,137,26,.16)"/></g></g>
+    <g transform="translate(80,56)"><g class="pkt fly p3"><path d="M0-5L5 0L0 5L-5 0Z" fill="rgba(196,137,26,.16)"/></g></g>
   </g>
-  <g class="body-sway">
-    <g class="leg-l"><rect x="45" y="76" width="12" height="16" rx="4" fill="#5a6a3e"/><ellipse cx="51" cy="93" rx="8" ry="3.2" fill="#3a2f27"/></g>
-    <g class="leg-r"><rect x="63" y="76" width="12" height="16" rx="4" fill="#4e5e36"/><ellipse cx="69" cy="93" rx="8" ry="3.2" fill="#322820"/></g>
-    <path d="M43 52c0-3 6-7 17-7s17 4 17 7v24c0 5-8 9-17 9s-17-4-17-9z" fill="#d4922b"/>
-    <path d="M50 46h20v5H50z" fill="#fff6ec"/>
-    <circle cx="60" cy="64" r="3" fill="#fff6ec"/>
-    <rect x="55" y="46" width="10" height="8" rx="4" fill="#efc9a0"/>
-    <g class="box">
-      <g transform="translate(46,58)">
-        <rect x="0" y="0" width="28" height="18" rx="2" fill="#f3e2b8" stroke="#c7922b" stroke-width="1.2"/>
-        <path d="M0 7h28" stroke="#c7922b" stroke-width="1.2"/>
-        <path d="M14 0v18" stroke="#c7922b" stroke-width="1.2"/>
-        <rect x="8" y="-4" width="12" height="5" rx="1" fill="#d86a2f"/>
-      </g>
+  <g class="body" filter="url(#gl)" fill="none" stroke="#c4891a" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 74v16M60 74v16" stroke-width="2.2"/>
+    <path d="M40 90h8M56 90h8" stroke-width="2"/>
+    <rect x="40" y="48" width="24" height="28" rx="3.5" fill="rgba(196,137,26,.1)" stroke-width="1.7"/>
+    <rect x="44" y="54" width="8" height="10" rx="1.2" fill="rgba(196,137,26,.12)" stroke-width="1"/>
+    <path d="M40 54l-9 14" stroke-width="2.1"/>
+    <path d="M64 54l14 6" stroke-width="2.1"/>
+    <g transform="translate(52,35)">
+      <rect x="-13" y="-16" width="26" height="24" rx="5" fill="rgba(255,255,255,.62)" stroke-width="1.7"/>
+      <rect class="visor" x="-9" y="-6" width="18" height="7" rx="1.6" fill="url(#vl)" stroke="none"/>
+      <path d="M13 -8h6v8h-6" stroke-width="1.4"/>
     </g>
-    <g transform="translate(40,55)">
-      <g class="arm-l">
-        <path d="M0 0q-2 8 11 14" stroke="#efc9a0" stroke-width="5.5" stroke-linecap="round" fill="none"/>
-      </g>
-    </g>
-    <g transform="translate(80,55)">
-      <g class="arm-r">
-        <path d="M0 0q2 8 -11 14" stroke="#efc9a0" stroke-width="5.5" stroke-linecap="round" fill="none"/>
-      </g>
-    </g>
-    <g transform="translate(60,36)">
-      <g class="head">
-        <rect x="-16" y="-15" width="32" height="7" rx="3" fill="#c45c4a"/>
-        <path d="M-16-8h32v3c0 2-4 3-16 3s-16-1-16-3z" fill="#a34c3d"/>
-        <circle cx="-15" cy="3" r="3.1" fill="#e8b894"/><circle cx="15" cy="3" r="3.1" fill="#e8b894"/>
-        <circle cx="0" cy="2" r="15" fill="#efc9a0"/>
-        <path d="M-13-5c3-6 23-6 26 0-4-3-9-4-13-4s-9 1-13 4z" fill="#3d2a22"/>
-        <ellipse cx="-8" cy="7" rx="3.2" ry="1.8" fill="#e89a86" opacity=".45"/>
-        <ellipse cx="8" cy="7" rx="3.2" ry="1.8" fill="#e89a86" opacity=".45"/>
-        <g class="eyes">
-          <ellipse cx="-5.5" cy="2" rx="1.7" ry="2.2" fill="#3a2f27"/>
-          <ellipse cx="5.5" cy="2" rx="1.7" ry="2.2" fill="#3a2f27"/>
-          <circle cx="-4.9" cy="1.4" r=".5" fill="#fff"/><circle cx="6.1" cy="1.4" r=".5" fill="#fff"/>
-        </g>
-        <path d="M-3 10q3 2.8 6 0" fill="none" stroke="#b5745a" stroke-width="1.2" stroke-linecap="round"/>
-      </g>
-    </g>
+  </g>
+  <g clip-path="url(#cl)" class="scan-move" opacity=".3">
+    <path d="M34 14h36M34 18h36M34 22h36M34 26h36M34 30h36M34 34h36M34 38h36M34 42h36M34 46h36M34 50h36M34 54h36M34 58h36M34 62h36M34 66h36M34 70h36M34 74h36M34 78h36M34 82h36" stroke="rgba(196,137,26,.4)" stroke-width=".7"/>
   </g>
 </svg>`,
 live:`<svg class="fig fig-shop" viewBox="0 0 120 100" aria-hidden="true">
-  <rect x="18" y="58" width="84" height="8" rx="2" fill="#b08958"/>
-  <rect x="20" y="64" width="80" height="5" rx="1" fill="#8c6a3e"/>
-  <rect x="22" y="36" width="18" height="22" rx="2" fill="#f3e2b8" stroke="#c7922b" stroke-width="1"/>
-  <rect x="44" y="28" width="16" height="30" rx="2" fill="#cce8e3" stroke="#1f8a7e" stroke-width="1"/>
-  <rect x="64" y="40" width="20" height="18" rx="2" fill="#f3d2bc" stroke="#d86a2f" stroke-width="1"/>
-  <path d="M92 58c6-12 14-12 16 0" fill="#2f7d4a"/>
-  <circle cx="98" cy="42" r="5" fill="#3e9a5a"/>
-  <circle cx="105" cy="46" r="3.5" fill="#2f7d4a"/>
-  <g transform="translate(60,4)">
-    <g class="sign">
-      <path d="M0 0v8" stroke="#7a5a3a" stroke-width="1.6"/>
-      <rect x="-16" y="8" width="32" height="16" rx="3" fill="#fff6ec" stroke="#c7922b" stroke-width="1.3"/>
-      <text x="0" y="19" text-anchor="middle" font-size="9" font-family="Noto Serif SC,Songti SC,serif" font-weight="700" fill="#8a6a16">在架</text>
+  <defs>
+    <filter id="gk" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <ellipse cx="60" cy="94" rx="32" ry="3.6" fill="rgba(30,138,90,.14)"/>
+  <g filter="url(#gk)" fill="none" stroke="#1e8a5a" stroke-linecap="round">
+    <rect x="22" y="30" width="76" height="56" rx="3" fill="rgba(30,138,90,.06)" stroke-width="1.4"/>
+    <path d="M22 40h76" stroke-width="1.2"/>
+    <text x="60" y="24" text-anchor="middle" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="8" font-weight="600" fill="#1e8a5a" stroke="none">ONLINE</text>
+    <g class="blade" transform="translate(30,48)">
+      <rect width="16" height="30" rx="1.5" fill="rgba(255,255,255,.5)" stroke-width="1.1"/>
+      <circle class="led l1" cx="8" cy="6" r="1.6" fill="#1e8a5a" stroke="none"/>
+      <path d="M3 12h10M3 16h10M3 20h7" stroke-width="1"/>
+    </g>
+    <g class="blade" transform="translate(52,48)">
+      <rect width="16" height="30" rx="1.5" fill="rgba(255,255,255,.5)" stroke-width="1.1"/>
+      <circle class="led l2" cx="8" cy="6" r="1.6" fill="#1f8fbd" stroke="none"/>
+      <path d="M3 12h10M3 16h8M3 20h10" stroke-width="1"/>
+    </g>
+    <g class="blade" transform="translate(74,48)">
+      <rect width="16" height="30" rx="1.5" fill="rgba(255,255,255,.5)" stroke-width="1.1"/>
+      <circle class="led l3" cx="8" cy="6" r="1.6" fill="#c4891a" stroke="none"/>
+      <path d="M3 12h10M3 16h6M3 20h9" stroke-width="1"/>
     </g>
   </g>
-  <g class="cat" transform="translate(78,72)">
-    <ellipse cx="0" cy="6" rx="12" ry="7" fill="#6d5a4c"/>
-    <circle cx="-8" cy="0" r="6" fill="#6d5a4c"/>
-    <path d="M-13-4l2 5 4-1z" fill="#6d5a4c"/>
-    <path d="M-5-4l-2 5-4-1z" fill="#6d5a4c"/>
-    <circle cx="-10" cy="-1" r=".8" fill="#3a2f27"/>
-    <g class="eyes"></g>
-    <g transform="translate(11,4)">
-      <g class="tail">
-        <path d="M0 0q10 -8 8 -16" fill="none" stroke="#6d5a4c" stroke-width="3" stroke-linecap="round"/>
-      </g>
-    </g>
+  <g class="bar" transform="translate(28,86)" fill="#1e8a5a">
+    <rect x="0" y="-8" width="4" height="8" rx=".5" opacity=".7" style="transform-origin:bottom"/>
+    <g class="bar" style="transform-origin:bottom"><rect x="8" y="-12" width="4" height="12" rx=".5" opacity=".8"/></g>
+    <g class="bar" style="transform-origin:bottom"><rect x="16" y="-6" width="4" height="6" rx=".5" opacity=".7"/></g>
+    <g class="bar" style="transform-origin:bottom"><rect x="56" y="-10" width="4" height="10" rx=".5" opacity=".75"/></g>
+    <g class="bar" style="transform-origin:bottom"><rect x="64" y="-14" width="4" height="14" rx=".5" opacity=".8"/></g>
   </g>
 </svg>`
 };
+
 
 const REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const E = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
