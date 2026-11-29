@@ -94,11 +94,77 @@ a:hover{text-decoration:underline}
 
 .board{margin-bottom:18px}
 .lanes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:stretch}
-.lane{background:var(--paper2);border:1px solid var(--line);border-radius:20px;padding:10px 10px 12px;min-width:0;display:flex;flex-direction:column;min-height:280px;box-shadow:var(--shadow-sm)}
+.lane{background:var(--paper2);border:1px solid var(--line);border-radius:20px;padding:10px 10px 12px;min-width:0;display:flex;flex-direction:column;min-height:360px;box-shadow:var(--shadow-sm)}
 .lane-h{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:4px 4px 8px}
 .lane-h .who{font-family:var(--cn);font-weight:700;font-size:16px}
 .lane-h .meta{font-size:12px;color:var(--mut);margin-top:1px}
 .lane-h .count{flex:0 0 auto;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:#efe6d8;color:var(--ink);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+.stage{height:102px;margin:0 0 8px;padding:2px 0 0;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(180deg,rgba(255,250,242,.2),rgba(236,221,196,.45) 72%,rgba(210,186,150,.38));border:1px solid rgba(230,215,196,.8);border-radius:16px;position:relative;overflow:visible;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.stage::after{content:"";position:absolute;left:12%;right:12%;bottom:7px;height:7px;border-radius:99px;background:rgba(90,60,30,.10);pointer-events:none}
+.stage svg{width:118px;height:100px;overflow:visible;position:relative;z-index:1}
+.fig .sparks{opacity:0}
+.lane.working .fig .sparks{opacity:1;animation:sparkle 1.1s ease-in-out infinite}
+@keyframes sparkle{0%,100%{opacity:.15}50%{opacity:1}}
+.fig .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.4s ease-in-out infinite}
+@keyframes blink{0%,44%,52%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}
+.fig-shop .eyes{animation:none}
+.fig .body-sway,.fig .head,.fig .arm-l,.fig .arm-r,.fig .glass,.fig .stamp,.fig .box,.fig .leg-l,.fig .leg-r,.fig .hammer,.fig .sign,.fig .tail,.fig .keys{transform-box:fill-box}
+.fig .body-sway{transform-origin:50% 100%}
+.fig .head{transform-origin:50% 85%}
+.fig .arm-l,.fig .arm-r{transform-origin:0 0}
+.lane:not(.working) .fig .body-sway{animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
+.lane:not(.working) .fig .head{animation:idlehead 5.2s ease-in-out infinite}
+@keyframes idlehead{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(4deg)}}
+/* scout: idle glass lowered; busy scans */
+.fig-scout .arm-r{transform:rotate(38deg)}
+.lane.working .fig-scout .arm-r{animation:scout-scan 1.7s ease-in-out infinite}
+@keyframes scout-scan{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(18deg)}}
+.lane.working .fig-scout .head{animation:scout-look 1.7s ease-in-out infinite}
+@keyframes scout-look{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.lane.working .fig-scout .body-sway{animation:breathe 2.2s ease-in-out infinite}
+/* nova: stamp */
+.fig-nova .arm-r{transform:rotate(8deg)}
+.lane:not(.working) .fig-nova .arm-r{transform:rotate(28deg)}
+.lane.working .fig-nova .arm-r{animation:nova-stamp 1.25s ease-in-out infinite}
+@keyframes nova-stamp{0%,55%,100%{transform:rotate(12deg) translateY(0)}68%{transform:rotate(-12deg) translateY(9px)}}
+.lane.working .fig-nova .head{animation:nova-nod 1.25s ease-in-out infinite}
+@keyframes nova-nod{0%,55%,100%{transform:rotate(0)}68%{transform:rotate(6deg) translateY(1px)}}
+.lane.working .fig-nova .stamp-mark{animation:stampfade 1.25s ease-in-out infinite}
+@keyframes stampfade{0%,66%{opacity:0}76%{opacity:.85}100%{opacity:0}}
+.lane:not(.working) .fig-nova .stamp-mark{opacity:0}
+/* maker: type */
+.lane:not(.working) .fig-maker .arm-l{transform:rotate(16deg)}
+.lane:not(.working) .fig-maker .arm-r{transform:rotate(-10deg)}
+.lane.working .fig-maker .arm-l{animation:type-l .32s ease-in-out infinite}
+.lane.working .fig-maker .arm-r{animation:type-r .32s ease-in-out infinite}
+@keyframes type-l{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(10deg) translateY(2px)}}
+@keyframes type-r{0%,100%{transform:rotate(8deg) translateY(2px)}50%{transform:rotate(-8deg) translateY(0)}}
+.lane.working .fig-maker .keys{animation:keys .4s steps(2) infinite}
+@keyframes keys{50%{opacity:.55}}
+.lane.working .fig-maker .head{animation:maker-look 2.4s ease-in-out infinite}
+@keyframes maker-look{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+/* lister: carry */
+.fig-lister .box{transform-origin:center}
+.lane:not(.working) .fig-lister .box{transform:translate(-6px,16px) rotate(-8deg)}
+.lane:not(.working) .fig-lister .arm-l{transform:rotate(28deg)}
+.lane:not(.working) .fig-lister .arm-r{transform:rotate(-24deg)}
+.lane.working .fig-lister .body-sway{animation:carry .7s ease-in-out infinite}
+@keyframes carry{0%,100%{transform:translate(0,0)}25%{transform:translate(2px,-3px)}75%{transform:translate(-2px,-1px)}}
+.lane.working .fig-lister .box{animation:boxbob .7s ease-in-out infinite}
+@keyframes boxbob{0%,100%{transform:translate(0,-1px) rotate(-4deg)}50%{transform:translate(1px,-6px) rotate(3deg)}}
+.lane.working .fig-lister .leg-l,.lane.working .fig-lister .leg-r{transform-origin:50% 0;transform-box:fill-box}
+.lane.working .fig-lister .leg-l{animation:step-l .7s ease-in-out infinite}
+.lane.working .fig-lister .leg-r{animation:step-r .7s ease-in-out infinite}
+@keyframes step-l{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+@keyframes step-r{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-12deg)}}
+/* shop always gently alive */
+.fig-shop .sign{transform-origin:50% 0;animation:sway 3.4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.fig-shop .tail{transform-origin:0 50%;animation:tail 2.6s ease-in-out infinite}
+@keyframes tail{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-16deg)}}
+
 .badge{flex:0 0 auto;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:#efe6d8;color:var(--mut)}
 .badge.work{background:var(--teal-s);color:var(--teal)}
 .badge.hold{background:var(--orange-s);color:var(--orange)}
@@ -155,6 +221,8 @@ a:hover{text-decoration:underline}
   .till .v{font-size:36px}
   .lanes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:8px;gap:10px}
   .lane{flex:0 0 78%;max-width:320px;scroll-snap-align:start;min-height:260px}
+  .stage{height:96px}
+  .stage svg{width:108px;height:92px}
   .bottom{grid-template-columns:1fr}
   .done-grid{grid-template-columns:1fr}
   .more .grid{grid-template-columns:1fr}
@@ -165,7 +233,7 @@ a:hover{text-decoration:underline}
   .lane{flex-basis:86%}
 }
 @media(prefers-reduced-motion:reduce){
-  .coin.spin svg,.lane.working .card,.progress>i,.belt::before,.belt .pkg{animation:none}
+  .coin.spin svg,.lane.working .card,.progress>i,.belt::before,.belt .pkg,.fig .eyes,.fig .sparks,.fig .body-sway,.fig .head,.fig .arm-l,.fig .arm-r,.fig .box,.fig .leg-l,.fig .leg-r,.fig .sign,.fig .tail,.fig .keys,.fig-nova .stamp-mark,.lane.working .fig-scout .arm-r,.lane.working .fig-scout .head{animation:none}
 }
 </style>
 </head>
@@ -231,6 +299,235 @@ a:hover{text-decoration:underline}
 <script>
 const RELAY = "https://jsonstorage.com/Jxra_a8wjMJRBV";
 const GH_FALLBACK = "https://raw.githubusercontent.com/R1each/side-income-board/main/data.json";
+
+const FIGURES = {
+research:`<svg class="fig fig-scout" viewBox="0 0 120 100" aria-hidden="true">
+  <g class="sparks" fill="#c7922b">
+    <circle cx="16" cy="18" r="1.6"/><circle cx="104" cy="16" r="1.3"/>
+    <path d="M98 26l1.5 3.5L103 31l-3.5 1.5L98 36l-1.5-3.5L93 31l3.5-1.5z" fill="#d86a2f"/>
+  </g>
+  <g class="body-sway">
+    <g class="leg-l"><rect x="44" y="76" width="13" height="16" rx="4" fill="#6d5a4c"/><ellipse cx="50" cy="93" rx="8" ry="3.2" fill="#4a3a30"/></g>
+    <g class="leg-r"><rect x="63" y="76" width="13" height="16" rx="4" fill="#625144"/><ellipse cx="70" cy="93" rx="8" ry="3.2" fill="#3f322a"/></g>
+    <path d="M43 52c0-3 6-7 17-7s17 4 17 7v24c0 5-8 9-17 9s-17-4-17-9z" fill="#1f8a7e"/>
+    <rect x="55" y="46" width="10" height="8" rx="4" fill="#efc9a0"/>
+    <path d="M54 47c2 6 10 6 12 0" fill="none" stroke="#fff6ec" stroke-width="2" stroke-linecap="round"/>
+    <g transform="translate(36,58)">
+      <g class="arm-l">
+        <rect x="-8" y="1" width="12" height="17" rx="1.6" fill="#fff6ec" stroke="#e0c9a6" stroke-width="1"/>
+        <path d="M-5 5h7M-5 9h7M-5 13h5" stroke="#c7922b" stroke-width="1.1"/>
+        <path d="M2 0q6 8 4 18" stroke="#efc9a0" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+      </g>
+    </g>
+    <g transform="translate(60,38)">
+      <g class="head">
+        <circle cx="12" cy="-15" r="6.4" fill="#4a3228"/>
+        <circle cx="0" cy="-12" r="11" fill="#4a3228"/>
+        <circle cx="-15" cy="2" r="3.1" fill="#e8b894"/><circle cx="15" cy="2" r="3.1" fill="#e8b894"/>
+        <circle cx="0" cy="0" r="15" fill="#efc9a0"/>
+        <path d="M-13-6c4-10 22-10 26 0-7-3-13-4-13-4s-6 1-13 4z" fill="#4a3228"/>
+        <ellipse cx="-8" cy="5" rx="3.2" ry="1.8" fill="#e89a86" opacity=".45"/>
+        <ellipse cx="8" cy="5" rx="3.2" ry="1.8" fill="#e89a86" opacity=".45"/>
+        <g class="eyes">
+          <ellipse cx="-5.5" cy="0" rx="1.7" ry="2.2" fill="#3a2f27"/>
+          <ellipse cx="5.5" cy="0" rx="1.7" ry="2.2" fill="#3a2f27"/>
+          <circle cx="-4.9" cy="-.6" r=".5" fill="#fff"/><circle cx="6.1" cy="-.6" r=".5" fill="#fff"/>
+        </g>
+        <path d="M-3 8q3 3 6 0" fill="none" stroke="#b5745a" stroke-width="1.2" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g transform="translate(81,54)">
+      <g class="arm-r">
+        <path d="M0 0q10 7 12 17" stroke="#efc9a0" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+        <g class="glass" transform="translate(16,20)">
+          <circle cx="0" cy="0" r="9" fill="#d9f3ef" fill-opacity=".6" stroke="#1f8a7e" stroke-width="2.5"/>
+          <circle cx="-2.2" cy="-2.2" r="3" fill="#fff" opacity=".55"/>
+          <path d="M6.2 6.2l8 8" stroke="#7a5a3a" stroke-width="3.1" stroke-linecap="round"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>`,
+review:`<svg class="fig fig-nova" viewBox="0 0 120 100" aria-hidden="true">
+  <g class="sparks" fill="#c45c4a">
+    <circle cx="18" cy="16" r="1.4"/>
+    <path d="M102 18l1.4 3.2 3.4.4-2.6 2.2.8 3.4-3-1.8-3 1.8.8-3.4-2.6-2.2 3.4-.4z" fill="#c7922b"/>
+  </g>
+  <g class="body-sway">
+    <rect x="44" y="76" width="13" height="16" rx="4" fill="#5c4638"/>
+    <rect x="63" y="76" width="13" height="16" rx="4" fill="#513e32"/>
+    <ellipse cx="50" cy="93" rx="8" ry="3.2" fill="#3a2f27"/>
+    <ellipse cx="70" cy="93" rx="8" ry="3.2" fill="#322820"/>
+    <path d="M43 52c0-3 6-7 17-7s17 4 17 7v24c0 5-8 9-17 9s-17-4-17-9z" fill="#fff3e6"/>
+    <path d="M46 56l14-5 14 5v20c0 4-6 7-14 7s-14-3-14-7z" fill="#c45c4a"/>
+    <path d="M60 66l2 4 4.4.5-3.3 3 1 4.3L60 75.5l-4.1 2.3 1-4.3-3.3-3 4.4-.5z" fill="#c7922b"/>
+    <rect x="55" y="46" width="10" height="8" rx="4" fill="#efc9a0"/>
+    <g transform="translate(37,58)">
+      <g class="arm-l">
+        <rect x="-8" y="1" width="14" height="18" rx="1.5" fill="#fffaf2" stroke="#d8c4a6" stroke-width="1"/>
+        <path d="M-5 5h8M-5 9h8M-5 13h6" stroke="#7a6a5c" stroke-width="1"/>
+        <path d="M2 0q6 8 4 16" stroke="#efc9a0" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+      </g>
+    </g>
+    <g transform="translate(60,37)">
+      <g class="head">
+        <circle cx="-15" cy="2" r="3.1" fill="#e8b894"/><circle cx="15" cy="2" r="3.1" fill="#e8b894"/>
+        <circle cx="0" cy="0" r="15" fill="#efc9a0"/>
+        <path d="M-16-2c2-14 30-14 32 0-2-8-10-12-16-12s-14 4-16 12z" fill="#2c241c"/>
+        <ellipse cx="-8" cy="5" rx="3.2" ry="1.8" fill="#e89a86" opacity=".45"/>
+        <ellipse cx="8" cy="5" rx="3.2" ry="1.8" fill="#e89a86" opacity=".45"/>
+        <g class="eyes">
+          <ellipse cx="-5.5" cy="0" rx="1.7" ry="2.2" fill="#3a2f27"/>
+          <ellipse cx="5.5" cy="0" rx="1.7" ry="2.2" fill="#3a2f27"/>
+          <circle cx="-4.9" cy="-.6" r=".5" fill="#fff"/><circle cx="6.1" cy="-.6" r=".5" fill="#fff"/>
+        </g>
+        <path d="M-3.2 8.2q3.2 2.6 6.4 0" fill="none" stroke="#b5745a" stroke-width="1.2" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g transform="translate(84,54)">
+      <g class="arm-r">
+        <path d="M0 0q8 8 6 16" stroke="#efc9a0" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+        <g class="stamp" transform="translate(2,16)">
+          <rect x="-6" y="-2" width="14" height="10" rx="2" fill="#c7922b" stroke="#8a6a16" stroke-width="1"/>
+          <rect x="-3" y="-6" width="8" height="5" rx="1" fill="#7a5a3a"/>
+        </g>
+      </g>
+    </g>
+    <g class="stamp-mark" transform="translate(78,80)" opacity="0">
+      <circle cx="0" cy="0" r="7" fill="none" stroke="#c45c4a" stroke-width="1.4"/>
+      <path d="M-3 0l2 2 5-5" fill="none" stroke="#c45c4a" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>`,
+produce:`<svg class="fig fig-maker" viewBox="0 0 120 100" aria-hidden="true">
+  <g class="sparks" fill="#4a6fa5">
+    <circle cx="14" cy="20" r="1.4"/><circle cx="106" cy="18" r="1.2"/>
+    <path d="M20 32l1.2 2.8 3 .4-2.2 2 .6 3-2.6-1.6-2.6 1.6.6-3-2.2-2 3-.4z" fill="#d4a054"/>
+  </g>
+  <g class="body-sway">
+    <rect x="28" y="82" width="68" height="8" rx="2" fill="#b08958"/>
+    <rect x="28" y="88" width="68" height="4" rx="1" fill="#8c6a3e"/>
+    <rect x="46" y="72" width="12" height="12" rx="3" fill="#5c4638"/>
+    <rect x="62" y="72" width="12" height="12" rx="3" fill="#513e32"/>
+    <path d="M42 52c0-3 6-7 18-7s18 4 18 7v22c0 3-7 6-18 6s-18-3-18-6z" fill="#d4a054"/>
+    <path d="M46 58c2 14 10 20 14 20s12-6 14-20" fill="#4a6fa5"/>
+    <path d="M54 58h12v9c0 3-3 6-6 6s-6-3-6-6z" fill="#3d5c8a"/>
+    <rect x="55" y="46" width="10" height="8" rx="4" fill="#efc9a0"/>
+    <g class="laptop" transform="translate(40,68)">
+      <rect x="0" y="0" width="40" height="14" rx="1.8" fill="#3a2f27"/>
+      <rect x="2.2" y="2" width="35.6" height="7" rx="1" fill="#dceeea"/>
+      <g class="keys" fill="#c4b197"><rect x="4" y="10" width="32" height="2.3" rx=".5"/></g>
+    </g>
+    <g transform="translate(42,58)">
+      <g class="arm-l">
+        <path d="M0 0q-1 9 10 16" stroke="#efc9a0" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+      </g>
+    </g>
+    <g transform="translate(78,58)">
+      <g class="arm-r">
+        <path d="M0 0q1 9 -10 16" stroke="#efc9a0" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+      </g>
+    </g>
+    <g transform="translate(60,36)">
+      <g class="head">
+        <rect x="-16" y="-16" width="32" height="8" rx="3" fill="#4a6fa5"/>
+        <rect x="-17" y="-12" width="34" height="5" rx="2" fill="#3d5c8a"/>
+        <circle cx="-15" cy="3" r="3.1" fill="#e8b894"/><circle cx="15" cy="3" r="3.1" fill="#e8b894"/>
+        <circle cx="0" cy="1" r="15" fill="#efc9a0"/>
+        <path d="M-14-6c3-6 25-6 28 0-4-3-10-5-14-5s-10 2-14 5z" fill="#5a3d2c"/>
+        <ellipse cx="-8" cy="6" rx="3.2" ry="1.8" fill="#e89a86" opacity=".45"/>
+        <ellipse cx="8" cy="6" rx="3.2" ry="1.8" fill="#e89a86" opacity=".45"/>
+        <g class="eyes">
+          <ellipse cx="-5.5" cy="1" rx="1.7" ry="2.2" fill="#3a2f27"/>
+          <ellipse cx="5.5" cy="1" rx="1.7" ry="2.2" fill="#3a2f27"/>
+          <circle cx="-4.9" cy=".4" r=".5" fill="#fff"/><circle cx="6.1" cy=".4" r=".5" fill="#fff"/>
+        </g>
+        <path d="M-3 9q3 2.8 6 0" fill="none" stroke="#b5745a" stroke-width="1.2" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+</svg>`,
+list:`<svg class="fig fig-lister" viewBox="0 0 120 100" aria-hidden="true">
+  <g class="sparks" fill="#d4922b">
+    <circle cx="14" cy="16" r="1.4"/><circle cx="106" cy="22" r="1.3"/>
+    <path d="M100 14l1.3 3 3.2.4-2.4 2.1.7 3.2-2.8-1.7-2.8 1.7.7-3.2-2.4-2.1 3.2-.4z"/>
+  </g>
+  <g class="body-sway">
+    <g class="leg-l"><rect x="45" y="76" width="12" height="16" rx="4" fill="#5a6a3e"/><ellipse cx="51" cy="93" rx="8" ry="3.2" fill="#3a2f27"/></g>
+    <g class="leg-r"><rect x="63" y="76" width="12" height="16" rx="4" fill="#4e5e36"/><ellipse cx="69" cy="93" rx="8" ry="3.2" fill="#322820"/></g>
+    <path d="M43 52c0-3 6-7 17-7s17 4 17 7v24c0 5-8 9-17 9s-17-4-17-9z" fill="#d4922b"/>
+    <path d="M50 46h20v5H50z" fill="#fff6ec"/>
+    <circle cx="60" cy="64" r="3" fill="#fff6ec"/>
+    <rect x="55" y="46" width="10" height="8" rx="4" fill="#efc9a0"/>
+    <g class="box">
+      <g transform="translate(46,58)">
+        <rect x="0" y="0" width="28" height="18" rx="2" fill="#f3e2b8" stroke="#c7922b" stroke-width="1.2"/>
+        <path d="M0 7h28" stroke="#c7922b" stroke-width="1.2"/>
+        <path d="M14 0v18" stroke="#c7922b" stroke-width="1.2"/>
+        <rect x="8" y="-4" width="12" height="5" rx="1" fill="#d86a2f"/>
+      </g>
+    </g>
+    <g transform="translate(40,55)">
+      <g class="arm-l">
+        <path d="M0 0q-2 8 11 14" stroke="#efc9a0" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+      </g>
+    </g>
+    <g transform="translate(80,55)">
+      <g class="arm-r">
+        <path d="M0 0q2 8 -11 14" stroke="#efc9a0" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+      </g>
+    </g>
+    <g transform="translate(60,36)">
+      <g class="head">
+        <rect x="-16" y="-15" width="32" height="7" rx="3" fill="#c45c4a"/>
+        <path d="M-16-8h32v3c0 2-4 3-16 3s-16-1-16-3z" fill="#a34c3d"/>
+        <circle cx="-15" cy="3" r="3.1" fill="#e8b894"/><circle cx="15" cy="3" r="3.1" fill="#e8b894"/>
+        <circle cx="0" cy="2" r="15" fill="#efc9a0"/>
+        <path d="M-13-5c3-6 23-6 26 0-4-3-9-4-13-4s-9 1-13 4z" fill="#3d2a22"/>
+        <ellipse cx="-8" cy="7" rx="3.2" ry="1.8" fill="#e89a86" opacity=".45"/>
+        <ellipse cx="8" cy="7" rx="3.2" ry="1.8" fill="#e89a86" opacity=".45"/>
+        <g class="eyes">
+          <ellipse cx="-5.5" cy="2" rx="1.7" ry="2.2" fill="#3a2f27"/>
+          <ellipse cx="5.5" cy="2" rx="1.7" ry="2.2" fill="#3a2f27"/>
+          <circle cx="-4.9" cy="1.4" r=".5" fill="#fff"/><circle cx="6.1" cy="1.4" r=".5" fill="#fff"/>
+        </g>
+        <path d="M-3 10q3 2.8 6 0" fill="none" stroke="#b5745a" stroke-width="1.2" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+</svg>`,
+live:`<svg class="fig fig-shop" viewBox="0 0 120 100" aria-hidden="true">
+  <rect x="18" y="58" width="84" height="8" rx="2" fill="#b08958"/>
+  <rect x="20" y="64" width="80" height="5" rx="1" fill="#8c6a3e"/>
+  <rect x="22" y="36" width="18" height="22" rx="2" fill="#f3e2b8" stroke="#c7922b" stroke-width="1"/>
+  <rect x="44" y="28" width="16" height="30" rx="2" fill="#cce8e3" stroke="#1f8a7e" stroke-width="1"/>
+  <rect x="64" y="40" width="20" height="18" rx="2" fill="#f3d2bc" stroke="#d86a2f" stroke-width="1"/>
+  <path d="M92 58c6-12 14-12 16 0" fill="#2f7d4a"/>
+  <circle cx="98" cy="42" r="5" fill="#3e9a5a"/>
+  <circle cx="105" cy="46" r="3.5" fill="#2f7d4a"/>
+  <g transform="translate(60,4)">
+    <g class="sign">
+      <path d="M0 0v8" stroke="#7a5a3a" stroke-width="1.6"/>
+      <rect x="-16" y="8" width="32" height="16" rx="3" fill="#fff6ec" stroke="#c7922b" stroke-width="1.3"/>
+      <text x="0" y="19" text-anchor="middle" font-size="9" font-family="Noto Serif SC,Songti SC,serif" font-weight="700" fill="#8a6a16">在架</text>
+    </g>
+  </g>
+  <g class="cat" transform="translate(78,72)">
+    <ellipse cx="0" cy="6" rx="12" ry="7" fill="#6d5a4c"/>
+    <circle cx="-8" cy="0" r="6" fill="#6d5a4c"/>
+    <path d="M-13-4l2 5 4-1z" fill="#6d5a4c"/>
+    <path d="M-5-4l-2 5-4-1z" fill="#6d5a4c"/>
+    <circle cx="-10" cy="-1" r=".8" fill="#3a2f27"/>
+    <g class="eyes"></g>
+    <g transform="translate(11,4)">
+      <g class="tail">
+        <path d="M0 0q10 -8 8 -16" fill="none" stroke="#6d5a4c" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+</svg>`
+};
+
 const REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const E = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const $ = id => document.getElementById(id);
@@ -414,6 +711,7 @@ function renderLanes(d){
     const working = isBusy(L.n.status) ? " working" : "";
     const bclass = L.live ? "live" : badge(L.n);
     const blab = L.live ? "在架" : busyLab(L.n);
+    const fig = FIGURES[L.key] || "";
     return `<div class="lane${working}" data-lane="${L.key}">
       <div class="lane-h">
         <div>
@@ -425,6 +723,7 @@ function renderLanes(d){
           <span class="count">${E(String(L.count))}</span>
         </div>
       </div>
+      <div class="stage" aria-hidden="true">${fig}</div>
       <div class="progress" aria-hidden="true"><i></i></div>
       <div class="cards">${L.cards}</div>
     </div>`;
