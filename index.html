@@ -30,7 +30,6 @@
   --champ:#e9d8a0;
   --red:#e0788c;
   --c-research:#2ec4b6;
-  --c-review:#e6c06a;
   --c-produce:#ff9a3c;
   --c-list:#5fd47a;
   --c-live:#e9d8a0;
@@ -159,13 +158,13 @@ a:hover{text-decoration:underline}
 .chip.v{border-color:rgba(183,156,255,.35);background:rgba(183,156,255,.08)}
 .chip.muted{color:var(--dim);border-style:dashed;background:transparent}
 .pipeline{position:relative;margin:6px 0 12px}
-.rail{position:absolute;left:10%;right:10%;top:27px;height:0;border-top:1px dashed rgba(200,175,255,.32);container-type:inline-size;z-index:0}
+.rail{position:absolute;left:12.5%;right:12.5%;top:27px;height:0;border-top:1px dashed rgba(200,175,255,.32);container-type:inline-size;z-index:0}
 .rail .pk{position:absolute;left:0;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:pkt 7s linear infinite;will-change:transform}
 .rail .pk:nth-child(2){background:var(--vio);box-shadow:0 0 10px var(--vio);animation-delay:-2.3s}
 .rail .pk:nth-child(3){background:var(--cop);box-shadow:0 0 10px var(--cop);animation-delay:-4.6s}
 .rail.off .pk{animation-play-state:paused;opacity:.25}
 @keyframes pkt{from{transform:translateX(0)}to{transform:translateX(100cqw)}}
-.nodes{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:start}
+.nodes{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:start}
 .node{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;--ac:var(--vio);min-width:0}
 .orb{position:relative;width:54px;height:54px;border-radius:50%;background:#0a0910;border:1px solid color-mix(in srgb,var(--ac) 55%,transparent)}
 .orb svg{width:100%;height:100%;display:block;border-radius:50%}
@@ -209,10 +208,9 @@ a:hover{text-decoration:underline}
 
 /* board */
 .board{grid-area:board;padding:12px 12px 12px}
-.lanes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch}
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
 .lane{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:0 0 10px;min-width:0;display:flex;flex-direction:column;min-height:300px;position:relative;overflow:hidden;--ac:var(--vio)}
 .lane[data-lane="research"]{--ac:var(--c-research)}
-.lane[data-lane="review"]{--ac:var(--c-review)}
 .lane[data-lane="produce"]{--ac:var(--c-produce)}
 .lane[data-lane="list"]{--ac:var(--c-list)}
 .lane[data-lane="live"]{--ac:var(--c-live)}
@@ -284,6 +282,7 @@ a:hover{text-decoration:underline}
   .acard{grid-template-rows:auto auto auto}
   .acard .last{grid-column:1/3}
   .acard .meter{grid-column:1/3}
+  .acard:last-child:nth-child(odd){grid-column:1/-1}
   .lanes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px;gap:10px;align-items:flex-start}
   .lane{flex:0 0 78%;max-width:320px;scroll-snap-align:start;min-height:260px}
   .done-grid{grid-template-columns:minmax(0,1fr)}
@@ -326,10 +325,8 @@ a:hover{text-decoration:underline}
 .holo .bob{animation:bob 5.5s ease-in-out infinite}
 .holo .blink{transform-box:fill-box;transform-origin:center;animation:eyeblink 4.6s infinite}
 .holo .blink2{animation:blink2 2.8s steps(1) infinite}
-.hm.nova .blink{animation-delay:-1.3s}.hm.maker .blink{animation-delay:-2.4s}.hm.lister .blink{animation-delay:-3.3s}
+.hm.maker .blink{animation-delay:-2.4s}.hm.lister .blink{animation-delay:-3.3s}
 .hm.scout .prop{animation:sway 3.6s ease-in-out infinite}
-.hm.nova .prop{animation:bob 4s ease-in-out infinite}
-.hm.nova .tick{animation:tickpulse 3.2s ease-in-out infinite}
 .hm.maker .prop{animation:hammer 1.8s ease-in-out infinite}
 .hm.maker .spark{animation:spark 1.8s steps(1) infinite}.hm.maker .spark.s2{animation-delay:-.9s}
 .hm.lister .prop{animation:bob 3.2s ease-in-out infinite}
@@ -409,7 +406,7 @@ a:hover{text-decoration:underline}
   </aside>
 
   <section class="board panel hud" aria-label="看板">
-    <h2 class="sec-h">流程看板 <span class="sub">调研 → 审批 → 制作 → 上架 → 已上线</span><span class="sp"></span><span class="sub" id="boardCnt"></span></h2>
+    <h2 class="sec-h">流程看板 <span class="sub">调研 → 制作 → 上架 → 已上线</span><span class="sp"></span><span class="sub" id="boardCnt"></span></h2>
     <div class="lanes" id="lanes"></div>
   </section>
 
@@ -438,7 +435,6 @@ const $ = id => document.getElementById(id);
 /* ---------- holograms: wireframe operator busts, no filters, transform/opacity animation only ---------- */
 const ROLES = [
   {key:"research", id:"scout",  short:"调研员", en:"SCOUT",  color:"#2ec4b6", css:"var(--c-research)"},
-  {key:"review",   id:"nova",   short:"Nova",   en:"NOVA",   color:"#e6c06a", css:"var(--c-review)"},
   {key:"produce",  id:"maker",  short:"制作员", en:"MAKER",  color:"#ff9a3c", css:"var(--c-produce)"},
   {key:"list",     id:"lister", short:"上架员", en:"LISTER", color:"#5fd47a", css:"var(--c-list)"}
 ];
@@ -468,28 +464,6 @@ function holo(key, sid, c){
       <circle cx="72" cy="72" r="10" fill="${c}" fill-opacity=".2" stroke="#a8f5ec" stroke-width="2.6"/>
       <path d="M66 69a7 7 0 0 1 5-4" stroke="#fff" stroke-opacity=".75" stroke-width="1.6" fill="none" stroke-linecap="round"/>
       <circle cx="57" cy="91" r="3.6" fill="#cf9d6e"/>
-    </g>`;
-  } else if(key === "review"){      /* Nova / controller: long dark hair, gold blazer, clipboard, fair skin, oval face */
-    fig = `<g class="bob">
-      <path d="M26 60C20 28 35 16 48 16s28 12 22 44v14H26z" fill="#1b1424"/>
-      <path d="M43 55h10v13l-5 4-5-4z" fill="#eec6a8"/>
-      <path d="M15 96c0-20 14-29 33-29s33 9 33 29z" fill="#3a2f16"/>
-      <path d="M40 67l8 18 8-18z" fill="#f4efe6"/>
-      <path d="M37 67l8 21-6 4-11-18zM59 67l-8 21 6 4 11-18z" fill="${c}" fill-opacity=".92"/>
-      <ellipse cx="48" cy="42" rx="13" ry="14.8" fill="#f6d9c6"/>
-      <path d="M34.5 42c-3-19 27-19 27 0-4-7-9-10-13.5-9-4.5-1-10 2-13.5 9z" fill="#1b1424"/>
-      <path d="M34 40c-3 14-3 24-5 33h8c0-10 0-20-1-31zM62 40c3 14 3 24 5 33h-8c0-10 0-20 1-31z" fill="#261b32"/>
-      <path d="M39.5 45.500l3-.8M53.5 44.700l3 .8" stroke="#1b1424" stroke-width="1.1" stroke-linecap="round"/>
-      ${eyes(43,53,46,1.6)}
-      <path d="M44 53.500c2.5 2 5.5 2 8 0" stroke="#b5565f" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-      <circle cx="39" cy="50.5" r="2.6" fill="#f09aa0" fill-opacity=".35"/><circle cx="57" cy="50.5" r="2.6" fill="#f09aa0" fill-opacity=".35"/>
-    </g>
-    <g class="prop" style="transform-origin:30px 92px">
-      <rect x="14" y="67" width="21" height="27" rx="2.5" fill="#1d170d" stroke="${c}" stroke-width="1.7"/>
-      <rect x="20" y="64" width="9" height="5" rx="1.5" fill="${c}"/>
-      <path d="M18 76h13M18 81h9" stroke="${c}" stroke-opacity=".5" stroke-width="1.2"/>
-      <path class="tick" d="M18 88l4 4 8-9" stroke="#ffe08a" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="36" cy="84" r="3.5" fill="#f6d9c6"/>
     </g>`;
   } else if(key === "produce"){     /* maker: orange hard hat, goggles, beard, overalls, wrench, deep skin, square jaw */
     fig = `<g class="bob">
@@ -543,7 +517,7 @@ function holo(key, sid, c){
         <rect x="32" y="50" width="7" height="8" rx="1" opacity=".7" stroke-width="1"/><rect x="57" y="50" width="7" height="8" rx="1" opacity=".7" stroke-width="1"/>
         <circle class="blink2" cx="48" cy="24" r="2" fill="${c}" stroke="none"/></g></svg>`;
   }
-  const cls = {research:"scout", review:"nova", produce:"maker", list:"lister"}[key] || "";
+  const cls = {research:"scout", produce:"maker", list:"lister"}[key] || "";
   return `<svg class="holo hm ${cls}" viewBox="0 0 96 96" aria-hidden="true">${bg}${fig}</svg>`;
 }
 
@@ -632,21 +606,21 @@ function countUp(el, to, signed){
 
 /* ---------- data -> groups ---------- */
 function classify(d){
-  const research = [], review = [], produce = [], list = [];
+  const research = [], produce = [], list = [];
   (d.pending || []).forEach(it => {
     const st = it.status || "";
     if(st === "待制作" || st === "制作中") produce.push(it);
-    else if(st === "待审批" || st === "待批") review.push(it);
+    else if(st === "待审批" || st === "待批") research.push(Object.assign({}, it, {queued:true}));
     else if(st === "待上架" || st === "暂缓") list.push(it);
     else produce.push(it);
   });
   (d.making || []).forEach(it => produce.push(it));
   ((d.leads || {}).top || []).forEach(t => research.push(t));
-  return {research, review, produce, list, live: d.live || []};
+  return {research, produce, list, live: d.live || []};
 }
 function roleInfo(d){
   const base = {
-    scout:{name:"Work-调研员", hint:"立项与线索"}, nova:{name:"Nova", hint:"审批与调度"},
+    scout:{name:"Work-调研员", hint:"立项与线索"},
     maker:{name:"Work-制作员", hint:"样品包与测试"}, lister:{name:"Work-上架员", hint:"平台上架"}
   };
   const out = {};
@@ -777,8 +751,8 @@ function renderAgents(d){
   const mx = Math.max(1, ...tl.map(t => Number(t.v) || 0));
   setHtml($("tiles"), tl.map(t => `<div class="tile-s"><span class="k">${E(t.k)}</span><span class="v">${E(String(t.v))}</span><span class="bar"><i style="transform:scaleX(${Math.min(1, (Number(t.v) || 0) / mx).toFixed(3)})"></i></span></div>`).join(""));
   // queue
-  const q = [...g.review, ...g.produce, ...g.list].slice(0, 4);
-  setHtml($("tickets"), q.length ? `<div class="sec-h" style="margin:2px 0 0">待办队列 <span class="sub">${g.review.length + g.produce.length + g.list.length} 项</span></div>` + q.map(it => `<div class="tk"><span class="no">${E(it.no || "·")}</span><span class="nmx" title="${E(it.name || "")}">${E(it.name || "—")}</span><span class="tag ${it.status === "暂缓" ? "wait" : "misc"}">${E(it.status || "—")}</span></div>`).join("") : "");
+  const q = [...g.produce, ...g.list].slice(0, 4);
+  setHtml($("tickets"), q.length ? `<div class="sec-h" style="margin:2px 0 0">待办队列 <span class="sub">${g.produce.length + g.list.length} 项</span></div>` + q.map(it => `<div class="tk"><span class="no">${E(it.no || "·")}</span><span class="nmx" title="${E(it.name || "")}">${E(it.name || "—")}</span><span class="tag ${it.status === "暂缓" ? "wait" : "misc"}">${E(it.status || "—")}</span></div>`).join("") : "");
   // sticky bar
   setHtml($("bar"), ROLES.map(r => {
     const n = info[r.id], busy = isBusy(n.status);
@@ -796,13 +770,13 @@ function cardHtml(title, meta, extra, no){
 function renderLanes(d){
   const g = classify(d), info = roleInfo(d);
   const leadCards = g.research.length ? g.research.map(t => {
+    if(t.queued) return cardHtml(E(t.name||"—"), t.status ? E(t.status) : "", "", t.no);
     const href = safeUrl(t.url);
     const title = href ? `<a href="${E(href)}" target="_blank" rel="noopener noreferrer">${E(t.title||"—")}</a>` : E(t.title||"—");
     const meta = [t.source, t.budget].filter(Boolean).join(" · ");
     const sc = t.score != null ? Math.max(0, Math.min(100, Number(t.score) || 0)) : null;
     return `<article class="card"><div class="ttl">${title}</div>${meta ? `<div class="meta">${E(meta)}</div>` : ""}${sc != null ? `<div class="sc"><span>热度</span><span class="m"><i style="width:${sc}%"></i></span><b>${sc}</b></div>` : ""}</article>`;
   }).join("") : `<div class="empty">暂时没有热门线索</div>`;
-  const reviewCards = g.review.length ? g.review.map(it => cardHtml(E(it.name||"—"), it.status ? E(it.status) : "", "", it.no)).join("") : `<div class="empty">${E(info.nova.hint || "暂无待批")}</div>`;
   const mk = (arr, emptyTxt) => arr.length ? arr.map(it => {
     const st = it.status || "待制作";
     const extra = `<span class="badge ${st==="暂缓"?"hold":"wait"}">${E(st)}</span>`;
@@ -815,7 +789,6 @@ function renderLanes(d){
   }).join("") : `<div class="empty">暂无已上线服务</div>`;
   const lanes = [
     {key:"research", title:"调研", n:info.scout,  who:"调研员", meta:info.scout.hint || "立项与线索", cards:leadCards, count:g.research.length, role:true},
-    {key:"review",   title:"审批", n:info.nova,   who:"Nova",   meta:info.nova.hint || "审批与调度", cards:reviewCards, count:g.review.length, role:true},
     {key:"produce",  title:"制作", n:info.maker,  who:"制作员", meta:info.maker.hint || "样品包与测试", cards:mk(g.produce, "暂无待制作项目"), count:g.produce.length, role:true},
     {key:"list",     title:"上架", n:info.lister, who:"上架员", meta:info.lister.hint || "平台上架", cards:mk(g.list, "暂无待上架项目"), count:g.list.length, role:true},
     {key:"live",     title:"已上线", n:{status:"idle"}, who:"店铺货架", meta:"已发布的服务", cards:liveCards, count:g.live.length, live:true}
