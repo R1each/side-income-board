@@ -29,10 +29,10 @@
   --cop:#f09a5c;
   --champ:#e9d8a0;
   --red:#e0788c;
-  --c-research:#b79cff;
+  --c-research:#2ec4b6;
   --c-review:#e6c06a;
-  --c-produce:#8aa0ff;
-  --c-list:#f09a5c;
+  --c-produce:#ff9a3c;
+  --c-list:#5fd47a;
   --c-live:#e9d8a0;
   --sans:"Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
   --mono:"IBM Plex Mono","ui-monospace","SF Mono","Cascadia Mono","Noto Sans Mono CJK SC","Noto Sans SC",monospace;
@@ -134,18 +134,19 @@ a:hover{text-decoration:underline}
 
 /* agents */
 .agents{grid-area:agents;display:flex;flex-direction:column;gap:8px;min-width:0}
-.acard{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) auto;grid-template-rows:auto auto;gap:2px 10px;padding:9px;background:var(--panel);border:1px solid var(--line);border-radius:12px;--ac:var(--vio)}
+.acard{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;grid-template-rows:auto auto;gap:2px 10px;padding:9px;background:var(--panel);border:1px solid var(--line);border-radius:12px;--ac:var(--vio)}
 .acard::after{content:"";position:absolute;inset:-1px;border-radius:12px;pointer-events:none;border:1px solid var(--ac);box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 35%,transparent),0 0 22px color-mix(in srgb,var(--ac) 28%,transparent);opacity:0;transition:opacity .4s}
 .acard.active::after{opacity:.75;animation:cardpulse 3.2s ease-in-out infinite}
 @keyframes cardpulse{50%{opacity:.35}}
-.acard .tile{grid-row:1/3;width:56px;height:56px;border-radius:10px;background:#0a0910;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);overflow:hidden;position:relative}
-.acard .tile svg{width:100%;height:100%;display:block}
+.acard .tile{grid-row:1/3;width:64px;height:auto;align-self:start;border-radius:10px;background:#0a0910;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);overflow:hidden;position:relative}
+.acard .tile svg{width:100%;height:auto;aspect-ratio:1;display:block}
+.acard .tile .plate{display:block;text-align:center;font-size:10px;line-height:14px;font-weight:700;letter-spacing:.04em;color:var(--ac);background:rgba(8,7,12,.82);border-top:1px solid color-mix(in srgb,var(--ac) 35%,transparent)}
 .acard .nm{font-weight:700;font-size:14px;align-self:end;line-height:1.2;display:flex;flex-direction:column}
 .acard .nm small{font-weight:400;color:var(--mut);font-size:11px;font-family:var(--mono);letter-spacing:.04em}
 .acard .badge{align-self:start;font-family:var(--mono);font-size:10px;letter-spacing:.06em;border-radius:999px;padding:2px 8px;border:1px solid currentColor;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent);white-space:nowrap}
 .acard .badge.idle{color:var(--mut);background:transparent;border-color:var(--line)}
 .acard .badge.hold{color:var(--cop);background:rgba(240,154,92,.1)}
-.acard .last{grid-column:2/4;font-size:12px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
+.acard .last{grid-column:2/4;align-self:start;max-height:2.6em;font-size:12px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
 .acard .meter{grid-column:1/4;height:3px;border-radius:99px;background:rgba(183,156,255,.1);overflow:hidden;margin-top:6px;position:relative}
 .acard .meter i{position:absolute;left:0;top:0;height:100%;width:40%;border-radius:99px;background:var(--ac);opacity:0}
 .acard.active .meter i{opacity:.9;animation:slidebar 3.4s ease-in-out infinite}
@@ -276,8 +277,8 @@ a:hover{text-decoration:underline}
   .hero{grid-template-columns:minmax(0,1fr)}
   .hero-pnl{font-size:36px}
   .agents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .acard{grid-template-columns:48px minmax(0,1fr);padding:8px}
-  .acard .tile{width:48px;height:48px;grid-row:1/3}
+  .acard{grid-template-columns:52px minmax(0,1fr);padding:8px}
+  .acard .tile{width:52px;grid-row:1/3}
   .acard .badge{grid-column:2;grid-row:auto;justify-self:start}
   .acard .nm{grid-column:2}
   .acard{grid-template-rows:auto auto auto}
@@ -307,7 +308,8 @@ a:hover{text-decoration:underline}
   .lane{flex-basis:86%}
   .agents{grid-template-columns:repeat(2,minmax(0,1fr))}
   .acard{grid-template-columns:40px minmax(0,1fr);gap:2px 8px;padding:8px}
-  .acard .tile{width:40px;height:40px}
+  .acard .tile{width:40px}
+  .acard .tile .plate{display:none}
   .acard .last{-webkit-line-clamp:3;font-size:11.5px}
   .term{height:190px}
   .hstat .v{font-size:16px}
@@ -319,21 +321,31 @@ a:hover{text-decoration:underline}
   .ticker-track{flex-wrap:wrap;white-space:normal}
   .bgfx,.beam{display:none}
 }
-/* holograms: transform + opacity only */
-.holo .orbit{transform-origin:center;transform-box:fill-box;animation:spin 16s linear infinite;opacity:.55}
-.holo .orbit2{transform-origin:center;transform-box:fill-box;animation:spin 24s linear infinite reverse;opacity:.35}
-.holo .sweep{animation:sweepy 4.2s ease-in-out infinite;opacity:.55}
-.holo .vis{animation:visor 5s ease-in-out infinite}
-.holo .halo{transform-origin:center;transform-box:fill-box;animation:halo 4.8s ease-in-out infinite}
-.holo .bob{animation:bob 6s ease-in-out infinite}
-.holo .blink{animation:blink2 2.8s steps(1) infinite}
-.node:not(.active) .holo *,.acard:not(.active) .holo *{animation-play-state:paused}
+/* characters: transform + opacity only */
+.holo .orbit{transform-origin:center;transform-box:fill-box;animation:spin 20s linear infinite;opacity:.5}
+.holo .bob{animation:bob 5.5s ease-in-out infinite}
+.holo .blink{transform-box:fill-box;transform-origin:center;animation:eyeblink 4.6s infinite}
+.holo .blink2{animation:blink2 2.8s steps(1) infinite}
+.hm.nova .blink{animation-delay:-1.3s}.hm.maker .blink{animation-delay:-2.4s}.hm.lister .blink{animation-delay:-3.3s}
+.hm.scout .prop{animation:sway 3.6s ease-in-out infinite}
+.hm.nova .prop{animation:bob 4s ease-in-out infinite}
+.hm.nova .tick{animation:tickpulse 3.2s ease-in-out infinite}
+.hm.maker .prop{animation:hammer 1.8s ease-in-out infinite}
+.hm.maker .spark{animation:spark 1.8s steps(1) infinite}.hm.maker .spark.s2{animation-delay:-.9s}
+.hm.lister .prop{animation:bob 3.2s ease-in-out infinite}
+.hm.lister .tail{animation:sway2 3.4s ease-in-out infinite}
+.acard:not(.active) .hm .prop,.acard:not(.active) .hm .tail,.acard:not(.active) .hm .tick,.acard:not(.active) .hm .spark,.node:not(.active) .hm .prop,.node:not(.active) .hm .tail,.node:not(.active) .hm .tick,.node:not(.active) .hm .spark{animation-play-state:paused}
+.acard:not(.active) .tile svg,.node:not(.active) .orb svg{opacity:.8}
+.hm .spark{opacity:0}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes sweepy{0%{transform:translateY(-8px);opacity:0}15%{opacity:.7}85%{opacity:.7}100%{transform:translateY(74px);opacity:0}}
-@keyframes visor{0%,100%{opacity:.7}50%{opacity:1}}
-@keyframes halo{0%,100%{transform:scale(.92);opacity:.25}50%{transform:scale(1.04);opacity:.6}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@keyframes eyeblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 @keyframes blink2{0%{opacity:1}50%{opacity:.25}}
+@keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes sway2{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+@keyframes hammer{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(6deg)}}
+@keyframes spark{0%{opacity:0}50%{opacity:1}75%{opacity:0}}
+@keyframes tickpulse{0%,100%{opacity:.35}50%{opacity:1}}
 </style>
 </head>
 <body>
@@ -425,71 +437,114 @@ const $ = id => document.getElementById(id);
 
 /* ---------- holograms: wireframe operator busts, no filters, transform/opacity animation only ---------- */
 const ROLES = [
-  {key:"research", id:"scout",  short:"调研员", en:"SCOUT",  color:"#b79cff", css:"var(--c-research)"},
+  {key:"research", id:"scout",  short:"调研员", en:"SCOUT",  color:"#2ec4b6", css:"var(--c-research)"},
   {key:"review",   id:"nova",   short:"Nova",   en:"NOVA",   color:"#e6c06a", css:"var(--c-review)"},
-  {key:"produce",  id:"maker",  short:"制作员", en:"MAKER",  color:"#8aa0ff", css:"var(--c-produce)"},
-  {key:"list",     id:"lister", short:"上架员", en:"LISTER", color:"#f09a5c", css:"var(--c-list)"}
+  {key:"produce",  id:"maker",  short:"制作员", en:"MAKER",  color:"#ff9a3c", css:"var(--c-produce)"},
+  {key:"list",     id:"lister", short:"上架员", en:"LISTER", color:"#5fd47a", css:"var(--c-list)"}
 ];
 function holo(key, sid, c){
-  const defs = `<defs>
-    <radialGradient id="bg${sid}" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="${c}" stop-opacity=".22"/><stop offset="1" stop-color="#0a0910" stop-opacity="1"/></radialGradient>
-    <linearGradient id="cone${sid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity="0"/><stop offset="1" stop-color="${c}" stop-opacity=".30"/></linearGradient>
-    <clipPath id="clp${sid}"><rect x="14" y="18" width="68" height="72"/></clipPath>
-  </defs>`;
-  const frame = `<circle cx="48" cy="48" r="47" fill="url(#bg${sid})"/>
-    <circle class="orbit" cx="48" cy="48" r="43" fill="none" stroke="${c}" stroke-width=".8" stroke-dasharray="3 7"/>
-    <circle class="orbit2" cx="48" cy="48" r="37" fill="none" stroke="${c}" stroke-width=".7" stroke-dasharray="1 9"/>
-    <path d="M28 88L37 52H59L68 88Z" fill="url(#cone${sid})"/>
-    <ellipse cx="48" cy="87" rx="25" ry="5" fill="none" stroke="${c}" stroke-width="1" opacity=".75"/>
-    <ellipse cx="48" cy="87" rx="15" ry="3" fill="${c}" opacity=".18"/>`;
-  const bust = (extraHead, extraBody) => `<g class="bob" fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
-      <path d="M43 56v8M53 56v8" opacity=".8"/>
-      <path d="M22 88C22 70 33 63 48 63S74 70 74 88" fill="${c}" fill-opacity=".10"/>
-      <path d="M32 80h8M56 80h8" opacity=".35" stroke-width="1"/>
-      <rect x="36" y="27" width="24" height="29" rx="10" fill="${c}" fill-opacity=".10"/>
-      <path d="M36 37Q48 41 60 37M36 46Q48 50 60 46" opacity=".38" stroke-width="1"/>
-      <ellipse cx="48" cy="41" rx="6" ry="14" opacity=".30" stroke-width="1"/>
-      <rect class="vis" x="39" y="37" width="18" height="6" rx="3" fill="${c}" stroke="none"/>
-      ${extraHead}${extraBody}
+  const bg = `<defs><radialGradient id="bg${sid}" cx="50%" cy="34%" r="75%"><stop offset="0" stop-color="${c}" stop-opacity=".34"/><stop offset="1" stop-color="#0a0910"/></radialGradient></defs>
+    <circle cx="48" cy="48" r="47" fill="url(#bg${sid})"/>
+    <circle class="orbit" cx="48" cy="48" r="44" fill="none" stroke="${c}" stroke-width=".9" stroke-dasharray="2 8"/>`;
+  const eyes = (lx, rx, y, rr) => `<ellipse class="blink" cx="${lx}" cy="${y}" rx="${rr}" ry="${rr+.4}" fill="#1a1210"/><ellipse class="blink" cx="${rx}" cy="${y}" rx="${rr}" ry="${rr+.4}" fill="#1a1210"/>`;
+  let fig = "";
+  if(key === "research"){           /* scout / detective: fedora, trench coat, magnifier, olive-tan skin, narrow face */
+    fig = `<g class="bob">
+      <path d="M13 96C13 77 28 67 48 67s35 10 35 29z" fill="#1d5753"/><path d="M48 70v26" stroke="#123b38" stroke-width="1.3"/>
+      <path d="M42 55h12v13l-6 5-6-5z" fill="#b98457"/>
+      <path d="M31 66l13 4-3 17-16-13z" fill="#2a8179"/><path d="M65 66l-13 4 3 17 16-13z" fill="#2a8179"/>
+      <path d="M36 37c0-10 24-10 24 0v7c0 10-6 17-12 17s-12-7-12-17z" fill="#cf9d6e"/>
+      <ellipse cx="35.5" cy="46" rx="2.2" ry="3.3" fill="#bd8a5d"/><ellipse cx="60.5" cy="46" rx="2.2" ry="3.3" fill="#bd8a5d"/>
+      <path d="M36 38v9l2-1v-8zM60 38v9l-2-1v-8z" fill="#2a1b12"/>
+      <path d="M40 42l6-1.5M50 40.5l6 1.5" stroke="#2a1b12" stroke-width="1.5" stroke-linecap="round"/>
+      ${eyes(43,53,45.5,1.5)}
+      <path d="M43 52c3-2.2 7-2.2 10 0-3 1.3-7 1.3-10 0z" fill="#2a1b12"/>
+      <path d="M45 56c2 1 4 1 6 0" stroke="#7a4a32" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="48" cy="36" rx="26" ry="5.5" fill="#102a29"/>
+      <path d="M33.5 35c0-17 29-17 29 0z" fill="#1b4846"/><path d="M33.5 32.5c9 3 20 3 29 0v3.5c-9 3-20 3-29 0z" fill="${c}"/>
     </g>
-    <g clip-path="url(#clp${sid})"><rect class="sweep" x="14" y="18" width="68" height="2.5" fill="${c}"/></g>`;
-  let inner;
-  if(key === "research"){
-    inner = frame + bust(
-      `<path d="M48 27V17" /><circle class="blink" cx="48" cy="15" r="2.2" fill="${c}" stroke="none"/>
-       <path d="M30 28A24 24 0 0 1 66 28" opacity=".5" stroke-width="1"/><path d="M25 33A30 30 0 0 1 71 33" opacity=".28" stroke-width="1"/>
-       <rect x="32" y="38" width="4" height="9" rx="2" fill="${c}" fill-opacity=".4"/><rect x="60" y="38" width="4" height="9" rx="2" fill="${c}" fill-opacity=".4"/>`,
-      `<path d="M40 72h16M42 77h12" opacity=".55" stroke-width="1"/><circle cx="48" cy="70" r="1.6" fill="${c}" stroke="none"/>`);
-  } else if(key === "review"){
-    inner = frame + bust(
-      `<ellipse class="halo" cx="48" cy="21" rx="13" ry="3.2" stroke-width="1.3"/>`,
-      `<path d="M48 67l8 3.5v5.5c0 5-3.6 8-8 10-4.4-2-8-5-8-10v-5.5z" fill="${c}" fill-opacity=".20" stroke-width="1.3"/><path d="M44.5 76l2.8 2.8 5-5.6" stroke-width="1.4"/>`);
-  } else if(key === "produce"){
-    inner = frame + bust(
-      `<path d="M28 24l-5 4 5 4M68 24l5 4-5 4" opacity=".7" stroke-width="1.3"/>`,
-      `<path d="M42 71l-5 5.5 5 5.5M54 71l5 5.5-5 5.5M50.5 70l-5 13" stroke-width="1.4"/>`);
-  } else if(key === "list"){
-    inner = frame + bust(
-      `<path d="M36 44h-4v7l6 3" opacity=".6" stroke-width="1.1"/><circle cx="38" cy="54" r="1.4" fill="${c}" stroke="none"/>
-       <path d="M73 44V26M68 31l5-5 5 5" opacity=".8" stroke-width="1.3"/>`,
-      `<rect x="39" y="68" width="18" height="15" rx="2" fill="${c}" fill-opacity=".18" stroke-width="1.3"/><path d="M39 73.5h18M48 68v5.5" stroke-width="1.1"/>`);
+    <g class="prop" style="transform-origin:57px 91px">
+      <path d="M65 79l-8 11" stroke="#8a5a2b" stroke-width="4.2" stroke-linecap="round"/>
+      <circle cx="72" cy="72" r="10" fill="${c}" fill-opacity=".2" stroke="#a8f5ec" stroke-width="2.6"/>
+      <path d="M66 69a7 7 0 0 1 5-4" stroke="#fff" stroke-opacity=".75" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <circle cx="57" cy="91" r="3.6" fill="#cf9d6e"/>
+    </g>`;
+  } else if(key === "review"){      /* Nova / controller: long dark hair, gold blazer, clipboard, fair skin, oval face */
+    fig = `<g class="bob">
+      <path d="M26 60C20 28 35 16 48 16s28 12 22 44v14H26z" fill="#1b1424"/>
+      <path d="M43 55h10v13l-5 4-5-4z" fill="#eec6a8"/>
+      <path d="M15 96c0-20 14-29 33-29s33 9 33 29z" fill="#3a2f16"/>
+      <path d="M40 67l8 18 8-18z" fill="#f4efe6"/>
+      <path d="M37 67l8 21-6 4-11-18zM59 67l-8 21 6 4 11-18z" fill="${c}" fill-opacity=".92"/>
+      <ellipse cx="48" cy="42" rx="13" ry="14.8" fill="#f6d9c6"/>
+      <path d="M34.5 42c-3-19 27-19 27 0-4-7-9-10-13.5-9-4.5-1-10 2-13.5 9z" fill="#1b1424"/>
+      <path d="M34 40c-3 14-3 24-5 33h8c0-10 0-20-1-31zM62 40c3 14 3 24 5 33h-8c0-10 0-20 1-31z" fill="#261b32"/>
+      <path d="M39.5 45.500l3-.8M53.5 44.700l3 .8" stroke="#1b1424" stroke-width="1.1" stroke-linecap="round"/>
+      ${eyes(43,53,46,1.6)}
+      <path d="M44 53.500c2.5 2 5.5 2 8 0" stroke="#b5565f" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <circle cx="39" cy="50.5" r="2.6" fill="#f09aa0" fill-opacity=".35"/><circle cx="57" cy="50.5" r="2.6" fill="#f09aa0" fill-opacity=".35"/>
+    </g>
+    <g class="prop" style="transform-origin:30px 92px">
+      <rect x="14" y="67" width="21" height="27" rx="2.5" fill="#1d170d" stroke="${c}" stroke-width="1.7"/>
+      <rect x="20" y="64" width="9" height="5" rx="1.5" fill="${c}"/>
+      <path d="M18 76h13M18 81h9" stroke="${c}" stroke-opacity=".5" stroke-width="1.2"/>
+      <path class="tick" d="M18 88l4 4 8-9" stroke="#ffe08a" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="36" cy="84" r="3.5" fill="#f6d9c6"/>
+    </g>`;
+  } else if(key === "produce"){     /* maker: orange hard hat, goggles, beard, overalls, wrench, deep skin, square jaw */
+    fig = `<g class="bob">
+      <path d="M11 96c0-19 14-28 37-28s37 9 37 28z" fill="#e8e0d0"/>
+      <path d="M41 55h14v14l-7 5-7-5z" fill="#744428"/>
+      <path d="M36 74h24v22H36z" fill="#2f4a6b"/><path d="M36 74l-4-7M60 74l4-7" stroke="#2f4a6b" stroke-width="5.5" stroke-linecap="round"/>
+      <rect x="42" y="82" width="12" height="8" rx="1.5" fill="#243a55"/><circle cx="36" cy="74" r="2.2" fill="${c}"/><circle cx="60" cy="74" r="2.2" fill="${c}"/>
+      <rect x="32.5" y="30" width="31" height="32" rx="12" fill="#8d5a3b"/>
+      <circle cx="32.5" cy="46" r="3" fill="#7d4e32"/><circle cx="63.5" cy="46" r="3" fill="#7d4e32"/>
+      <path d="M32.5 47c0 11 6 17 15.5 17s15.5-6 15.5-17c-3 4.5-8 6.5-15.5 6.500S35.5 51.5 32.5 47z" fill="#1d130c"/>
+      <path d="M44 56.500c2.5 1.6 5.5 1.6 8 0" stroke="#d9a07e" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <rect x="31" y="38.5" width="34" height="4" fill="#2a2a2e"/>
+      ${eyes(42,54,43.5,1.3)}
+      <circle cx="42" cy="43.5" r="5.5" fill="${c}" fill-opacity=".28" stroke="#ffc17a" stroke-width="2"/><circle cx="54" cy="43.5" r="5.5" fill="${c}" fill-opacity=".28" stroke="#ffc17a" stroke-width="2"/>
+      <path d="M47.5 43.500h1" stroke="#ffc17a" stroke-width="2"/>
+      <path d="M30.5 36c0-18 35-18 35 0z" fill="#ff8a1f"/><rect x="45" y="18.5" width="6" height="17" rx="2" fill="#ffb25c"/>
+      <rect x="27" y="35" width="42" height="5" rx="2.5" fill="#e8730a"/>
+    </g>
+    <g class="prop" style="transform-origin:64px 91px">
+      <path d="M64 90L77 71" stroke="#cfd4dc" stroke-width="4.6" stroke-linecap="round"/>
+      <circle cx="79.5" cy="67" r="7" fill="#cfd4dc"/><path d="M78 59l1.5 6 4-5z" fill="#101018"/><circle cx="79.5" cy="67" r="2.2" fill="#101018" fill-opacity=".55"/>
+      <circle cx="63" cy="91" r="4" fill="#8d5a3b"/>
+      <circle class="spark" cx="86" cy="60" r="1.4" fill="#ffd9a0"/><circle class="spark s2" cx="88" cy="68" r="1" fill="#ffd9a0"/>
+    </g>`;
+  } else if(key === "list"){        /* shopkeeper / courier: green cap, ponytail, apron, parcel, round face, warm light skin */
+    fig = `<g class="bob">
+      <path class="tail" d="M58 31c15 1 20 15 14 30-2-10-6-15-13-18z" fill="#5a3820" style="transform-origin:58px 33px"/>
+      <path d="M15 96c0-19 14-28 33-28s33 9 33 28z" fill="#f3ecdd"/>
+      <path d="M43 56h10v12l-5 4-5-4z" fill="#e0b783"/>
+      <path d="M33 73h30l4 23H29z" fill="#2f9a4f"/><path d="M33 73l3-7M63 73l-3-7" stroke="#2f9a4f" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="48" cy="44" r="14.5" fill="#f0cc9b"/>
+      <path d="M33.5 43c0-9 6-13 14.5-13s14.5 4 14.5 13c-4-4.5-9-6-14.5-6s-10.5 1.5-14.5 6z" fill="#5a3820"/>
+      <circle cx="38.5" cy="50.5" r="3" fill="#ee8f86" fill-opacity=".5"/><circle cx="57.5" cy="50.5" r="3" fill="#ee8f86" fill-opacity=".5"/>
+      ${eyes(42.5,53.5,46,1.6)}
+      <path d="M43 52c3 3.6 7 3.6 10 0" stroke="#9a4a3a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <circle cx="44.5" cy="49" r=".5" fill="#c9905e"/><circle cx="51.5" cy="49" r=".5" fill="#c9905e"/>
+      <path d="M33 39c0-15 30-15 30 0z" fill="#46c46a"/>
+      <ellipse cx="48" cy="39" rx="19" ry="3.8" fill="#2aa84f"/><circle cx="48" cy="30" r="3.2" fill="#eaffee"/>
+    </g>
+    <g class="prop">
+      <rect x="51" y="75" width="27" height="21" rx="2.5" fill="#c99a5b"/><path d="M51 83.500h27M64.5 75v21" stroke="#8c6730" stroke-width="2"/>
+      <rect x="67" y="85" width="10" height="7" rx="1.5" fill="#fff6d8"/><circle cx="69" cy="86.5" r=".9" fill="#7a5a2a"/>
+      <circle cx="51" cy="92" r="3.6" fill="#f0cc9b"/><circle cx="78" cy="92" r="3.6" fill="#f0cc9b"/>
+    </g>`;
   } else {
-    inner = `<circle cx="48" cy="48" r="47" fill="url(#bg${sid})"/>
-      <circle class="orbit" cx="48" cy="48" r="43" fill="none" stroke="${c}" stroke-width=".8" stroke-dasharray="3 7"/>
-      <circle class="orbit2" cx="48" cy="48" r="37" fill="none" stroke="${c}" stroke-width=".7" stroke-dasharray="1 9"/>
-      <path d="M28 88L37 52H59L68 88Z" fill="url(#cone${sid})"/>
-      <ellipse cx="48" cy="87" rx="25" ry="5" fill="none" stroke="${c}" stroke-width="1" opacity=".75"/>
-      <g class="bob" fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
-        <path d="M26 44l5-12h34l5 12z" fill="${c}" fill-opacity=".16"/>
-        <path d="M31 32l-2 12M39.5 32l-1 12M48 32v12M56.5 32l1 12M65 32l2 12" opacity=".5" stroke-width="1"/>
-        <path d="M30 44v32h36V44" />
-        <rect x="42" y="58" width="12" height="18" rx="1.5" fill="${c}" fill-opacity=".14"/>
-        <rect x="33" y="50" width="7" height="7" rx="1" opacity=".7" stroke-width="1"/><rect x="56" y="50" width="7" height="7" rx="1" opacity=".7" stroke-width="1"/>
-        <circle class="blink" cx="48" cy="25" r="2" fill="${c}" stroke="none"/>
-      </g>
-      <g clip-path="url(#clp${sid})"><rect class="sweep" x="14" y="18" width="68" height="2.5" fill="${c}"/></g>`;
+    return `<svg class="holo" viewBox="0 0 96 96" aria-hidden="true"><defs><radialGradient id="bg${sid}" cx="50%" cy="34%" r="75%"><stop offset="0" stop-color="${c}" stop-opacity=".3"/><stop offset="1" stop-color="#0a0910"/></radialGradient></defs>
+      <circle cx="48" cy="48" r="47" fill="url(#bg${sid})"/><circle class="orbit" cx="48" cy="48" r="44" fill="none" stroke="${c}" stroke-width=".9" stroke-dasharray="2 8"/>
+      <g class="bob" fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+        <path d="M24 44l5-13h38l5 13z" fill="${c}" fill-opacity=".18"/><path d="M29 31l-2 13M38.5 31l-1 13M48 31v13M57.5 31l1 13M67 31l2 13" opacity=".5" stroke-width="1"/>
+        <path d="M29 44v34h38V44"/><rect x="42" y="58" width="12" height="20" rx="1.5" fill="${c}" fill-opacity=".16"/>
+        <rect x="32" y="50" width="7" height="8" rx="1" opacity=".7" stroke-width="1"/><rect x="57" y="50" width="7" height="8" rx="1" opacity=".7" stroke-width="1"/>
+        <circle class="blink2" cx="48" cy="24" r="2" fill="${c}" stroke="none"/></g></svg>`;
   }
-  return `<svg class="holo" viewBox="0 0 96 96" aria-hidden="true">${defs}${inner}</svg>`;
+  const cls = {research:"scout", review:"nova", produce:"maker", list:"lister"}[key] || "";
+  return `<svg class="holo hm ${cls}" viewBox="0 0 96 96" aria-hidden="true">${bg}${fig}</svg>`;
 }
 
 /* ---------- state + helpers ---------- */
@@ -668,7 +723,7 @@ function buildAgents(){
   const root = $("agents");
   if(root.dataset.built === "1") return;
   root.innerHTML = ROLES.map(r => `<div class="acard" data-role="${r.key}" style="--ac:${r.css}">
-    <div class="tile">${holo(r.key, "a" + r.key, r.color)}</div>
+    <div class="tile">${holo(r.key, "a" + r.key, r.color)}<span class="plate">${E(r.short)}</span></div>
     <div class="nm"><span class="nmt"></span><small>${r.en}</small></div>
     <span class="badge idle"></span>
     <div class="last"></div>
@@ -677,7 +732,7 @@ function buildAgents(){
   root.dataset.built = "1";
   $("nodes").innerHTML = ROLES.map(r => `<div class="node" data-role="${r.key}" style="--ac:${r.css}">
       <div class="orb">${holo(r.key, "n" + r.key, r.color)}<i class="radar"></i><span class="cnt">0</span></div>
-      <div class="nm">${E(r.key === "review" ? "审批" : r.key === "research" ? "调研" : r.key === "produce" ? "制作" : "上架")}</div>
+      <div class="nm" style="color:${r.color}">${E(r.short)}</div>
       <div class="stt"></div>
     </div>`).join("") + `<div class="node" data-role="live" style="--ac:var(--c-live)">
       <div class="orb">${holo("live", "nlive", "#e9d8a0")}<span class="cnt">0</span></div>
