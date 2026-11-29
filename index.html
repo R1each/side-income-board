@@ -420,7 +420,7 @@ a:hover{text-decoration:underline}
 const RELAY = "https://jsonstorage.com/Jxra_a8wjMJRBV";
 const GH_FALLBACK = "https://raw.githubusercontent.com/R1each/side-income-board/main/data.json";
 const REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const E = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&","<":"<",">":">","\"":""","'":"&#39;"}[c]));
+const E = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"\x26amp;","<":"\x26lt;",">":"\x26gt;","\"":"\x26quot;","'":"\x26#39;"}[c]));
 const $ = id => document.getElementById(id);
 
 /* ---------- holograms: wireframe operator busts, no filters, transform/opacity animation only ---------- */
