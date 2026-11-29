@@ -1,8 +1,10 @@
 {
-  "title": "Work 工作台",
-  "updated": "2026-11-28 22:32:28",
-  "updated_iso": "2026-11-28T22:32:28+00:00",
-  "asof": "2026-11-28 22:30",
+  "title": "Arieshi 工作台",
+  "brand": "Arieshi",
+  "brand_url": "https://arieshi.com",
+  "updated": "2026-11-29 21:35:58",
+  "updated_iso": "2026-11-29T21:35:58+00:00",
+  "asof": "2026-11-29 21:24",
   "tz": "Europe/London",
   "profit": {
     "currency": "USD",
@@ -46,45 +48,103 @@
         {
           "name": "1688 / 阿里选品到岸成本表",
           "price": "$32",
-          "url": "https://contra.com/s/EbsY6kQQ-1688alibaba-landed-cost-sheet-uk-us-eu-ca-au"
+          "url": "https://contra.com/s/EbsY6kQQ-1688alibaba-landed-cost-sheet-uk-us-eu-ca-au",
+          "listed": "2026-11-28",
+          "status": "上线"
         },
         {
           "name": "每周竞品价格表",
           "price": "$51",
-          "url": "https://contra.com/s/QOYNcR7N-weekly-competitor-prices-to-excelsheets-any-country"
+          "url": "https://contra.com/s/QOYNcR7N-weekly-competitor-prices-to-excelsheets-any-country",
+          "listed": "2026-11-28",
+          "status": "上线"
         },
         {
           "name": "Shopify 供应商表格转导入 CSV",
           "price": "$49",
-          "url": "https://contra.com/s/A7s6vYEg-supplier-spreadsheet-to-clean-shopify-import-csv-issue-report"
+          "url": "https://contra.com/s/A7s6vYEg-supplier-spreadsheet-to-clean-shopify-import-csv-issue-report",
+          "listed": "2026-11-28 16:45",
+          "status": "上线"
         },
         {
           "name": "定制 Python 自动化脚本",
           "price": "$40",
-          "url": "https://contra.com/s/ErXoELeq-custom-python-script-for-your-excelcsvpdf-workflow"
+          "url": "https://contra.com/s/ErXoELeq-custom-python-script-for-your-excelcsvpdf-workflow",
+          "listed": "2026-11-28 16:45",
+          "status": "上线"
         },
         {
           "name": "每周补货与采购计划表",
           "price": "$45",
-          "url": "https://contra.com/s/bkk7FPXF-weekly-restock-plan-with-stock-out-and-order-by-dates-excel"
+          "url": "https://contra.com/s/bkk7FPXF-weekly-restock-plan-with-stock-out-and-order-by-dates-excel",
+          "listed": "2026-11-28 18:13",
+          "status": "上线"
         },
         {
           "name": "电商支付 / 结算对账表",
           "price": "$39",
-          "url": "https://contra.com/s/2OFrBRQc-reconcile-shopify-amazon-pay-pal-and-stripe-payouts-to-your-bank"
+          "url": "https://contra.com/s/2OFrBRQc-reconcile-shopify-amazon-pay-pal-and-stripe-payouts-to-your-bank",
+          "listed": "2026-11-28 18:13",
+          "status": "上线"
         },
         {
           "name": "全球政府招标与 RFP 应答稿",
           "price": "$380",
-          "url": "https://contra.com/s/2BZq7eNk-global-government-tender-and-rfp-response-drafting-checklist"
+          "url": "https://contra.com/s/2BZq7eNk-global-government-tender-and-rfp-response-drafting-checklist",
+          "listed": "2026-11-28 18:30",
+          "status": "上线"
         },
         {
           "name": "市场与竞品研究报告",
           "price": "$320",
-          "url": "https://contra.com/s/BgebQeNR-market-and-competitor-research-any-country-every-figure-sourced"
+          "url": "https://contra.com/s/BgebQeNR-market-and-competitor-research-any-country-every-figure-sourced",
+          "listed": "2026-11-28 18:36",
+          "status": "上线"
+        },
+        {
+          "name": "可编辑路演/销售 PPT",
+          "price": "$149",
+          "url": "https://contra.com/s/YmmOv2mo-editable-pitch-deck-or-sales-deck-in-power-point-from-your-notes",
+          "listed": "2026-11-29 00:39",
+          "status": "上线"
+        },
+        {
+          "name": "Shopify 店铺转化审计",
+          "price": "$149",
+          "url": "https://contra.com/s/WrgRBYbU-shopify-store-conversion-audit-with-a-prioritised-fix-list",
+          "listed": "2026-11-29 00:39",
+          "status": "上线"
+        },
+        {
+          "name": "招标合规矩阵 + 投标评估（Entry）",
+          "price": "$149",
+          "url": "https://contra.com/s/BFBXbloZ-tender-compliance-matrix-bidno-bid-assessment",
+          "listed": "2026-11-29 01:18",
+          "status": "上线"
+        },
+        {
+          "name": "非营利资助调研 + 申请草稿包",
+          "price": "$250",
+          "url": "https://contra.com/s/EcNPZBMv-nonprofit-grant-research-application-draft-pack",
+          "listed": "2026-11-29 02:00",
+          "status": "上线"
+        },
+        {
+          "name": "产品生活场景图（产品像素不变）",
+          "price": "$79",
+          "url": "https://contra.com/s/2XLUYURU-lifestyle-scenes-for-your-product-photos-item-unchanged",
+          "listed": "2026-11-29 02:03",
+          "status": "上线"
+        },
+        {
+          "name": "国际招标跟踪表 + 应答模板（英文，数字产品）",
+          "price": "$51",
+          "url": "https://contra.com/products/fEFBr9zt-international-tender-tracker-and-response-templates-english",
+          "listed": "2026-11-29 17:20",
+          "status": "上线"
         }
       ],
-      "listing_count": 8,
+      "listing_count": 14,
       "today": {
         "gross": 0.0,
         "fees": 0.0,
@@ -102,7 +162,7 @@
     },
     {
       "name": "Smartcat",
-      "url": "https://us.smartcat.com/marketplace/user/ryan-shi",
+      "url": "https://us.smartcat.com/marketplace/",
       "status": "live",
       "note": "个人主页已上线，身份已验证，16 个语言对卡片。订单 0。",
       "kyc": "verified",
@@ -154,18 +214,99 @@
         "net": 0.0,
         "orders": 0
       }
+    },
+    {
+      "name": "Payhip",
+      "url": "https://payhip.com/sltq",
+      "status": "live",
+      "note": "",
+      "kyc": null,
+      "cards": null,
+      "listings": [
+        {
+          "name": "回款对账表 Basic",
+          "price": "£9",
+          "url": "https://payhip.com/b/T7GCd",
+          "listed": "2026-11-29 01:52",
+          "status": "上线"
+        },
+        {
+          "name": "回款对账表 Pro",
+          "price": "£15",
+          "url": "https://payhip.com/b/bO4jV",
+          "listed": "2026-11-29 01:52",
+          "status": "上线"
+        },
+        {
+          "name": "International Tender Tracker & Response Templates（英文，原招标应答包）",
+          "price": "£39",
+          "url": "https://payhip.com/b/it8yL",
+          "listed": "2026-11-29 01:52",
+          "status": "上线"
+        },
+        {
+          "name": "Landed Cost & Margin Calculator",
+          "price": "£15",
+          "url": "https://payhip.com/b/TBYbH",
+          "listed": "2026-11-29 02:15",
+          "status": "上线"
+        },
+        {
+          "name": "Cross-border Seller Starter Bundle",
+          "price": "£24",
+          "url": "https://payhip.com/b/9D0HM",
+          "listed": "2026-11-29 02:15",
+          "status": "上线"
+        },
+        {
+          "name": "FREE preview",
+          "price": "0+",
+          "url": "https://payhip.com/b/fnLPp",
+          "listed": "2026-11-29 02:15",
+          "status": "上线"
+        },
+        {
+          "name": "UK Bid/No-Bid & Procurement Act 2023 Readiness Kit",
+          "price": "£39",
+          "url": "https://payhip.com/b/qlyAD",
+          "listed": "2026-11-29 17:35",
+          "status": "上线"
+        },
+        {
+          "name": "UK Bid/No-Bid Scorecard (Free Preview)",
+          "price": "£0+",
+          "url": "https://payhip.com/b/OgAKN",
+          "listed": "2026-11-29 17:35",
+          "status": "上线"
+        }
+      ],
+      "listing_count": 8,
+      "today": {
+        "gross": 0.0,
+        "fees": 0.0,
+        "costs": 0.0,
+        "net": 0.0,
+        "orders": 0
+      },
+      "total": {
+        "gross": 0.0,
+        "fees": 0.0,
+        "costs": 0.0,
+        "net": 0.0,
+        "orders": 0
+      }
     }
   ],
   "counts": {
-    "live": 8,
+    "live": 22,
     "pending": 0,
     "held": 1,
-    "making": 0,
+    "making": 10,
     "completed": 9,
     "rejected": 4,
     "orders": 0,
     "inquiries": 0,
-    "hot_leads": 4
+    "hot_leads": 10
   },
   "live": [
     {
@@ -173,75 +314,290 @@
       "url": "https://contra.com/s/EbsY6kQQ-1688alibaba-landed-cost-sheet-uk-us-eu-ca-au",
       "price": "$32",
       "listed": "2026-11-28",
-      "detail": "到岸成本表（英、美、欧、加、澳）",
+      "detail": "Contra · 到岸成本表（英、美、欧、加、澳）",
       "orders": 0,
-      "views": "未统计"
+      "views": "未统计",
+      "platform": "Contra",
+      "id": "EbsY6kQQ"
     },
     {
       "name": "每周竞品价格表",
       "url": "https://contra.com/s/QOYNcR7N-weekly-competitor-prices-to-excelsheets-any-country",
       "price": "$51",
       "listed": "2026-11-28",
-      "detail": "每周竞品价格 Excel / Sheets",
+      "detail": "Contra · 每周竞品价格 Excel / Sheets",
       "orders": 0,
-      "views": "未统计"
+      "views": "未统计",
+      "platform": "Contra",
+      "id": "QOYNcR7N"
     },
     {
       "name": "Shopify 供应商表格转导入 CSV",
       "url": "https://contra.com/s/A7s6vYEg-supplier-spreadsheet-to-clean-shopify-import-csv-issue-report",
       "price": "$49",
       "listed": "2026-11-28 16:45",
-      "detail": "Shopify 导入 CSV、问题报告、变更日志",
+      "detail": "Contra · Shopify 导入 CSV、问题报告、变更日志",
       "orders": 0,
-      "views": "未统计"
+      "views": "未统计",
+      "platform": "Contra",
+      "id": "A7s6vYEg"
     },
     {
       "name": "定制 Python 自动化脚本",
       "url": "https://contra.com/s/ErXoELeq-custom-python-script-for-your-excelcsvpdf-workflow",
       "price": "$40",
       "listed": "2026-11-28 16:45",
-      "detail": "定制脚本 + 样例输出 + README",
+      "detail": "Contra · 定制脚本 + 样例输出 + README",
       "orders": 0,
-      "views": "未统计"
+      "views": "未统计",
+      "platform": "Contra",
+      "id": "ErXoELeq"
     },
     {
       "name": "每周补货与采购计划表",
       "url": "https://contra.com/s/bkk7FPXF-weekly-restock-plan-with-stock-out-and-order-by-dates-excel",
       "price": "$45",
-      "listed": "2026-11-28",
-      "detail": "每周补货与采购计划 Excel",
+      "listed": "2026-11-28 18:13",
+      "detail": "Contra · 每周补货与采购计划 Excel",
       "orders": 0,
-      "views": "未统计"
+      "views": "未统计",
+      "platform": "Contra",
+      "id": "bkk7FPXF"
     },
     {
       "name": "电商支付 / 结算对账表",
       "url": "https://contra.com/s/2OFrBRQc-reconcile-shopify-amazon-pay-pal-and-stripe-payouts-to-your-bank",
       "price": "$39",
-      "listed": "2026-11-28",
-      "detail": "每周结算对账工作簿",
+      "listed": "2026-11-28 18:13",
+      "detail": "Contra · 每周结算对账工作簿",
       "orders": 0,
-      "views": "未统计"
+      "views": "未统计",
+      "platform": "Contra",
+      "id": "2OFrBRQc"
     },
     {
       "name": "全球政府招标与 RFP 应答稿",
       "url": "https://contra.com/s/2BZq7eNk-global-government-tender-and-rfp-response-drafting-checklist",
       "price": "$380",
       "listed": "2026-11-28 18:30",
-      "detail": "招标应答稿（Word）+ 合规清单",
+      "detail": "Contra · 招标应答稿（Word）+ 合规清单",
       "orders": 0,
-      "views": "未统计"
+      "views": "未统计",
+      "platform": "Contra",
+      "id": "2BZq7eNk"
     },
     {
       "name": "市场与竞品研究报告",
       "url": "https://contra.com/s/BgebQeNR-market-and-competitor-research-any-country-every-figure-sourced",
       "price": "$320",
       "listed": "2026-11-28 18:36",
-      "detail": "市场与竞品报告（PDF/Word）+ 竞品对比表",
+      "detail": "Contra · 市场与竞品报告（PDF/Word）+ 竞品对比表",
       "orders": 0,
-      "views": "未统计"
+      "views": "未统计",
+      "platform": "Contra",
+      "id": "BgebQeNR"
+    },
+    {
+      "name": "可编辑路演/销售 PPT",
+      "url": "https://contra.com/s/YmmOv2mo-editable-pitch-deck-or-sales-deck-in-power-point-from-your-notes",
+      "price": "$149",
+      "listed": "2026-11-29 00:39",
+      "detail": "Contra · 可编辑 PowerPoint + PDF",
+      "orders": 0,
+      "views": "未统计",
+      "platform": "Contra",
+      "id": "YmmOv2mo"
+    },
+    {
+      "name": "Shopify 店铺转化审计",
+      "url": "https://contra.com/s/WrgRBYbU-shopify-store-conversion-audit-with-a-prioritised-fix-list",
+      "price": "$149",
+      "listed": "2026-11-29 00:39",
+      "detail": "Contra · 转化审计报告 + 优先修复清单",
+      "orders": 0,
+      "views": "未统计",
+      "platform": "Contra",
+      "id": "WrgRBYbU"
+    },
+    {
+      "name": "招标合规矩阵 + 投标评估（Entry）",
+      "url": "https://contra.com/s/BFBXbloZ-tender-compliance-matrix-bidno-bid-assessment",
+      "price": "$149",
+      "listed": "2026-11-29 01:18",
+      "detail": "Contra · 合规矩阵 + bid/no-bid 评估",
+      "orders": 0,
+      "views": "未统计",
+      "platform": "Contra",
+      "id": "BFBXbloZ"
+    },
+    {
+      "name": "非营利资助调研 + 申请草稿包",
+      "url": "https://contra.com/s/EcNPZBMv-nonprofit-grant-research-application-draft-pack",
+      "price": "$250",
+      "listed": "2026-11-29 02:00",
+      "detail": "Contra · 资助短名单 + 申请草稿包",
+      "orders": 0,
+      "views": "未统计",
+      "platform": "Contra",
+      "id": "EcNPZBMv"
+    },
+    {
+      "name": "产品生活场景图（产品像素不变）",
+      "url": "https://contra.com/s/2XLUYURU-lifestyle-scenes-for-your-product-photos-item-unchanged",
+      "price": "$79",
+      "listed": "2026-11-29 02:03",
+      "detail": "Contra · 产品生活场景图（产品像素不变）",
+      "orders": 0,
+      "views": "未统计",
+      "platform": "Contra",
+      "id": "2XLUYURU"
+    },
+    {
+      "name": "国际招标跟踪表 + 应答模板（英文，数字产品）",
+      "url": "https://contra.com/products/fEFBr9zt-international-tender-tracker-and-response-templates-english",
+      "price": "$51",
+      "listed": "2026-11-29 17:20",
+      "detail": "国际招标跟踪表 + 应答模板（英文，Contra 数字产品）",
+      "orders": 0,
+      "views": "未统计",
+      "platform": "Contra",
+      "id": "fEFBr9zt"
+    },
+    {
+      "name": "回款对账表 Basic",
+      "url": "https://payhip.com/b/T7GCd",
+      "price": "£9",
+      "listed": "2026-11-29 01:52",
+      "detail": "Payhip · 回款对账表 Basic（Excel）",
+      "orders": 0,
+      "views": "未统计",
+      "platform": "Payhip",
+      "id": "T7GCd"
+    },
+    {
+      "name": "回款对账表 Pro",
+      "url": "https://payhip.com/b/bO4jV",
+      "price": "£15",
+      "listed": "2026-11-29 01:52",
+      "detail": "Payhip · 回款对账表 Pro（Excel）",
+      "orders": 0,
+      "views": "未统计",
+      "platform": "Payhip",
+      "id": "bO4jV"
+    },
+    {
+      "name": "International Tender Tracker & Response Templates（英文，原招标应答包）",
+      "url": "https://payhip.com/b/it8yL",
+      "price": "£39",
+      "listed": "2026-11-29 01:52",
+      "detail": "Payhip · 国际招标跟踪表 + 应答模板（英文）",
+      "orders": 0,
+      "views": "未统计",
+      "platform": "Payhip",
+      "id": "it8yL"
+    },
+    {
+      "name": "Landed Cost & Margin Calculator",
+      "url": "https://payhip.com/b/TBYbH",
+      "price": "£15",
+      "listed": "2026-11-29 02:15",
+      "detail": "Payhip · 到岸成本与毛利计算器（Excel）",
+      "orders": 0,
+      "views": "未统计",
+      "platform": "Payhip",
+      "id": "TBYbH"
+    },
+    {
+      "name": "Cross-border Seller Starter Bundle",
+      "url": "https://payhip.com/b/9D0HM",
+      "price": "£24",
+      "listed": "2026-11-29 02:15",
+      "detail": "Payhip · 跨境卖家入门包",
+      "orders": 0,
+      "views": "未统计",
+      "platform": "Payhip",
+      "id": "9D0HM"
+    },
+    {
+      "name": "FREE preview",
+      "url": "https://payhip.com/b/fnLPp",
+      "price": "0+",
+      "listed": "2026-11-29 02:15",
+      "detail": "Payhip · 免费预览工作簿",
+      "orders": 0,
+      "views": "未统计",
+      "platform": "Payhip",
+      "id": "fnLPp"
+    },
+    {
+      "name": "UK Bid/No-Bid & Procurement Act 2023 Readiness Kit",
+      "url": "https://payhip.com/b/qlyAD",
+      "price": "£39",
+      "listed": "2026-11-29 17:35",
+      "detail": "Payhip",
+      "orders": 0,
+      "views": "未统计",
+      "platform": "Payhip",
+      "id": "qlyAD"
+    },
+    {
+      "name": "UK Bid/No-Bid Scorecard (Free Preview)",
+      "url": "https://payhip.com/b/OgAKN",
+      "price": "£0+",
+      "listed": "2026-11-29 17:35",
+      "detail": "Payhip",
+      "orders": 0,
+      "views": "未统计",
+      "platform": "Payhip",
+      "id": "OgAKN"
     }
   ],
   "pending": [
+    {
+      "no": "G1",
+      "name": "非营利组织资助（grant）筛选 + 申请书草稿包",
+      "status": "待制作"
+    },
+    {
+      "no": "G2",
+      "name": "把客户内容做成可编辑的专业 PPT / 融资及销售演示文稿",
+      "status": "待制作"
+    },
+    {
+      "no": "G3",
+      "name": "AI 商品生活场景图（商品像素保持不变）",
+      "status": "待制作"
+    },
+    {
+      "no": "G4",
+      "name": "Shopify / 电商店铺转化审计报告（只看公开页面）",
+      "status": "待制作"
+    },
+    {
+      "no": "H1",
+      "name": "多语言模板和数字产品（Payhip + Notion Marketplace）",
+      "status": "待制作"
+    },
+    {
+      "no": "H5",
+      "name": "Google Workspace 加载项（Sheets）",
+      "status": "待制作"
+    },
+    {
+      "no": "H2",
+      "name": "购物站到岸成本浏览器扩展（Edge / Firefox 先上）",
+      "status": "待制作"
+    },
+    {
+      "no": "H4",
+      "name": "Figma 付费插件— 【已撤销｜已确认，2026-11-29；见文末「更正与新验证」】",
+      "status": "待制作"
+    },
+    {
+      "no": "H3",
+      "name": "SEO 多语言免费工具站（Cloudflare Pages；广告后置）",
+      "status": "待制作"
+    },
     {
       "no": "03",
       "name": "Google Sheets / Apps Script 自动化",
@@ -254,15 +610,20 @@
     {
       "key": "1688-landed-cost",
       "name": "1688 / 阿里选品到岸成本表",
-      "done": "2026-11-28",
+      "done": "2026-11-29 16:17",
       "deliverable": "到岸成本表（英、美、欧、加、澳）",
       "price": "$32",
       "status": "上线",
-      "url": "https://contra.com/s/EbsY6kQQ-1688alibaba-landed-cost-sheet-uk-us-eu-ca-au",
+      "url": "https://contra.com/s/EbsY6kQQ）和价格监控（https://contra.com/s/QOYNcR7N）两页已加上",
       "listings": [
         {
           "platform": "Contra",
           "url": "https://contra.com/s/EbsY6kQQ-1688alibaba-landed-cost-sheet-uk-us-eu-ca-au",
+          "status": "上线"
+        },
+        {
+          "platform": "Contra",
+          "url": "https://contra.com/s/EbsY6kQQ）和价格监控（https://contra.com/s/QOYNcR7N）两页已加上",
           "status": "上线"
         }
       ]
@@ -286,15 +647,20 @@
     {
       "key": "shopify-supplier-csv",
       "name": "Shopify 供应商表格转导入 CSV",
-      "done": "2026-11-28 16:45",
+      "done": "2026-11-29 02:37",
       "deliverable": "Shopify 导入 CSV、问题报告、变更日志",
       "price": "$49",
       "status": "上线",
-      "url": "https://contra.com/s/A7s6vYEg-supplier-spreadsheet-to-clean-shopify-import-csv-issue-report",
+      "url": "https://contra.com/s/WrgRBYbU-shopify-store-conversion-audit-with-a-prioritised-fix-list",
       "listings": [
         {
           "platform": "Contra",
           "url": "https://contra.com/s/A7s6vYEg-supplier-spreadsheet-to-clean-shopify-import-csv-issue-report",
+          "status": "上线"
+        },
+        {
+          "platform": "Contra",
+          "url": "https://contra.com/s/WrgRBYbU-shopify-store-conversion-audit-with-a-prioritised-fix-list",
           "status": "上线"
         }
       ]
@@ -302,7 +668,7 @@
     {
       "key": "python-excel-automation",
       "name": "定制 Python 自动化脚本",
-      "done": "2026-11-28 16:45",
+      "done": "2026-11-29 16:31",
       "deliverable": "定制脚本 + 样例输出 + README",
       "price": "$40",
       "status": "上线",
@@ -334,7 +700,7 @@
     {
       "key": "payout-reconciliation",
       "name": "电商支付 / 结算对账表",
-      "done": "2026-11-28",
+      "done": "2026-11-29 16:13",
       "deliverable": "每周结算对账工作簿",
       "price": "$39",
       "status": "上线",
@@ -350,7 +716,7 @@
     {
       "key": "uk-tender-response",
       "name": "全球政府招标与 RFP 应答稿",
-      "done": "2026-11-28 18:30",
+      "done": "2026-11-29 17:41",
       "deliverable": "招标应答稿（Word）+ 合规清单",
       "price": "$380 / $750 / $1,250 或 $950/月",
       "status": "上线",
@@ -387,7 +753,7 @@
     {
       "key": "sheets-apps-script-automation",
       "name": "Google Sheets / Apps Script 自动化",
-      "done": "2026-11-28",
+      "done": "2026-03-03",
       "deliverable": "Apps Script 源码 + 模板 + 文档",
       "price": "$150",
       "status": "暂缓",
@@ -401,27 +767,54 @@
       "name": "Work-调研员",
       "role": "立项与线索",
       "color": "cyan",
-      "status": "idle",
-      "last": "7 个立项已交（5 个服务 + 招标应答 + 市场研究），目前空闲",
-      "at": "2026-11-28"
+      "status": "工作中",
+      "last": "最近在做：leads/hot.md",
+      "at": "2026-11-29 21:24"
     },
     {
       "id": "maker",
       "name": "Work-制作员",
       "role": "样品包与测试",
       "color": "blue",
-      "status": "idle",
-      "last": "7 个样品包已交付，目前空闲",
-      "at": "2026-11-28"
+      "status": "工作中",
+      "last": "最近在做：projects/kdp-large-print-word-search/data/sources/SOURCES.md",
+      "at": "2026-11-29 21:31"
+    },
+    {
+      "id": "reviewer",
+      "name": "Work-审核专员",
+      "role": "上架前复核",
+      "color": "peri",
+      "status": "空闲",
+      "last": "最近在做：review/kdp-large-print-word-search-review.md",
+      "at": "2026-11-29 21:03"
     },
     {
       "id": "lister",
       "name": "Work-上架员",
       "role": "平台上架",
       "color": "amber",
-      "status": "idle",
-      "last": "Contra 已上线 8 个服务；Apps Script 暂缓，待真实 Google 账号实测",
-      "at": "2026-11-28 18:36"
+      "status": "空闲",
+      "last": "最近在做：contra-listings/landed-cost.md",
+      "at": "2026-11-29 15:44"
+    },
+    {
+      "id": "promoter",
+      "name": "Work-推广员",
+      "role": "只出草稿，不直接发帖",
+      "color": "magenta",
+      "status": "空闲",
+      "last": "已建岗。每周二、周五 10:00 伦敦出免费渠道草稿，只交草稿不直接发帖。首跑 12/1",
+      "at": "2026-11-29"
+    },
+    {
+      "id": "support",
+      "name": "Work-客服",
+      "role": "售后与来信",
+      "color": "sky",
+      "status": "空闲",
+      "last": "首轮巡检（过去 14 天）：无买家来信、邀请、评价或退款。例行工作日 10:00/17:00、周末 17:00 伦敦",
+      "at": "2026-11-29"
     }
   ],
   "pipeline": {
@@ -430,30 +823,30 @@
         "id": "scout",
         "name": "Work-调研员",
         "color": "cyan",
-        "status": "idle",
-        "hint": "等待新立项",
+        "status": "busy",
+        "hint": "调研中",
         "chips": [
           "今日无在途立项"
-        ]
-      },
-      {
-        "id": "nova",
-        "name": "Nova",
-        "color": "green",
-        "status": "idle",
-        "hint": "暂无待批",
-        "chips": [
-          "暂无待批"
         ]
       },
       {
         "id": "maker",
         "name": "Work-制作员",
         "color": "blue",
-        "status": "idle",
-        "hint": "等待新任务",
+        "status": "busy",
+        "hint": "制作中",
         "chips": [
           "等待新任务"
+        ]
+      },
+      {
+        "id": "reviewer",
+        "name": "Work-审核专员",
+        "color": "peri",
+        "status": "idle",
+        "hint": "暂无待审",
+        "chips": [
+          "暂无待审"
         ]
       },
       {
@@ -465,12 +858,32 @@
         "chips": [
           "Google Sheets / Apps Script 自动化 暂缓"
         ]
+      },
+      {
+        "id": "promoter",
+        "name": "Work-推广员",
+        "color": "magenta",
+        "status": "idle",
+        "hint": "首跑 12/1，只出草稿",
+        "chips": [
+          "首跑 12/1，只出草稿"
+        ]
+      },
+      {
+        "id": "support",
+        "name": "Work-客服",
+        "color": "sky",
+        "status": "idle",
+        "hint": "售后巡检",
+        "chips": [
+          "首轮巡检无新件"
+        ]
       }
     ],
     "tiles": [
       {
         "k": "已上线",
-        "v": 8
+        "v": 22
       },
       {
         "k": "已完成",
@@ -482,22 +895,22 @@
       },
       {
         "k": "热门线索",
-        "v": 4
+        "v": 10
       }
     ]
   },
   "events": [
     {
-      "t": "2026-11-28",
+      "t": "2026-11-29",
       "who": "Work-调研员",
       "kind": "ok",
-      "text": "热门需求 [76] US Macro Forecasting Analyst Needed · freelancer · $50-100/hr USD"
+      "text": "热门需求 [79] Build Mobile CRM Flow Web App · freelancer · ₹5000-10000 INR (~$108)"
     },
     {
-      "t": "2026-11-28",
+      "t": "2026-11-29",
       "who": "Work-调研员",
       "kind": "ok",
-      "text": "热门需求 [81] Tally Prime Data Entry & Reconciliation · freelancer · ₹1500-12500 INR (~$134)"
+      "text": "热门需求 [84] PDF to Excel Data Entry · freelancer · $15-25/hr USD"
     },
     {
       "t": "2026-11-28 16:45",
@@ -536,13 +949,13 @@
       "text": "定制 Python 自动化脚本 已上架 Contra · $40"
     },
     {
-      "t": "2026-11-28",
+      "t": "2026-11-28 18:13",
       "who": "Work-上架员",
       "kind": "list",
       "text": "每周补货与采购计划表 已上架 Contra · $45"
     },
     {
-      "t": "2026-11-28",
+      "t": "2026-11-28 18:13",
       "who": "Work-上架员",
       "kind": "list",
       "text": "电商支付 / 结算对账表 已上架 Contra · $39"
@@ -560,16 +973,28 @@
       "text": "市场与竞品研究报告 已上架 Contra · $320"
     },
     {
-      "t": "2026-11-28",
+      "t": "2026-11-29 00:39",
       "who": "Work-上架员",
-      "kind": "wait",
-      "text": "Google Sheets / Apps Script 自动化 暂缓，待真实 Google 账号实测后再上架"
+      "kind": "list",
+      "text": "可编辑路演/销售 PPT 已上架 Contra · $149"
     },
     {
-      "t": "2026-11-28",
-      "who": "Nova",
-      "kind": "info",
-      "text": "账本 0 笔成交 · 净利 $0.00 · 订单 0"
+      "t": "2026-11-29 00:39",
+      "who": "Work-上架员",
+      "kind": "list",
+      "text": "Shopify 店铺转化审计 已上架 Contra · $149"
+    },
+    {
+      "t": "2026-11-29 01:18",
+      "who": "Work-上架员",
+      "kind": "list",
+      "text": "招标合规矩阵 + 投标评估（Entry） 已上架 Contra · $149"
+    },
+    {
+      "t": "2026-11-29 02:00",
+      "who": "Work-上架员",
+      "kind": "list",
+      "text": "非营利资助调研 + 申请草稿包 已上架 Contra · $250"
     }
   ],
   "decisions": [
@@ -602,11 +1027,11 @@
       "why": "替换 #4 · 免费替代太强"
     },
     {
-      "t": "11-28",
+      "t": "16:17",
       "tag": "上线",
       "kind": "enter",
       "title": "1688 / 阿里选品到岸成本表",
-      "why": "$32 · Contra 上线"
+      "why": "$32 · Contra 上线 / Contra 上线"
     },
     {
       "t": "11-28",
@@ -616,14 +1041,14 @@
       "why": "$51 · Contra 上线"
     },
     {
-      "t": "16:45",
+      "t": "02:37",
       "tag": "上线",
       "kind": "enter",
       "title": "Shopify 供应商表格转导入 CSV",
-      "why": "$49 · Contra 上线"
+      "why": "$49 · Contra 上线 / Contra 上线"
     },
     {
-      "t": "16:45",
+      "t": "16:31",
       "tag": "上线",
       "kind": "enter",
       "title": "定制 Python 自动化脚本",
@@ -637,14 +1062,14 @@
       "why": "$45 · Contra 上线"
     },
     {
-      "t": "11-28",
+      "t": "16:13",
       "tag": "上线",
       "kind": "enter",
       "title": "电商支付 / 结算对账表",
       "why": "$39 · Contra 上线"
     },
     {
-      "t": "18:30",
+      "t": "17:41",
       "tag": "上线",
       "kind": "enter",
       "title": "全球政府招标与 RFP 应答稿",
@@ -658,7 +1083,7 @@
       "why": "$320 / $500 / $750 或 $150/月 · Contra 上线"
     },
     {
-      "t": "11-28",
+      "t": "03-03",
       "tag": "暂缓",
       "kind": "wait",
       "title": "Google Sheets / Apps Script 自动化",
@@ -700,13 +1125,18 @@
   "routines": [
     {
       "name": "每日立项调研",
-      "detail": "已暂停，改由 Nova 按需安排",
+      "detail": "已暂停，由调研员按优先级直接交给制作员",
       "next": "已暂停"
     },
     {
-      "name": "接单收件箱检查",
-      "detail": "已暂停",
-      "next": "已暂停"
+      "name": "客服巡检",
+      "detail": "工作日 10:00 / 17:00、周末 17:00 伦敦，只读来信并起草回复，不直接发出",
+      "next": "工作日 10:00 伦敦"
+    },
+    {
+      "name": "推广草稿",
+      "detail": "每周二、周五 10:00 伦敦出一批免费渠道草稿，只交草稿不直接发帖。首跑 12/1",
+      "next": "12/1 10:00 伦敦"
     },
     {
       "name": "GitHub 赏金扫描",
@@ -717,10 +1147,10 @@
   "ticker": [
     "净利 $0.00",
     "收入 $0.00",
-    "已上线 8",
+    "已上线 22",
     "已完成 9",
     "询价 0 · 订单 0",
-    "热门线索 4",
+    "热门线索 10",
     "上线 1688 / 阿里选品到岸成本表 $32",
     "上线 每周竞品价格表 $51",
     "上线 Shopify 供应商表格转导入 CSV $49",
@@ -729,52 +1159,76 @@
     "上线 电商支付 / 结算对账表 $39",
     "上线 全球政府招标与 RFP 应答稿 $380",
     "上线 市场与竞品研究报告 $320",
-    "线索 今日 45 · 热门 4 · 最近扫描 22:28 伦敦",
+    "上线 可编辑路演/销售 PPT $149",
+    "上线 Shopify 店铺转化审计 $149",
+    "上线 招标合规矩阵 + 投标评估（Entry） $149",
+    "上线 非营利资助调研 + 申请草稿包 $250",
+    "上线 产品生活场景图（产品像素不变） $79",
+    "上线 国际招标跟踪表 + 应答模板（英文，数字产品） $51",
+    "上线 回款对账表 Basic £9",
+    "上线 回款对账表 Pro £15",
+    "上线 International Tender Tracker & Response Templates（英文，原招标应答包） £39",
+    "上线 Landed Cost & Margin Calculator £15",
+    "上线 Cross-border Seller Starter Bundle £24",
+    "上线 FREE preview 0+",
+    "上线 UK Bid/No-Bid & Procurement Act 2023 Readiness Kit £39",
+    "上线 UK Bid/No-Bid Scorecard (Free Preview) £0+",
+    "线索 今日 27 · 热门 11 · 最近扫描 21:24 伦敦",
     "账本暂无成交，收入为 0"
   ],
   "leads": {
-    "total_today": 45,
-    "hot_today": 4,
-    "total_all": 45,
-    "hot_now": 4,
-    "last_scan": "2026-11-28 22:28",
-    "last_scan_iso": "2026-11-28T22:28:25+00:00",
+    "total_today": 27,
+    "hot_today": 11,
+    "total_all": 72,
+    "hot_now": 10,
+    "last_scan": "2026-11-29 21:24",
+    "last_scan_iso": "2026-11-29T21:24:21+00:00",
     "sources_ok": 7,
     "sources_total": 9,
     "top": [
+      {
+        "title": "PDF to Excel Data Entry",
+        "url": "https://www.freelancer.com/projects/data-cleansing/PDF-Excel-Data-Entry-40841371",
+        "source": "freelancer",
+        "budget": "$15-25/hr USD",
+        "score": 84
+      },
+      {
+        "title": "Build Mobile CRM Flow Web App",
+        "url": "https://www.freelancer.com/projects/google-sheets/Build-Mobile-CRM-Flow-Web",
+        "source": "freelancer",
+        "budget": "₹5000-10000 INR (~$108)",
+        "score": 79
+      },
       {
         "title": "Tally Prime Data Entry & Reconciliation",
         "url": "https://www.freelancer.com/projects/financial-analysis/Tally-Prime-Data-Entry-Reconciliation",
         "source": "freelancer",
         "budget": "₹1500-12500 INR (~$134)",
-        "score": 81
-      },
-      {
-        "title": "US Macro Forecasting Analyst Needed",
-        "url": "https://www.freelancer.com/projects/data-analysis/Macro-Forecasting-Analyst-Needed",
-        "source": "freelancer",
-        "budget": "$50-100/hr USD",
-        "score": 76
-      },
-      {
-        "title": "Excel Invoice Recording & Reconciliation - 26/11/2026 13:08 EST",
-        "url": "https://www.freelancer.com/projects/accounting/Excel-Invoice-Recording-Reconciliation-40837484",
-        "source": "freelancer",
-        "budget": "$50-50/hr USD",
-        "score": 75
+        "score": 78
       }
     ]
   },
   "inquiries": 0,
+  "live_count_alarm": false,
+  "live_count_check": {
+    "ok": true,
+    "message": "看板已上线数与实际在线链接数一致",
+    "dashboard": 22,
+    "platforms_json": 22,
+    "queue_owned": 17,
+    "union": 22
+  },
+  "warning": null,
   "projects": [
     {
       "no": "A",
       "name": "1688 / 阿里选品到岸成本表",
       "stage": "上线",
       "price": "$32",
-      "url": "https://contra.com/s/EbsY6kQQ-1688alibaba-landed-cost-sheet-uk-us-eu-ca-au",
-      "listed": "2026-11-28",
-      "done": "2026-11-28"
+      "url": "https://contra.com/s/EbsY6kQQ）和价格监控（https://contra.com/s/QOYNcR7N）两页已加上",
+      "listed": "2026-11-29 16:17",
+      "done": "2026-11-29 16:17"
     },
     {
       "no": "B",
@@ -790,9 +1244,9 @@
       "name": "Shopify 供应商表格转导入 CSV",
       "stage": "上线",
       "price": "$49",
-      "url": "https://contra.com/s/A7s6vYEg-supplier-spreadsheet-to-clean-shopify-import-csv-issue-report",
-      "listed": "2026-11-28 16:45",
-      "done": "2026-11-28 16:45"
+      "url": "https://contra.com/s/WrgRBYbU-shopify-store-conversion-audit-with-a-prioritised-fix-list",
+      "listed": "2026-11-29 02:37",
+      "done": "2026-11-29 02:37"
     },
     {
       "no": "05",
@@ -800,8 +1254,8 @@
       "stage": "上线",
       "price": "$40",
       "url": "https://contra.com/s/ErXoELeq-custom-python-script-for-your-excelcsvpdf-workflow",
-      "listed": "2026-11-28 16:45",
-      "done": "2026-11-28 16:45"
+      "listed": "2026-11-29 16:31",
+      "done": "2026-11-29 16:31"
     },
     {
       "no": "03",
@@ -810,7 +1264,7 @@
       "price": "$150",
       "url": null,
       "listed": null,
-      "done": "2026-11-28"
+      "done": "2026-03-03"
     },
     {
       "no": "01",
@@ -827,8 +1281,8 @@
       "stage": "上线",
       "price": "$39",
       "url": "https://contra.com/s/2OFrBRQc-reconcile-shopify-amazon-pay-pal-and-stripe-payouts-to-your-bank",
-      "listed": null,
-      "done": "2026-11-28"
+      "listed": "2026-11-29 16:13",
+      "done": "2026-11-29 16:13"
     },
     {
       "no": "06",
@@ -836,8 +1290,8 @@
       "stage": "上线",
       "price": "$380 / $750 / $1,250 或 $950/月",
       "url": "https://contra.com/s/2BZq7eNk-global-government-tender-and-rfp-response-drafting-checklist",
-      "listed": "2026-11-28 18:30",
-      "done": "2026-11-28 18:30"
+      "listed": "2026-11-29 17:41",
+      "done": "2026-11-29 17:41"
     },
     {
       "no": "07",
@@ -848,5 +1302,6 @@
       "listed": "2026-11-28 18:36",
       "done": "2026-11-28 18:36"
     }
-  ]
+  ],
+  "support_items": []
 }

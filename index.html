@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#08070c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Work 工作台">
+<meta name="apple-mobile-web-app-title" content="Arieshi 工作台">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,8 +31,11 @@
   --red:#e0788c;
   --c-research:#2ec4b6;
   --c-produce:#ff9a3c;
+  --c-review:#8aa0ff;
   --c-list:#5fd47a;
+  --c-promo:#e07aff;
   --c-live:#e9d8a0;
+  --c-support:#6ec8ff;
   --sans:"Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
   --mono:"IBM Plex Mono","ui-monospace","SF Mono","Cascadia Mono","Noto Sans Mono CJK SC","Noto Sans SC",monospace;
 }
@@ -164,7 +167,7 @@ a:hover{text-decoration:underline}
 .rail .pk:nth-child(3){background:var(--cop);box-shadow:0 0 10px var(--cop);animation-delay:-4.6s}
 .rail.off .pk{animation-play-state:paused;opacity:.25}
 @keyframes pkt{from{transform:translateX(0)}to{transform:translateX(100cqw)}}
-.nodes{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:start}
+.nodes{position:relative;z-index:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:start}
 .node{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;--ac:var(--vio);min-width:0}
 .orb{position:relative;width:54px;height:54px;border-radius:50%;background:#0a0910;border:1px solid color-mix(in srgb,var(--ac) 55%,transparent)}
 .orb svg{width:100%;height:100%;display:block;border-radius:50%}
@@ -208,12 +211,15 @@ a:hover{text-decoration:underline}
 
 /* board */
 .board{grid-area:board;padding:12px 12px 12px}
-.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
+.lanes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:stretch}
 .lane{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:0 0 10px;min-width:0;display:flex;flex-direction:column;min-height:300px;position:relative;overflow:hidden;--ac:var(--vio)}
 .lane[data-lane="research"]{--ac:var(--c-research)}
 .lane[data-lane="produce"]{--ac:var(--c-produce)}
+.lane[data-lane="review"]{--ac:var(--c-review)}
 .lane[data-lane="list"]{--ac:var(--c-list)}
+.lane[data-lane="promo"]{--ac:var(--c-promo)}
 .lane[data-lane="live"]{--ac:var(--c-live)}
+.lane[data-lane="support"]{--ac:var(--c-support)}
 .lane::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--ac),transparent 85%);opacity:.35}
 .lane.working::before{opacity:1}
 .lane-h{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:12px 12px 8px}
@@ -263,6 +269,12 @@ a:hover{text-decoration:underline}
 .bar .who{font-weight:700;color:var(--ac)}
 .bar .tagline{color:var(--mut);white-space:nowrap}
 
+@media(max-width:1200px){
+  .lanes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px;gap:10px;align-items:flex-start}
+  .lane{flex:0 0 200px;max-width:240px;scroll-snap-align:start;min-height:260px}
+  .nodes{gap:4px}
+  .node .nm{font-size:11px}
+}
 @media(max-width:980px){
   .shell{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "tick" "hero" "agents" "board" "flow" "logs" "bottom" "more" "foot" "bar";padding:8px 8px 96px}
   .top{flex-direction:column;align-items:stretch}
@@ -326,11 +338,16 @@ a:hover{text-decoration:underline}
 .holo .blink{transform-box:fill-box;transform-origin:center;animation:eyeblink 4.6s infinite}
 .holo .blink2{animation:blink2 2.8s steps(1) infinite}
 .hm.maker .blink{animation-delay:-2.4s}.hm.lister .blink{animation-delay:-3.3s}
+.hm.reviewer .blink{animation-delay:-1.1s}.hm.promoter .blink{animation-delay:-4.0s}.hm.support .blink{animation-delay:-2.0s}
 .hm.scout .prop{animation:sway 3.6s ease-in-out infinite}
 .hm.maker .prop{animation:hammer 1.8s ease-in-out infinite}
 .hm.maker .spark{animation:spark 1.8s steps(1) infinite}.hm.maker .spark.s2{animation-delay:-.9s}
 .hm.lister .prop{animation:bob 3.2s ease-in-out infinite}
 .hm.lister .tail{animation:sway2 3.4s ease-in-out infinite}
+.hm.reviewer .prop{animation:bob 3.8s ease-in-out infinite}
+.hm.reviewer .tick{animation:tickpulse 2.2s ease-in-out infinite}
+.hm.promoter .prop{animation:sway 3.2s ease-in-out infinite}
+.hm.support .prop{animation:bob 3.4s ease-in-out infinite}
 .acard:not(.active) .hm .prop,.acard:not(.active) .hm .tail,.acard:not(.active) .hm .tick,.acard:not(.active) .hm .spark,.node:not(.active) .hm .prop,.node:not(.active) .hm .tail,.node:not(.active) .hm .tick,.node:not(.active) .hm .spark{animation-play-state:paused}
 .acard:not(.active) .tile svg,.node:not(.active) .orb svg{opacity:.8}
 .hm .spark{opacity:0}
@@ -361,7 +378,7 @@ a:hover{text-decoration:underline}
 <div class="shell">
   <header class="top panel hud">
     <div class="brand">
-      <div class="title"><em>WORK</em>工作台 <span class="pill">SIDE LAB</span></div>
+      <div class="title"><em>ARIESHI</em>工作台 <span class="pill">arieshi.com</span></div>
       <div class="sub" id="mkt">把项目从想法做到上架</div>
     </div>
     <div class="head-stats" id="headStats"></div>
@@ -414,7 +431,7 @@ a:hover{text-decoration:underline}
   </aside>
 
   <section class="board panel hud" aria-label="看板">
-    <h2 class="sec-h">流程看板 <span class="sub">调研 → 制作 → 上架 → 已上线</span><span class="sp"></span><span class="sub" id="boardCnt"></span></h2>
+    <h2 class="sec-h">流程看板 <span class="sub">调研 → 制作 → 审核 → 上架 → 推广 → 已上线 · 售后客服</span><span class="sp"></span><span class="sub" id="boardCnt"></span></h2>
     <div class="lanes" id="lanes"></div>
   </section>
 
@@ -429,7 +446,7 @@ a:hover{text-decoration:underline}
     <summary>更多：否决、待你处理和例行任务</summary>
     <div class="grid" id="moreGrid"></div>
   </details>
-  <p class="foot">看这个页面不消耗 token。浏览器每 10 秒读取一次数据；收入只来自账本，没有成交就是 $0，不编造。时间均为伦敦。</p>
+  <p class="foot">以 Arieshi（arieshi.com）名义运营。看这个页面不消耗 token。浏览器每 10 秒读取一次数据；收入只来自账本，没有成交就是 $0，不编造。时间均为伦敦。</p>
 
   <nav class="bar" id="bar" aria-label="角色状态"></nav>
 </div>
@@ -441,11 +458,17 @@ const E = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"\x26amp;","<":"\x
 const $ = id => document.getElementById(id);
 
 /* ---------- holograms: wireframe operator busts, no filters, transform/opacity animation only ---------- */
-const ROLES = [
-  {key:"research", id:"scout",  short:"调研员", en:"SCOUT",  color:"#2ec4b6", css:"var(--c-research)"},
-  {key:"produce",  id:"maker",  short:"制作员", en:"MAKER",  color:"#ff9a3c", css:"var(--c-produce)"},
-  {key:"list",     id:"lister", short:"上架员", en:"LISTER", color:"#5fd47a", css:"var(--c-list)"}
+const PIPE_ROLES = [
+  {key:"research", id:"scout",    short:"调研员", en:"SCOUT",    color:"#2ec4b6", css:"var(--c-research)"},
+  {key:"produce",  id:"maker",    short:"制作员", en:"MAKER",    color:"#ff9a3c", css:"var(--c-produce)"},
+  {key:"review",   id:"reviewer", short:"审核专员", en:"REVIEW",  color:"#8aa0ff", css:"var(--c-review)"},
+  {key:"list",     id:"lister",   short:"上架员", en:"LISTER",   color:"#5fd47a", css:"var(--c-list)"},
+  {key:"promo",    id:"promoter", short:"推广员", en:"PROMO",    color:"#e07aff", css:"var(--c-promo)"}
 ];
+const AFTER_ROLES = [
+  {key:"support",  id:"support",  short:"客服",   en:"SUPPORT",  color:"#6ec8ff", css:"var(--c-support)"}
+];
+const ROLES = PIPE_ROLES.concat(AFTER_ROLES);
 function holo(key, sid, c){
   const bg = `<defs><radialGradient id="bg${sid}" cx="50%" cy="34%" r="75%"><stop offset="0" stop-color="${c}" stop-opacity=".34"/><stop offset="1" stop-color="#0a0910"/></radialGradient></defs>
     <circle cx="48" cy="48" r="47" fill="url(#bg${sid})"/>
@@ -516,6 +539,63 @@ function holo(key, sid, c){
       <rect x="67" y="85" width="10" height="7" rx="1.5" fill="#fff6d8"/><circle cx="69" cy="86.5" r=".9" fill="#7a5a2a"/>
       <circle cx="51" cy="92" r="3.6" fill="#f0cc9b"/><circle cx="78" cy="92" r="3.6" fill="#f0cc9b"/>
     </g>`;
+  } else if(key === "review"){    /* reviewer: glasses, clipboard, navy jacket, neat hair, cool light skin */
+    fig = `<g class="bob">
+      <path d="M14 96c0-18 14-28 34-28s34 10 34 28z" fill="#1f2a4a"/>
+      <path d="M42 55h12v13l-6 5-6-5z" fill="#d7b08a"/>
+      <path d="M34 72h28l3 24H31z" fill="#2a3b66"/><path d="M34 72l-3-8M62 72l3-8" stroke="#2a3b66" stroke-width="5" stroke-linecap="round"/>
+      <path d="M46 80h6v10h-6z" fill="#8aa0ff" fill-opacity=".7"/>
+      <circle cx="48" cy="43" r="14.5" fill="#e6c8a4"/>
+      <path d="M33.5 42c0-11 29-11 29 0 0 3-6 5-14.5 5S33.5 45 33.5 42z" fill="#2a2430"/>
+      <path d="M34 43c0-13 28-13 28 0v2c-4-4-9-5.5-14-5.5S38 41 34 45z" fill="#3a3344"/>
+      ${eyes(42.5,53.5,45.5,1.45)}
+      <path d="M35.5 45.5h25" stroke="#1a1520" stroke-width="1.6"/>
+      <circle cx="42.5" cy="45.5" r="6" fill="none" stroke="#1a1520" stroke-width="1.5"/>
+      <circle cx="53.5" cy="45.5" r="6" fill="none" stroke="#1a1520" stroke-width="1.5"/>
+      <path d="M44 52c2.6 2.2 5.4 2.2 8 0" stroke="#8a4a3a" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    </g>
+    <g class="prop" style="transform-origin:70px 88px">
+      <rect x="60" y="70" width="22" height="26" rx="2" fill="#e9d8a0" stroke="#8a7040" stroke-width="1.2"/>
+      <path d="M64 76h14M64 81h14M64 86h10" stroke="#8a7040" stroke-width="1.2"/>
+      <path class="tick" d="M66 90l3.2 3.2 7-7" fill="none" stroke="#2aa84f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="62" cy="90" r="3.2" fill="#e6c8a4"/>
+    </g>`;
+  } else if(key === "promo"){     /* promoter: megaphone, magenta jacket, short wavy hair, warm medium skin */
+    fig = `<g class="bob">
+      <path d="M13 96c0-18 14-27 35-27s35 9 35 27z" fill="#5a1d6a"/>
+      <path d="M41 55h14v13l-7 5-7-5z" fill="#c48a5a"/>
+      <path d="M33 72h30l4 24H29z" fill="#9b2fb8"/><path d="M33 72l-3-8M63 72l3-8" stroke="#9b2fb8" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="48" cy="43" r="14.8" fill="#d9a06e"/>
+      <path d="M33 46c1-16 30-16 31 0-5-6-11-8-15.5-8S37 40 33 46z" fill="#3a1810"/>
+      <path d="M32 40c8-10 22-8 31-1-8-4-16-5-24-1z" fill="#4a2016"/>
+      ${eyes(42.2,53.8,45.2,1.5)}
+      <path d="M43 52c3.2 2.8 6.8 2.8 10 0" stroke="#7a3a28" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <circle cx="39" cy="50" r="2.4" fill="#e07a6a" fill-opacity=".45"/><circle cx="57" cy="50" r="2.4" fill="#e07a6a" fill-opacity=".45"/>
+    </g>
+    <g class="prop" style="transform-origin:58px 86px">
+      <path d="M58 78l22-9v28l-22-9z" fill="#e07aff"/>
+      <path d="M80 69l8-5v36l-8-5z" fill="#c95ee6"/>
+      <circle cx="58" cy="86" r="6" fill="#f3d6ff"/><circle cx="58" cy="86" r="2.4" fill="#5a1d6a"/>
+      <circle class="spark" cx="90" cy="74" r="1.4" fill="#ffd6ff"/><circle class="spark s2" cx="88" cy="90" r="1" fill="#ffd6ff"/>
+      <circle cx="54" cy="90" r="3.2" fill="#d9a06e"/>
+    </g>`;
+  } else if(key === "support"){   /* support: headset and mic, sky-blue top, round friendly face, light skin */
+    fig = `<g class="bob">
+      <path d="M14 96c0-18 14-28 34-28s34 10 34 28z" fill="#1a4a66"/>
+      <path d="M42 55h12v13l-6 5-6-5z" fill="#e0b783"/>
+      <path d="M33 73h30l3 23H30z" fill="#2a88b0"/><path d="M33 73l-3-8M63 73l3-8" stroke="#2a88b0" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="48" cy="44" r="14.5" fill="#f0cc9b"/>
+      <path d="M34 42c0-11 28-11 28 0 0 3-6 5.5-14 5.5S34 45 34 42z" fill="#6a4020"/>
+      ${eyes(42.5,53.5,45.5,1.6)}
+      <path d="M43 52.5c3.2 3.2 6.8 3.2 10 0" stroke="#9a4a3a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <circle cx="39" cy="50.5" r="2.6" fill="#ee8f86" fill-opacity=".5"/><circle cx="57" cy="50.5" r="2.6" fill="#ee8f86" fill-opacity=".5"/>
+      <path d="M31 44c0-18 34-18 34 0" fill="none" stroke="#cfd8e0" stroke-width="3.4" stroke-linecap="round"/>
+      <rect x="28" y="42" width="6" height="10" rx="2" fill="#cfd8e0"/><rect x="62" y="42" width="6" height="10" rx="2" fill="#cfd8e0"/>
+    </g>
+    <g class="prop" style="transform-origin:66px 58px">
+      <path d="M65 48c8 6 8 16 2 24" fill="none" stroke="#cfd8e0" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="66" cy="74" r="4.2" fill="#6ec8ff"/><circle cx="66" cy="74" r="1.8" fill="#0a2030"/>
+    </g>`;
   } else {
     return `<svg class="holo" viewBox="0 0 96 96" aria-hidden="true"><defs><radialGradient id="bg${sid}" cx="50%" cy="34%" r="75%"><stop offset="0" stop-color="${c}" stop-opacity=".3"/><stop offset="1" stop-color="#0a0910"/></radialGradient></defs>
       <circle cx="48" cy="48" r="47" fill="url(#bg${sid})"/><circle class="orbit" cx="48" cy="48" r="44" fill="none" stroke="${c}" stroke-width=".9" stroke-dasharray="2 8"/>
@@ -525,7 +605,7 @@ function holo(key, sid, c){
         <rect x="32" y="50" width="7" height="8" rx="1" opacity=".7" stroke-width="1"/><rect x="57" y="50" width="7" height="8" rx="1" opacity=".7" stroke-width="1"/>
         <circle class="blink2" cx="48" cy="24" r="2" fill="${c}" stroke="none"/></g></svg>`;
   }
-  const cls = {research:"scout", produce:"maker", list:"lister"}[key] || "";
+  const cls = {research:"scout", produce:"maker", review:"reviewer", list:"lister", promo:"promoter", support:"support"}[key] || "";
   return `<svg class="holo hm ${cls}" viewBox="0 0 96 96" aria-hidden="true">${bg}${fig}</svg>`;
 }
 
@@ -628,22 +708,30 @@ function countUp(el, to, signed){
 
 /* ---------- data -> groups ---------- */
 function classify(d){
-  const research = [], produce = [], list = [];
+  const research = [], produce = [], review = [], list = [], promo = [], support = [];
   (d.pending || []).forEach(it => {
     const st = it.status || "";
     if(st === "待制作" || st === "制作中") produce.push(it);
     else if(st === "待审批" || st === "待批") research.push(Object.assign({}, it, {queued:true}));
+    else if(st === "待审核" || st === "待复测" || st === "可预审") review.push(it);
     else if(st === "待上架" || st === "暂缓") list.push(it);
+    else if(st === "待推广" || st === "推广中") promo.push(it);
+    else if(st === "待回复" || st === "售后") support.push(it);
     else produce.push(it);
   });
   (d.making || []).forEach(it => produce.push(it));
   ((d.leads || {}).top || []).forEach(t => research.push(t));
-  return {research, produce, list, live: d.live || []};
+  (d.support_items || []).forEach(it => support.push(it));
+  return {research, produce, review, list, promo, live: d.live || [], support};
 }
 function roleInfo(d){
   const base = {
     scout:{name:"Work-调研员", hint:"立项与线索"},
-    maker:{name:"Work-制作员", hint:"样品包与测试"}, lister:{name:"Work-上架员", hint:"平台上架"}
+    maker:{name:"Work-制作员", hint:"样品包与测试"},
+    reviewer:{name:"Work-审核专员", hint:"上架前复核"},
+    lister:{name:"Work-上架员", hint:"平台上架"},
+    promoter:{name:"Work-推广员", hint:"只出草稿，不直接发帖"},
+    support:{name:"Work-客服", hint:"售后与来信"}
   };
   const out = {};
   ROLES.forEach(r => { out[r.id] = Object.assign({}, base[r.id], nodeOf(d, r.id), agentOf(d, r.id)); });
@@ -680,7 +768,7 @@ function renderHead(d){
     return `<div class="book"><h3>${name}<span class="tag ${on ? "on" : "off"}">${on ? "在线" : "未上线"}</span></h3><div class="n">${n}<small>${unit}</small></div><div class="pips">${pips}</div></div>`;
   }).join(""));
   const names = plats.map(x => x.name).filter(Boolean);
-  setText($("mkt"), (names.length ? names.join(" · ") + " · " : "") + "把项目从想法做到上架");
+  setText($("mkt"), "Arieshi · arieshi.com" + (names.length ? " · " + names.join(" · ") : "") + " · 把项目从想法做到上架");
 }
 
 function tsKey(s){ return String(s || ""); }
@@ -726,13 +814,17 @@ function buildAgents(){
     <div class="meter"><i></i></div>
   </div>`).join("");
   root.dataset.built = "1";
-  $("nodes").innerHTML = ROLES.map(r => `<div class="node" data-role="${r.key}" style="--ac:${r.css}">
+  $("nodes").innerHTML = PIPE_ROLES.map(r => `<div class="node" data-role="${r.key}" style="--ac:${r.css}">
       <div class="orb">${holo(r.key, "n" + r.key, r.color)}<i class="radar"></i><span class="cnt">0</span></div>
       <div class="nm" style="color:${r.color}">${E(r.short)}</div>
       <div class="stt"></div>
     </div>`).join("") + `<div class="node" data-role="live" style="--ac:var(--c-live)">
       <div class="orb">${holo("live", "nlive", "#e9d8a0")}<span class="cnt">0</span></div>
-      <div class="nm">已上线</div><div class="stt">在架</div></div>`;
+      <div class="nm">已上线</div><div class="stt">在架</div></div>` + AFTER_ROLES.map(r => `<div class="node" data-role="${r.key}" style="--ac:${r.css}">
+      <div class="orb">${holo(r.key, "n" + r.key, r.color)}<i class="radar"></i><span class="cnt">0</span></div>
+      <div class="nm" style="color:${r.color}">${E(r.short)}</div>
+      <div class="stt"></div>
+    </div>`).join("");
   $("nodes").dataset.built = "1";
 }
 function renderAgents(d){
@@ -773,8 +865,9 @@ function renderAgents(d){
   const mx = Math.max(1, ...tl.map(t => Number(t.v) || 0));
   setHtml($("tiles"), tl.map(t => `<div class="tile-s"><span class="k">${E(t.k)}</span><span class="v">${E(String(t.v))}</span><span class="bar"><i style="transform:scaleX(${Math.min(1, (Number(t.v) || 0) / mx).toFixed(3)})"></i></span></div>`).join(""));
   // queue
-  const q = [...g.produce, ...g.list].slice(0, 4);
-  setHtml($("tickets"), q.length ? `<div class="sec-h" style="margin:2px 0 0">待办队列 <span class="sub">${g.produce.length + g.list.length} 项</span></div>` + q.map(it => `<div class="tk"><span class="no">${E(it.no || "·")}</span><span class="nmx" title="${E(it.name || "")}">${E(it.name || "—")}</span><span class="tag ${it.status === "暂缓" ? "wait" : "misc"}">${E(it.status || "—")}</span></div>`).join("") : "");
+  const q = [...g.produce, ...g.review, ...g.list, ...g.promo].slice(0, 6);
+  const qn = g.produce.length + g.review.length + g.list.length + g.promo.length;
+  setHtml($("tickets"), q.length ? `<div class="sec-h" style="margin:2px 0 0">待办队列 <span class="sub">${qn} 项</span></div>` + q.map(it => `<div class="tk"><span class="no">${E(it.no || "·")}</span><span class="nmx" title="${E(it.name || "")}">${E(it.name || "—")}</span><span class="tag ${it.status === "暂缓" ? "wait" : "misc"}">${E(it.status || "—")}</span></div>`).join("") : "");
   // sticky bar
   setHtml($("bar"), ROLES.map(r => {
     const n = info[r.id], busy = isBusy(n.status);
@@ -809,11 +902,15 @@ function renderLanes(d){
     const title = href ? `<a href="${E(href)}" target="_blank" rel="noopener noreferrer">${E(it.name||"—")}</a>` : E(it.name||"—");
     return cardHtml(title, [it.detail, it.listed].filter(Boolean).map(E).join(" · "), `<span class="price">${dash(it.price)}</span>`);
   }).join("") : `<div class="empty">暂无已上线服务</div>`;
+  const supportCards = g.support.length ? mk(g.support, "暂无售后事项") : `<div class="empty">暂无待回复的买家来信</div>`;
   const lanes = [
     {key:"research", title:"调研", n:info.scout,  who:"调研员", meta:info.scout.hint || "立项与线索", cards:leadCards, count:g.research.length, role:true},
     {key:"produce",  title:"制作", n:info.maker,  who:"制作员", meta:info.maker.hint || "样品包与测试", cards:mk(g.produce, "暂无待制作项目"), count:g.produce.length, role:true},
+    {key:"review",   title:"审核", n:info.reviewer, who:"审核专员", meta:info.reviewer.hint || "上架前复核", cards:mk(g.review, "暂无待审项目"), count:g.review.length, role:true},
     {key:"list",     title:"上架", n:info.lister, who:"上架员", meta:info.lister.hint || "平台上架", cards:mk(g.list, "暂无待上架项目"), count:g.list.length, role:true},
-    {key:"live",     title:"已上线", n:{status:"idle"}, who:"店铺货架", meta:"已发布的服务", cards:liveCards, count:g.live.length, live:true}
+    {key:"promo",    title:"推广", n:info.promoter, who:"推广员", meta:info.promoter.hint || "只出草稿，不直接发帖", cards:mk(g.promo, "暂无推广草稿"), count:g.promo.length, role:true},
+    {key:"live",     title:"已上线", n:{status:"idle"}, who:"店铺货架", meta:"已发布的服务", cards:liveCards, count:g.live.length, live:true},
+    {key:"support",  title:"售后", n:info.support, who:"客服", meta:info.support.hint || "售后与来信", cards:supportCards, count:g.support.length, role:true}
   ];
   setText($("boardCnt"), lanes.reduce((a, L) => a + L.count, 0) + " 项在板");
   const root = $("lanes");

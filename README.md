@@ -1,6 +1,7 @@
 # Work 工作台
 
-Public-by-link status board for side-income projects.
+Public-by-link status board for Arieshi (arieshi.com) side-income projects.
+Pipeline: 调研 → 制作 → 审核 → 上架 → 推广 → 已上线, with 客服 as after-sales. Nova is not shown.
 
 - Shows project names, stages, public Contra listing links and prices, and counts.
 - Does not include passwords, emails, addresses, account numbers, or unpublished prices.
