@@ -4,43 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#f3f5f7">
+<meta name="theme-color" content="#0c0b10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Work 工作台">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Work 工作台</title>
 <style>
 :root{
-  --bg:#f3f5f7;
-  --paper:#fbfcfd;
-  --paper2:#f6f8fa;
-  --ink:#2c3a47;
-  --mut:#6b7b8a;
-  --dim:#93a0ac;
-  --line:rgba(80,100,120,.12);
-  --cyan:#4a7d98;
-  --cyan-s:rgba(74,125,152,.10);
-  --teal:#4a8a82;
-  --teal-s:rgba(74,138,130,.10);
-  --blue:#5a7ab0;
-  --blue-s:rgba(90,122,176,.10);
-  --amber:#a8844a;
-  --amber-s:rgba(168,132,74,.12);
-  --rose:#a85a66;
-  --ok:#4a8a68;
-  --shadow:0 6px 18px rgba(40,55,70,.05);
+  --bg:#0c0b10;
+  --paper:#16141c;
+  --paper2:#12111a;
+  --ink:#e8e4dc;
+  --mut:#b4aea6;
+  --dim:#8a857e;
+  --line:rgba(200,180,220,.10);
+  --cyan:#b09ad4;
+  --cyan-s:rgba(176,154,212,.14);
+  --teal:#c9a86a;
+  --teal-s:rgba(201,168,106,.14);
+  --blue:#9b8ec4;
+  --blue-s:rgba(155,142,196,.14);
+  --amber:#c48a5a;
+  --amber-s:rgba(196,138,90,.14);
+  --rose:#c4898a;
+  --ok:#c4b090;
+  --shadow:0 8px 24px rgba(0,0,0,.28);
   --sans:"IBM Plex Sans","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   --mono:"IBM Plex Mono","ui-monospace","SFMono-Regular",Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-text-size-adjust:100%;min-height:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-text-size-adjust:100%;min-height:100%;color-scheme:dark}
 body{
   background:
-    radial-gradient(800px 380px at 8% -12%, rgba(90,130,160,.06), transparent 55%),
+    radial-gradient(800px 380px at 10% -14%, rgba(140,110,180,.10), transparent 55%),
+    radial-gradient(640px 320px at 100% 0%, rgba(180,140,80,.05), transparent 48%),
     var(--bg);
   overflow-x:hidden;
 }
@@ -48,8 +49,8 @@ body::before{
   content:"";
   position:fixed;inset:0;pointer-events:none;z-index:0;
   background-image:
-    linear-gradient(rgba(80,100,120,.035) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(80,100,120,.035) 1px,transparent 1px);
+    linear-gradient(rgba(200,180,220,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(200,180,220,.04) 1px,transparent 1px);
   background-size:72px 72px;
 }
 a{color:var(--cyan);text-decoration:none}
@@ -57,9 +58,9 @@ a:hover{text-decoration:underline}
 .wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:20px 16px calc(28px + env(safe-area-inset-bottom))}
 
 .top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-.brand .mark{display:inline-block;padding:3px 9px;border:1px solid var(--line);background:var(--paper);color:var(--cyan);border-radius:4px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;margin-bottom:8px}
-.brand h1{margin:0;font-family:var(--sans);font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
-.brand h1 em{font-style:normal;font-family:var(--mono);color:var(--cyan);font-weight:600;letter-spacing:.04em;margin-right:6px}
+.brand .mark{display:inline-block;padding:3px 9px;border:1px solid var(--line);background:var(--paper);color:var(--teal);border-radius:4px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;margin-bottom:8px}
+.brand h1{margin:0;font-family:var(--sans);font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.brand h1 em{font-style:normal;font-family:var(--mono);color:var(--teal);font-weight:600;letter-spacing:.08em;margin-right:8px}
 .brand .sub{margin-top:6px;color:var(--mut);font-size:13px;line-height:1.5}
 .head-right{text-align:right;color:var(--mut);font-size:13px;line-height:1.55}
 .live{display:inline-flex;align-items:center;gap:6px;font-weight:500;color:var(--ink)}
@@ -87,7 +88,7 @@ a:hover{text-decoration:underline}
 .plats{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .plat{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:4px;background:var(--paper2);border:1px solid var(--line);font-size:13px;color:var(--mut)}
 .plat b{color:var(--ink);font-weight:600}
-.plat.on{background:var(--teal-s);border-color:rgba(74,138,130,.22);color:var(--teal)}
+.plat.on{background:var(--teal-s);border-color:rgba(201,168,106,.28);color:var(--teal)}
 
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px}
 .sec-h h2{margin:0;font-family:var(--sans);font-size:18px;font-weight:600;letter-spacing:.01em;line-height:1.4}
@@ -104,13 +105,13 @@ a:hover{text-decoration:underline}
 .lane-h{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:4px 4px 8px}
 .lane-h .who{font-family:var(--sans);font-weight:600;font-size:16px;letter-spacing:.01em;line-height:1.4}
 .lane-h .meta{font-size:12px;color:var(--mut);margin-top:2px;line-height:1.5}
-.lane-h .count{flex:0 0 auto;min-width:24px;height:24px;padding:0 7px;border-radius:4px;background:rgba(80,100,120,.08);color:var(--ink);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;font-family:var(--mono)}
-.badge{flex:0 0 auto;font-size:11px;font-weight:600;border-radius:4px;padding:3px 8px;background:rgba(80,100,120,.08);color:var(--mut)}
+.lane-h .count{flex:0 0 auto;min-width:24px;height:24px;padding:0 7px;border-radius:4px;background:rgba(200,180,220,.08);color:var(--ink);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;font-family:var(--mono)}
+.badge{flex:0 0 auto;font-size:11px;font-weight:600;border-radius:4px;padding:3px 8px;background:rgba(200,180,220,.08);color:var(--mut)}
 .badge.work{background:var(--teal-s);color:var(--teal)}
 .badge.hold{background:var(--amber-s);color:var(--amber)}
-.badge.live{background:rgba(74,138,104,.12);color:var(--ok)}
+.badge.live{background:var(--teal-s);color:var(--ok)}
 .badge.wait{background:var(--cyan-s);color:var(--cyan)}
-.progress{height:3px;border-radius:99px;background:rgba(80,100,120,.12);overflow:hidden;margin:0 4px 8px;display:none}
+.progress{height:3px;border-radius:99px;background:rgba(200,180,220,.12);overflow:hidden;margin:0 4px 8px;display:none}
 .lane.working .progress{display:block}
 .progress>i{display:block;height:100%;width:40%;border-radius:99px;background:var(--cyan);animation:slidebar 3.2s ease-in-out infinite}
 @keyframes slidebar{0%{transform:translateX(-120%)}100%{transform:translateX(280%)}}
@@ -123,7 +124,7 @@ a:hover{text-decoration:underline}
 .empty{color:var(--dim);font-size:13px;padding:18px 8px;text-align:center;border:1px dashed var(--line);border-radius:8px;background:var(--paper);line-height:1.5}
 
 .stage{height:108px;margin:0 0 8px;padding:2px 0 0;display:flex;align-items:flex-end;justify-content:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;position:relative;overflow:hidden}
-.stage::after{content:"";position:absolute;left:18%;right:18%;bottom:7px;height:4px;border-radius:99px;background:rgba(80,100,120,.08);pointer-events:none}
+.stage::after{content:"";position:absolute;left:18%;right:18%;bottom:7px;height:4px;border-radius:99px;background:rgba(200,180,220,.08);pointer-events:none}
 .stage svg{width:124px;height:104px;overflow:visible;position:relative;z-index:1}
 .fig .scan-move{display:none}
 .lane:not(.working) .fig{opacity:.72}
@@ -166,8 +167,8 @@ a:hover{text-decoration:underline}
 /* live rack: static, no blink */
 .fig-shop .led{opacity:.8}
 
-.belt{height:20px;margin:4px 8px 16px;border-radius:4px;background:#e6eaee;border:1px solid var(--line);position:relative;overflow:hidden;container-type:inline-size}
-.belt::before{content:"";position:absolute;top:0;left:0;height:100%;width:200%;background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(80,100,120,.08) 18px 19px);animation:beltmove 8s linear infinite}
+.belt{height:20px;margin:4px 8px 16px;border-radius:4px;background:#1a1820;border:1px solid var(--line);position:relative;overflow:hidden;container-type:inline-size}
+.belt::before{content:"";position:absolute;top:0;left:0;height:100%;width:200%;background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(200,180,220,.08) 18px 19px);animation:beltmove 8s linear infinite}
 .belt .pkg{position:absolute;top:5px;left:0;width:9px;height:9px;background:var(--cyan);opacity:.8;animation:pkgmove 8s linear infinite}
 .belt .pkg:nth-child(2){background:var(--teal);animation-delay:-2.6s}
 .belt .pkg:nth-child(3){background:var(--blue);animation-delay:-5.2s}
@@ -235,10 +236,10 @@ a:hover{text-decoration:underline}
     <div class="till">
       <div class="chip spin" id="coin" aria-hidden="true">
         <svg viewBox="0 0 64 64">
-          <rect x="14" y="14" width="36" height="36" rx="6" fill="#fbfcfd" stroke="#4a7d98" stroke-width="2"/>
-          <rect class="glow" x="20" y="20" width="24" height="24" rx="3" fill="rgba(74,125,152,.12)" stroke="#4a7d98" stroke-width="1.2"/>
-          <path d="M22 14v-6M32 14v-6M42 14v-6M22 50v6M32 50v6M42 50v6M14 22h-6M14 32h-6M14 42h-6M50 22h6M50 32h6M50 42h6" stroke="#4a7d98" stroke-width="1.6" stroke-linecap="round"/>
-          <text x="32" y="38" text-anchor="middle" font-size="15" font-family="IBM Plex Mono,monospace" font-weight="600" fill="#4a7d98">$</text>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#16141c" stroke="#c9a86a" stroke-width="2"/>
+          <rect class="glow" x="20" y="20" width="24" height="24" rx="3" fill="rgba(201,168,106,.14)" stroke="#c9a86a" stroke-width="1.2"/>
+          <path d="M22 14v-6M32 14v-6M42 14v-6M22 50v6M32 50v6M42 50v6M14 22h-6M14 32h-6M14 42h-6M50 22h6M50 32h6M50 42h6" stroke="#c9a86a" stroke-width="1.6" stroke-linecap="round"/>
+          <text x="32" y="38" text-anchor="middle" font-size="15" font-family="IBM Plex Mono,monospace" font-weight="600" fill="#c9a86a">$</text>
         </svg>
       </div>
       <div>
@@ -284,75 +285,75 @@ const FIGURES = {
 research:`<svg class="fig fig-scout" viewBox="0 0 120 100" aria-hidden="true">
   <defs>
     <filter id="gs" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <linearGradient id="vs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9bb8c8"/><stop offset="1" stop-color="#4a7d98"/></linearGradient>
+    <linearGradient id="vs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c4b0e0"/><stop offset="1" stop-color="#9b8ec4"/></linearGradient>
     <clipPath id="cs"><rect x="42" y="10" width="36" height="82" rx="6"/></clipPath>
   </defs>
-  <ellipse cx="60" cy="94" rx="26" ry="3.6" fill="rgba(74,125,152,.16)"/>
+  <ellipse cx="60" cy="94" rx="26" ry="3.6" fill="rgba(155,142,196,.16)"/>
   <g class="radar">
-    <circle class="r1" cx="60" cy="52" r="30" fill="none" stroke="#4a7d98" stroke-width=".7" opacity=".28"/>
-    <circle class="r2" cx="60" cy="52" r="40" fill="none" stroke="#4a7d98" stroke-width=".55" opacity=".2"/>
-    <g transform="translate(60,52)"><g class="beam"><path d="M0 0 L22 -9 A24 24 0 0 1 22 9 Z" fill="rgba(74,125,152,.22)"/></g></g>
+    <circle class="r1" cx="60" cy="52" r="30" fill="none" stroke="#9b8ec4" stroke-width=".7" opacity=".28"/>
+    <circle class="r2" cx="60" cy="52" r="40" fill="none" stroke="#9b8ec4" stroke-width=".55" opacity=".2"/>
+    <g transform="translate(60,52)"><g class="beam"><path d="M0 0 L22 -9 A24 24 0 0 1 22 9 Z" fill="rgba(155,142,196,.22)"/></g></g>
   </g>
-  <g class="body" fill="none" stroke="#4a7d98" stroke-linecap="round" stroke-linejoin="round">
+  <g class="body" fill="none" stroke="#9b8ec4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M52 74v16M68 74v16" stroke-width="2.2"/>
     <path d="M48 90h8M64 90h8" stroke-width="2"/>
-    <rect x="48" y="48" width="24" height="28" rx="3.5" fill="rgba(74,125,152,.1)" stroke-width="1.7"/>
+    <rect x="48" y="48" width="24" height="28" rx="3.5" fill="rgba(155,142,196,.1)" stroke-width="1.7"/>
     <path d="M54 56h12M54 61h8M54 66h10" stroke-width="1" opacity=".75"/>
     <path d="M48 54l-11 16" stroke-width="2.1"/>
     <path d="M72 54l12 6" stroke-width="2.1"/>
-    <circle cx="86" cy="61" r="3.2" fill="rgba(74,125,152,.15)" stroke-width="1.3"/>
+    <circle cx="86" cy="61" r="3.2" fill="rgba(155,142,196,.15)" stroke-width="1.3"/>
     <g transform="translate(60,35)">
-      <rect x="-13" y="-16" width="26" height="24" rx="5" fill="rgba(255,255,255,.62)" stroke-width="1.7"/>
+      <rect x="-13" y="-16" width="26" height="24" rx="5" fill="rgba(22,20,28,.72)" stroke-width="1.7"/>
       <rect class="visor" x="-9" y="-6" width="18" height="7" rx="1.6" fill="url(#vs)" stroke="none"/>
       <path d="M0 -16v-8" stroke-width="1.4"/>
-      <circle cx="0" cy="-26" r="2.1" fill="#4a7d98" stroke="none"/>
+      <circle cx="0" cy="-26" r="2.1" fill="#9b8ec4" stroke="none"/>
     </g>
   </g>
   <g clip-path="url(#cs)" class="scan-move" opacity=".35">
-    <path d="M42 12h36M42 16h36M42 20h36M42 24h36M42 28h36M42 32h36M42 36h36M42 40h36M42 44h36M42 48h36M42 52h36M42 56h36M42 60h36M42 64h36M42 68h36M42 72h36M42 76h36M42 80h36M42 84h36" stroke="rgba(74,125,152,.45)" stroke-width=".7"/>
+    <path d="M42 12h36M42 16h36M42 20h36M42 24h36M42 28h36M42 32h36M42 36h36M42 40h36M42 44h36M42 48h36M42 52h36M42 56h36M42 60h36M42 64h36M42 68h36M42 72h36M42 76h36M42 80h36M42 84h36" stroke="rgba(155,142,196,.45)" stroke-width=".7"/>
   </g>
 </svg>`,
 review:`<svg class="fig fig-nova" viewBox="0 0 120 100" aria-hidden="true">
   <defs>
     <filter id="gn" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <linearGradient id="vn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9bc9c3"/><stop offset="1" stop-color="#4a8a82"/></linearGradient>
+    <linearGradient id="vn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4b47a"/><stop offset="1" stop-color="#c9a86a"/></linearGradient>
     <clipPath id="cn"><rect x="42" y="12" width="36" height="80" rx="6"/></clipPath>
   </defs>
-  <ellipse cx="60" cy="94" rx="26" ry="3.6" fill="rgba(74,138,130,.16)"/>
-  <circle class="pring" cx="60" cy="56" r="36" fill="none" stroke="#4a8a82" stroke-width="1.2"/>
+  <ellipse cx="60" cy="94" rx="26" ry="3.6" fill="rgba(201,168,106,.16)"/>
+  <circle class="pring" cx="60" cy="56" r="36" fill="none" stroke="#c9a86a" stroke-width="1.2"/>
   <g transform="translate(94,26)"><g class="check">
-    <circle r="9" fill="rgba(74,138,130,.12)" stroke="#4a8a82" stroke-width="1.3"/>
-    <path d="M-4 0l3 3.2 7-7" fill="none" stroke="#4a8a82" stroke-width="1.6" stroke-linecap="round"/>
+    <circle r="9" fill="rgba(201,168,106,.12)" stroke="#c9a86a" stroke-width="1.3"/>
+    <path d="M-4 0l3 3.2 7-7" fill="none" stroke="#c9a86a" stroke-width="1.6" stroke-linecap="round"/>
   </g></g>
-  <g class="body" filter="url(#gn)" fill="none" stroke="#4a8a82" stroke-linecap="round" stroke-linejoin="round">
+  <g class="body" filter="url(#gn)" fill="none" stroke="#c9a86a" stroke-linecap="round" stroke-linejoin="round">
     <path d="M52 74v16M68 74v16" stroke-width="2.2"/>
     <path d="M48 90h8M64 90h8" stroke-width="2"/>
-    <rect x="48" y="48" width="24" height="28" rx="3.5" fill="rgba(74,138,130,.1)" stroke-width="1.7"/>
-    <path class="crest" d="M60 54l6 8-6 4-6-4z" fill="rgba(74,138,130,.2)" stroke-width="1.3"/>
+    <rect x="48" y="48" width="24" height="28" rx="3.5" fill="rgba(201,168,106,.1)" stroke-width="1.7"/>
+    <path class="crest" d="M60 54l6 8-6 4-6-4z" fill="rgba(201,168,106,.2)" stroke-width="1.3"/>
     <path d="M48 54l-10 14M72 54l10 14" stroke-width="2.1"/>
     <g transform="translate(60,35)">
-      <path d="M-15 -6v-6l15-10 15 10v6" fill="rgba(255,255,255,.62)" stroke-width="1.7"/>
-      <rect x="-13" y="-14" width="26" height="22" rx="4" fill="rgba(255,255,255,.62)" stroke-width="1.7"/>
+      <path d="M-15 -6v-6l15-10 15 10v6" fill="rgba(22,20,28,.72)" stroke-width="1.7"/>
+      <rect x="-13" y="-14" width="26" height="22" rx="4" fill="rgba(22,20,28,.72)" stroke-width="1.7"/>
       <rect class="visor" x="-9" y="-5" width="18" height="7" rx="1.6" fill="url(#vn)" stroke="none"/>
     </g>
   </g>
   <g clip-path="url(#cn)" class="scan-move" opacity=".3">
-    <path d="M42 14h36M42 18h36M42 22h36M42 26h36M42 30h36M42 34h36M42 38h36M42 42h36M42 46h36M42 50h36M42 54h36M42 58h36M42 62h36M42 66h36M42 70h36M42 74h36M42 78h36M42 82h36" stroke="rgba(74,138,130,.4)" stroke-width=".7"/>
+    <path d="M42 14h36M42 18h36M42 22h36M42 26h36M42 30h36M42 34h36M42 38h36M42 42h36M42 46h36M42 50h36M42 54h36M42 58h36M42 62h36M42 66h36M42 70h36M42 74h36M42 78h36M42 82h36" stroke="rgba(201,168,106,.4)" stroke-width=".7"/>
   </g>
 </svg>`,
 produce:`<svg class="fig fig-maker" viewBox="0 0 120 100" aria-hidden="true">
   <defs>
     <filter id="gm" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <linearGradient id="vm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a8b8d4"/><stop offset="1" stop-color="#5a7ab0"/></linearGradient>
+    <linearGradient id="vm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d2c4ea"/><stop offset="1" stop-color="#b09ad4"/></linearGradient>
     <clipPath id="cm"><rect x="22" y="12" width="36" height="80" rx="6"/></clipPath>
   </defs>
-  <ellipse cx="48" cy="94" rx="24" ry="3.6" fill="rgba(90,122,176,.16)"/>
+  <ellipse cx="48" cy="94" rx="24" ry="3.6" fill="rgba(176,154,212,.16)"/>
   <g class="term" transform="translate(74,38)">
     <defs><clipPath id="termclip"><rect x="1" y="7" width="36" height="36"/></clipPath></defs>
-    <rect x="0" y="0" width="38" height="44" rx="2.5" fill="rgba(90,122,176,.08)" stroke="#5a7ab0" stroke-width="1.2"/>
-    <rect x="0" y="0" width="38" height="6" rx="2.5" fill="rgba(90,122,176,.16)" stroke="none"/>
-    <circle cx="4.5" cy="3" r="1.1" fill="#5a7ab0"/>
-    <g class="code" clip-path="url(#termclip)" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="6" fill="#5a7ab0">
+    <rect x="0" y="0" width="38" height="44" rx="2.5" fill="rgba(176,154,212,.08)" stroke="#b09ad4" stroke-width="1.2"/>
+    <rect x="0" y="0" width="38" height="6" rx="2.5" fill="rgba(176,154,212,.16)" stroke="none"/>
+    <circle cx="4.5" cy="3" r="1.1" fill="#b09ad4"/>
+    <g class="code" clip-path="url(#termclip)" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="6" fill="#b09ad4">
       <text x="4" y="15">pack()</text>
       <text x="4" y="22">test()</text>
       <text x="4" y="29">ok 7f</text>
@@ -360,81 +361,81 @@ produce:`<svg class="fig fig-maker" viewBox="0 0 120 100" aria-hidden="true">
       <text x="4" y="43">pack()</text>
       <text x="4" y="50">test()</text>
     </g>
-    <text class="idle-tag" x="19" y="28" text-anchor="middle" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="7" fill="#5a7ab0">IDLE</text>
-    <rect class="term-cur" x="31" y="38" width="3" height="5" fill="#5a7ab0"/>
+    <text class="idle-tag" x="19" y="28" text-anchor="middle" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="7" fill="#b09ad4">IDLE</text>
+    <rect class="term-cur" x="31" y="38" width="3" height="5" fill="#b09ad4"/>
   </g>
-  <g class="body" fill="none" stroke="#5a7ab0" stroke-linecap="round" stroke-linejoin="round">
+  <g class="body" fill="none" stroke="#b09ad4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M40 76v14M56 76v14" stroke-width="2.2"/>
     <path d="M36 90h8M52 90h8" stroke-width="2"/>
-    <rect x="36" y="50" width="24" height="28" rx="3.5" fill="rgba(90,122,176,.1)" stroke-width="1.7"/>
+    <rect x="36" y="50" width="24" height="28" rx="3.5" fill="rgba(176,154,212,.1)" stroke-width="1.7"/>
     <path d="M42 58h12M42 63h8" stroke-width="1" opacity=".75"/>
     <path d="M36 56l-9 12M60 56l12 8" stroke-width="2.1"/>
     <g transform="translate(48,36)">
-      <rect x="-13" y="-16" width="26" height="24" rx="5" fill="rgba(255,255,255,.62)" stroke-width="1.7"/>
+      <rect x="-13" y="-16" width="26" height="24" rx="5" fill="rgba(22,20,28,.72)" stroke-width="1.7"/>
       <rect class="visor" x="-9" y="-6" width="18" height="7" rx="1.6" fill="url(#vm)" stroke="none"/>
       <path d="M-15 -2h-4M15 -2h4" stroke-width="1.5"/>
     </g>
   </g>
   <g clip-path="url(#cm)" class="scan-move" opacity=".3">
-    <path d="M22 14h36M22 18h36M22 22h36M22 26h36M22 30h36M22 34h36M22 38h36M22 42h36M22 46h36M22 50h36M22 54h36M22 58h36M22 62h36M22 66h36M22 70h36M22 74h36M22 78h36M22 82h36" stroke="rgba(90,122,176,.4)" stroke-width=".7"/>
+    <path d="M22 14h36M22 18h36M22 22h36M22 26h36M22 30h36M22 34h36M22 38h36M22 42h36M22 46h36M22 50h36M22 54h36M22 58h36M22 62h36M22 66h36M22 70h36M22 74h36M22 78h36M22 82h36" stroke="rgba(176,154,212,.4)" stroke-width=".7"/>
   </g>
 </svg>`,
 list:`<svg class="fig fig-lister" viewBox="0 0 120 100" aria-hidden="true">
   <defs>
     <filter id="gl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <linearGradient id="vl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4c4a0"/><stop offset="1" stop-color="#a8844a"/></linearGradient>
+    <linearGradient id="vl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d19a72"/><stop offset="1" stop-color="#c48a5a"/></linearGradient>
     <clipPath id="cl"><rect x="34" y="12" width="36" height="80" rx="6"/></clipPath>
   </defs>
-  <ellipse cx="52" cy="94" rx="24" ry="3.6" fill="rgba(168,132,74,.16)"/>
-  <g class="pkts" fill="none" stroke="#a8844a" stroke-width="1.3">
-    <g transform="translate(78,62)"><g class="pkt hold"><path d="M0-6L6 0L0 6L-6 0Z" fill="rgba(168,132,74,.12)"/></g></g>
-    <g transform="translate(80,56)"><g class="pkt fly p1"><path d="M0-5L5 0L0 5L-5 0Z" fill="rgba(168,132,74,.16)"/></g></g>
-    <g transform="translate(80,56)"><g class="pkt fly p2"><path d="M0-5L5 0L0 5L-5 0Z" fill="rgba(168,132,74,.16)"/></g></g>
-    <g transform="translate(80,56)"><g class="pkt fly p3"><path d="M0-5L5 0L0 5L-5 0Z" fill="rgba(168,132,74,.16)"/></g></g>
+  <ellipse cx="52" cy="94" rx="24" ry="3.6" fill="rgba(196,138,90,.16)"/>
+  <g class="pkts" fill="none" stroke="#c48a5a" stroke-width="1.3">
+    <g transform="translate(78,62)"><g class="pkt hold"><path d="M0-6L6 0L0 6L-6 0Z" fill="rgba(196,138,90,.12)"/></g></g>
+    <g transform="translate(80,56)"><g class="pkt fly p1"><path d="M0-5L5 0L0 5L-5 0Z" fill="rgba(196,138,90,.16)"/></g></g>
+    <g transform="translate(80,56)"><g class="pkt fly p2"><path d="M0-5L5 0L0 5L-5 0Z" fill="rgba(196,138,90,.16)"/></g></g>
+    <g transform="translate(80,56)"><g class="pkt fly p3"><path d="M0-5L5 0L0 5L-5 0Z" fill="rgba(196,138,90,.16)"/></g></g>
   </g>
-  <g class="body" fill="none" stroke="#a8844a" stroke-linecap="round" stroke-linejoin="round">
+  <g class="body" fill="none" stroke="#c48a5a" stroke-linecap="round" stroke-linejoin="round">
     <path d="M44 74v16M60 74v16" stroke-width="2.2"/>
     <path d="M40 90h8M56 90h8" stroke-width="2"/>
-    <rect x="40" y="48" width="24" height="28" rx="3.5" fill="rgba(168,132,74,.1)" stroke-width="1.7"/>
-    <rect x="44" y="54" width="8" height="10" rx="1.2" fill="rgba(168,132,74,.12)" stroke-width="1"/>
+    <rect x="40" y="48" width="24" height="28" rx="3.5" fill="rgba(196,138,90,.1)" stroke-width="1.7"/>
+    <rect x="44" y="54" width="8" height="10" rx="1.2" fill="rgba(196,138,90,.12)" stroke-width="1"/>
     <path d="M40 54l-9 14" stroke-width="2.1"/>
     <path d="M64 54l14 6" stroke-width="2.1"/>
     <g transform="translate(52,35)">
-      <rect x="-13" y="-16" width="26" height="24" rx="5" fill="rgba(255,255,255,.62)" stroke-width="1.7"/>
+      <rect x="-13" y="-16" width="26" height="24" rx="5" fill="rgba(22,20,28,.72)" stroke-width="1.7"/>
       <rect class="visor" x="-9" y="-6" width="18" height="7" rx="1.6" fill="url(#vl)" stroke="none"/>
       <path d="M13 -8h6v8h-6" stroke-width="1.4"/>
     </g>
   </g>
   <g clip-path="url(#cl)" class="scan-move" opacity=".3">
-    <path d="M34 14h36M34 18h36M34 22h36M34 26h36M34 30h36M34 34h36M34 38h36M34 42h36M34 46h36M34 50h36M34 54h36M34 58h36M34 62h36M34 66h36M34 70h36M34 74h36M34 78h36M34 82h36" stroke="rgba(168,132,74,.4)" stroke-width=".7"/>
+    <path d="M34 14h36M34 18h36M34 22h36M34 26h36M34 30h36M34 34h36M34 38h36M34 42h36M34 46h36M34 50h36M34 54h36M34 58h36M34 62h36M34 66h36M34 70h36M34 74h36M34 78h36M34 82h36" stroke="rgba(196,138,90,.4)" stroke-width=".7"/>
   </g>
 </svg>`,
 live:`<svg class="fig fig-shop" viewBox="0 0 120 100" aria-hidden="true">
   <defs>
     <filter id="gk" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
-  <ellipse cx="60" cy="94" rx="32" ry="3.6" fill="rgba(74,138,104,.14)"/>
-  <g fill="none" stroke="#4a8a68" stroke-linecap="round">
-    <rect x="22" y="30" width="76" height="56" rx="3" fill="rgba(74,138,104,.06)" stroke-width="1.4"/>
+  <ellipse cx="60" cy="94" rx="32" ry="3.6" fill="rgba(196,176,144,.14)"/>
+  <g fill="none" stroke="#c4b090" stroke-linecap="round">
+    <rect x="22" y="30" width="76" height="56" rx="3" fill="rgba(196,176,144,.06)" stroke-width="1.4"/>
     <path d="M22 40h76" stroke-width="1.2"/>
-    <text x="60" y="24" text-anchor="middle" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="8" font-weight="600" fill="#4a8a68" stroke="none">ONLINE</text>
+    <text x="60" y="24" text-anchor="middle" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="8" font-weight="600" fill="#c4b090" stroke="none">ONLINE</text>
     <g class="blade" transform="translate(30,48)">
-      <rect width="16" height="30" rx="1.5" fill="rgba(255,255,255,.5)" stroke-width="1.1"/>
-      <circle class="led l1" cx="8" cy="6" r="1.6" fill="#4a8a68" stroke="none"/>
+      <rect width="16" height="30" rx="1.5" fill="rgba(22,20,28,.72)" stroke-width="1.1"/>
+      <circle class="led l1" cx="8" cy="6" r="1.6" fill="#c4b090" stroke="none"/>
       <path d="M3 12h10M3 16h10M3 20h7" stroke-width="1"/>
     </g>
     <g class="blade" transform="translate(52,48)">
-      <rect width="16" height="30" rx="1.5" fill="rgba(255,255,255,.5)" stroke-width="1.1"/>
-      <circle class="led l2" cx="8" cy="6" r="1.6" fill="#4a7d98" stroke="none"/>
+      <rect width="16" height="30" rx="1.5" fill="rgba(22,20,28,.72)" stroke-width="1.1"/>
+      <circle class="led l2" cx="8" cy="6" r="1.6" fill="#9b8ec4" stroke="none"/>
       <path d="M3 12h10M3 16h8M3 20h10" stroke-width="1"/>
     </g>
     <g class="blade" transform="translate(74,48)">
-      <rect width="16" height="30" rx="1.5" fill="rgba(255,255,255,.5)" stroke-width="1.1"/>
-      <circle class="led l3" cx="8" cy="6" r="1.6" fill="#a8844a" stroke="none"/>
+      <rect width="16" height="30" rx="1.5" fill="rgba(22,20,28,.72)" stroke-width="1.1"/>
+      <circle class="led l3" cx="8" cy="6" r="1.6" fill="#c48a5a" stroke="none"/>
       <path d="M3 12h10M3 16h6M3 20h9" stroke-width="1"/>
     </g>
   </g>
-  <g class="bar" transform="translate(28,86)" fill="#4a8a68">
+  <g class="bar" transform="translate(28,86)" fill="#c4b090">
     <rect x="0" y="-8" width="4" height="8" rx=".5" opacity=".7" style="transform-origin:bottom"/>
     <g class="bar" style="transform-origin:bottom"><rect x="8" y="-12" width="4" height="12" rx=".5" opacity=".8"/></g>
     <g class="bar" style="transform-origin:bottom"><rect x="16" y="-6" width="4" height="6" rx=".5" opacity=".7"/></g>
